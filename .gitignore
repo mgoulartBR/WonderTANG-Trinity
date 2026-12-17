@@ -5,6 +5,7 @@ resultados_anterior_*/
 *_simv
 obj_*
 *.fs
+!bancada/*.fs
 *.bit
 *.bin
 *.fs.gz
