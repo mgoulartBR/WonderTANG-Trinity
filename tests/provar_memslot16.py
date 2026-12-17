@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Prova formal de fase e taxa do gerador tick16/tick6 (V83 MemSlot16).
+"""Formal phase and rate check for the tick16/tick6 generator (V83 MemSlot16).
 
-Verifica:
-1) board_probe.v instancia tick16 (/4 ce21, /16 mem_slot) e tick6 (/6 ce14),
-   sem o divisor mod-12 legado (tick90==11).
-2) Alinhamento com t9990_clock.sv (clk_master_delay[1] && MEM_REQ) em 21 MHz e 14 MHz.
-3) Contadores de linha de t9990_timing.sv (P1/P2/B1/B2/B3/B4) fecham em 100% da linha
-   com period=16 (enquanto period=12 esgota exatamente em 75%).
+Verifies:
+1) board_probe.v instantiates tick16 (/4 ce21, /16 mem_slot) and tick6 (/6 ce14),
+   without the legacy mod-12 divider (tick90==11).
+2) Alignment with t9990_clock.sv (clk_master_delay[1] && MEM_REQ) at 21 MHz and 14 MHz.
+3) t9990_timing.sv line counters (P1/P2/B1/B2/B3/B4) reach 100% of active line width
+   at period=16 (whereas period=12 exhausts at exactly 75%).
 """
 import pathlib
 import sys
@@ -17,7 +17,7 @@ BOARD = ROOT / "projetos/PNR_INTEGRATED_AREA/board_probe.v"
 
 def check_board_probe():
     text = BOARD.read_text(encoding="utf-8")
-    assert "tick90==11" not in text, "board_probe.v ainda contem divisor mod-12 (tick90==11)"
+    assert "tick90==11" not in text, "board_probe.v still contains legacy mod-12 divider (tick90==11)"
     for needle in (
         "reg [3:0] tick16;",
         "reg [2:0] tick6;",
@@ -25,7 +25,7 @@ def check_board_probe():
         "wire ce14     = (tick6 == 3'd0);",
         "wire mem_slot = (tick16 == 4'd2);",
     ):
-        assert needle in text, f"board_probe.v sem trecho esperado: {needle}"
+        assert needle in text, f"board_probe.v missing expected snippet: {needle}"
 
 
 def sim_clock_gen(cycles=1024):
@@ -60,12 +60,12 @@ def sim_clock_gen(cycles=1024):
     assert [b - a for a, b in zip(ce21_hits, ce21_hits[1:])] == [4] * (len(ce21_hits) - 1)
     assert [b - a for a, b in zip(ce14_hits, ce14_hits[1:])] == [6] * (len(ce14_hits) - 1)
     assert [b - a for a, b in zip(slot_hits, slot_hits[1:])] == [16] * (len(slot_hits) - 1)
-    assert sync21_hits[0] == 2 and sync21_hits == slot_hits, "sync21 desalinhado"
-    assert sync14_hits[0] == 2 and all((t - 2) % 48 == 0 for t in sync14_hits), "sync14 desalinhado"
+    assert sync21_hits[0] == 2 and sync21_hits == slot_hits, "sync21 misaligned"
+    assert sync14_hits[0] == 2 and all((t - 2) % 48 == 0 for t in sync14_hits), "sync14 misaligned"
 
 
 def check_line_ratio():
-    # (nome, mcs_div, dckm_div, active_px, slots_per_block, px_per_block)
+    # (name, mcs_div, dckm_div, active_px, slots_per_block, px_per_block)
     modes = [
         ("P1_256", 4, 4, 256, 16, 16),
         ("P1_384", 6, 2, 384, 12, 16),
@@ -79,9 +79,9 @@ def check_line_ratio():
     for name, mcs_div, dckm_div, active_px, slots_per_block, px_per_block in modes:
         cycles_per_block = px_per_block * dckm_div * mcs_div
         required_period = cycles_per_block // slots_per_block
-        assert required_period == 16, f"{name}: periodo esperado 16, obtido {required_period}"
+        assert required_period == 16, f"{name}: expected period 16, got {required_period}"
         assert cycles_per_block % slots_per_block == 0
-        # Com periodo 12, todos os blocos ativos terminam em 12/16 = 75% da linha
+        # With period=12, all active blocks exhaust at 12/16 = 75% of the line
         exhaust_px_v82 = active_px * 12 // 16
         assert exhaust_px_v82 * 4 == active_px * 3
 

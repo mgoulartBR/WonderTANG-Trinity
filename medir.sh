@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# Trinity V84 - DviStayAlive. Mantem link HDMI/DVI ativo durante pulsos/bounce de slot_reset_n
-# (u_dvi_quiet depende apenas de clk85m_lock & dvi_clk_lock). Base: V83 (MemSlot16). Varredura route 1/2/0.
+# Trinity V84 - DviStayAlive. Keeps the HDMI/DVI link alive across slot_reset_n pulses/bounce
+# (u_dvi_quiet depends only on clk85m_lock & dvi_clk_lock). Base: V83 (MemSlot16). Route sweep 1/2/0.
 set -uo pipefail
 cd "$(dirname "$0")"
 root="$PWD"; p=PNR_INTEGRATED_AREA
 GW_SH="${GW_SH:-/opt/Gowin/IDE/bin/gw_sh}"
 mode="${1:-}"
-case "$mode" in ""|--lab-only|--single) ;; *) echo "Uso: bash medir.sh [--lab-only|--single]"; exit 2;; esac
+case "$mode" in ""|--lab-only|--single) ;; *) echo "Usage: bash medir.sh [--lab-only|--single]"; exit 2;; esac
 if [[ -d resultados ]]; then mv resultados "resultados_anterior_$(date +%Y%m%d_%H%M%S)_$$"; fi
 mkdir resultados
-finish() { tar --exclude='*_simv' --exclude='obj_*' -czf RESULTADOS_TRINITY_V84.tar.gz resultados; echo "Pacote de logs: RESULTADOS_TRINITY_V84.tar.gz"; }
+finish() { tar --exclude='*_simv' --exclude='obj_*' -czf RESULTADOS_TRINITY_V84.tar.gz resultados; echo "Log archive: RESULTADOS_TRINITY_V84.tar.gz"; }
 regression=0
 sha256sum -c referencia/inputs_v84.sha256 > resultados/inputs_identity.log 2>&1 || regression=1
 grep -vE ': (OK|SUCESSO)$' resultados/inputs_identity.log || true
 
-# 0. prova de fase/taxa do gerador tick16/tick6 (V83 MemSlot16)
+# 0. Phase/rate check for tick16/tick6 clock generator (V83 MemSlot16)
 python3 tests/provar_memslot16.py > resultados/memslot16.log 2>&1
 cat resultados/memslot16.log
 grep -q '^PASS MEMSLOT16_CHECK' resultados/memslot16.log || regression=1
 
-# 1. reset silencioso do TMDS
+# 1. Quiet TMDS reset
 for m in 0 1; do
  n=$([[ $m == 0 ]] && echo dvi_quiet_reset || echo dvi_quiet_mutation)
  e=$([[ $m == 0 ]] && echo '^PASS DVI_QUIET_RESET' || echo '^PASS DVI_QUIET_MUTATION')
@@ -28,7 +28,7 @@ for m in 0 1; do
   && vvp -n resultados/${n}_simv > resultados/${n}_rtl.log 2>&1
  grep -E "^(PASS|FAIL)" resultados/${n}_rtl.log; grep -Eq "$e" resultados/${n}_rtl.log || regression=1
 done
-# 2. barramento Geo3D: integridade (2 fases) + fato do multiciclo
+# 2. Geo3D bus: integrity (2 phases) + multicycle check
 for ph in normal neg; do
  def=$([[ $ph == neg ]] && echo -DPHASE_NEG || true)
  iverilog -g2012 $def -s geo_bridge_tb -s geo_bus_mc_check -o resultados/geo_bus_${ph}_simv \
@@ -37,8 +37,8 @@ for ph in normal neg; do
  grep -E "^(PASS|FAIL)" resultados/geo_bus_${ph}.log
  for k in GEO_COMMAND_BRIDGE GEO_MODE_RESET GEO_BRIDGE GEO_BUS_MULTICYCLE; do grep -q "^PASS $k" resultados/geo_bus_${ph}.log || regression=1; done
 done
-# 3. motor Geo3D (lockstep) + V9990 integrado com period=16
-if ! command -v verilator >/dev/null; then echo "Verilator ausente"; regression=1
+# 3. Geo3D engine (lockstep) + integrated V9990 with period=16
+if ! command -v verilator >/dev/null; then echo "Verilator not found"; regression=1
 else
  geo() {
   verilator --binary --timing -Wno-fatal -Wno-lint -Wno-style -j "${JOBS:-2}" --top-module geo_engine_lockstep_tb \
@@ -51,10 +51,10 @@ else
  grep -q '^PASS GEO_ENGINE_LOCKSTEP' resultados/geo_lockstep.log || regression=1
  python3 tests/geo_lockstep_mutante.py rtl/geo3d/geo3d_engine.v resultados/geo3d_engine_mutante.v
  geo geo_lockstep_mutante resultados/geo3d_engine_mutante.v 30
- if grep -q 'LOCKSTEP .*DIFF' resultados/geo_lockstep_mutante.log; then echo "PASS GEO_LOCKSTEP_MUTANT detectado"
+ if grep -q 'LOCKSTEP .*DIFF' resultados/geo_lockstep_mutante.log; then echo "PASS GEO_LOCKSTEP_MUTANT detected"
  else echo "FAIL GEO_LOCKSTEP_MUTANT"; regression=1; fi
 
- # 4. V9990 integrado (T9990 + adapter + arbiter + sdram_burst_split) com period=16
+ # 4. Integrated V9990 (T9990 + adapter + arbiter + sdram_burst_split) with period=16
  d90=rtl/tiny9990
  files90=("$d90/config.sv" "$d90/ram.sv" "$d90/t9990_port.sv" "$d90/t9990.sv" "$d90/t9990_timing.sv" "$d90/t9990_ram.sv")
  for f in "$d90"/*.sv; do
@@ -70,17 +70,17 @@ else
  grep -q '^PASS REAL90_INTEGRATED' resultados/real90_integrated.log || regression=1
 fi
 if [[ "$regression" != 0 || "$mode" == --lab-only ]]; then
- echo "Gowin OMITIDO (regressao ou lab-only)." | tee resultados/RESUMO.txt; finish; exit "$regression"; fi
-if [[ ! -x "$GW_SH" ]]; then echo "Defina GW_SH com caminho absoluto de gw_sh" | tee resultados/RESUMO.txt; finish; exit 127; fi
+ echo "Gowin SKIPPED (regression or lab-only)." | tee resultados/RESUMO.txt; finish; exit "$regression"; fi
+if [[ ! -x "$GW_SH" ]]; then echo "Set GW_SH to the absolute path of gw_sh" | tee resultados/RESUMO.txt; finish; exit 127; fi
 export LD_LIBRARY_PATH="$(dirname "$(dirname "$GW_SH")")/lib"
 
-# Candidatos: nome | sed aplicado ao synth.tcl (place 1 em todos)
+# Candidates: name | sed applied to synth.tcl (place 1 in all)
 names=(V84_R1 V84_R2 V84_R0)
 seds=("" "s/^set_option -route_option .*/set_option -route_option 2/" "s/^set_option -route_option .*/set_option -route_option 0/")
 [[ "$mode" == --single ]] && names=("${names[0]}")
 work=$(mktemp -d "$root/.v84.XXXXXX") || exit 1
 trap 'rm -rf -- "$work"' EXIT
-printf 'Candidato | status | redes nao roteadas | timing\n' > resultados/RESUMO.txt
+printf 'Candidate | status | unrouted nets | timing\n' > resultados/RESUMO.txt
 accepted=0
 for i in "${!names[@]}"; do
  tstat=1; name="${names[$i]}"; dest="$root/resultados/$name"; d="$work/$name"
@@ -99,16 +99,16 @@ for i in "${!names[@]}"; do
  nets=$(sed -n 's/.*There are total \([0-9][0-9]*\) unrouted nets.*/\1/p' "$dest/gowin.log" | tail -1)
  tim="-"
  if [[ "$status" == 0 ]]; then python3 tests/avaliar_timing.py "$dest" > "$dest/TIMING.txt" 2>&1; tstat=$?; tim=$(head -1 "$dest/TIMING.txt"); fi
- echo "$name | $status | ${nets:-nao informado} | $tim" | tee -a resultados/RESUMO.txt
+ echo "$name | $status | ${nets:-n/a} | $tim" | tee -a resultados/RESUMO.txt
  if [[ "$status" == 0 && "$tstat" == 0 ]]; then
   fs_file=$(find "$proj/impl" -type f -iname '*.fs' | head -1 || true)
   if [[ -n "$fs_file" ]]; then
    mkdir -p "$root/bancada"
    cp "$fs_file" "$root/bancada/WonderTANG_Trinity_v84.fs"
    echo "BITSTREAM_OK: bancada/WonderTANG_Trinity_v84.fs" | tee -a resultados/RESUMO.txt
-   echo "Gravar na flash externa: openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v84.fs"
+   echo "Flash to external flash: openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v84.fs"
   fi
-  echo "ACEITO: $name" | tee -a resultados/RESUMO.txt
+  echo "ACCEPTED: $name" | tee -a resultados/RESUMO.txt
   rm -rf -- "$d"
   accepted=1
   break
@@ -116,6 +116,6 @@ for i in "${!names[@]}"; do
  find "$proj/impl" -type f \( -iname '*.fs' -o -iname '*.bit' -o -iname '*.bin' -o -iname '*.fs.gz' \) -delete
  rm -rf -- "$d"
 done
-[[ "$accepted" == 1 ]] || echo "NENHUM candidato fechou timing." | tee -a resultados/RESUMO.txt
+[[ "$accepted" == 1 ]] || echo "NO candidate closed timing." | tee -a resultados/RESUMO.txt
 finish
 exit $(( accepted ? 0 : 1 ))

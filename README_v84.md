@@ -1,20 +1,20 @@
 # Trinity V84 — DviStayAlive
 
-Mantém o link HDMI/TMDS (`u_dvi_quiet`, `DHCEN`, `CLKDIV`, `DVI_TX_Top`) ativo durante pulsos/bounce de `slot_reset_n` (botão RESET do MSX).
+Keeps the HDMI/TMDS link (`u_dvi_quiet`, `DHCEN`, `CLKDIV`, `DVI_TX_Top`) alive across `slot_reset_n` pulses and mechanical bounce (MSX RESET button).
 
 ## Base
-- V83 (`MemSlot16`): corrigiu o período de `RAM_REQ` (`mem_slot`) de 12 para 16 ciclos de `clk85m`, validada em bancada com jogos V9990 e V9968.
+- V83 (`MemSlot16`): fixed `RAM_REQ` (`mem_slot`) period from 12 to 16 `clk85m` cycles, validated on real hardware with V9990 and V9968 games.
 
-## Mudança V84
+## V84 Change
 - `projetos/PNR_INTEGRATED_AREA/board_probe.v`:
-  - `ff_reset_n2_2` (`reset_n2` -> `u_dvi_quiet.req_n`) agora é alimentado por um sincronizador dedicado (`ff_dvi_lock_n0` -> `ff_dvi_lock_n1` -> `ff_reset_n2_2`) apenas de `clk85m_lock & dvi_clk_lock`, sem depender de `slot_reset_n`.
-  - O botão RESET do MSX continua resetando normalmente `u_v9958`, `u_v9990`, `u_geo3d`, `u_sdram`, `u_select` e `u_arb` via `reset_n`, sem cortar o clock TMDS de 213,75 MHz no `DHCEN` nem derrubar o sync do monitor HDMI.
+  - `ff_reset_n2_2` (`reset_n2` -> `u_dvi_quiet.req_n`) is now driven by a dedicated synchronizer (`ff_dvi_lock_n0` -> `ff_dvi_lock_n1` -> `ff_reset_n2_2`) from `clk85m_lock & dvi_clk_lock` only, decoupled from `slot_reset_n`.
+  - Pressing MSX RESET still resets `u_v9958`, `u_v9990`, `u_geo3d`, `u_sdram`, `u_select`, and `u_arb` via `reset_n`, without gating the 213.75 MHz TMDS clock through `DHCEN` or dropping monitor HDMI sync.
 
-## Como executar
+## How to Run
 ```bash
 bash medir.sh
 ```
-Se fechar `TIMING_OK`, grave na flash externa:
+When `TIMING_OK` passes, flash to external flash:
 ```bash
 openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v84.fs
 ```
