@@ -1,0 +1,9 @@
+read_verilog -sv testes/fifo_gold.v testes/fifo_opt.v
+proc
+memory_map
+opt
+miter -equiv -flatten fifo_gold fifo_opt fifo_miter
+hierarchy -top fifo_miter
+async2sync
+opt
+sat -seq 4 -set-init-zero -set-at 1 in_RESET_n 0 -prove-skip 1 -prove trigger 0 -verify

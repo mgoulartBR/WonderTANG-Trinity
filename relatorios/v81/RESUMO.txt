@@ -1,0 +1,6 @@
+Candidato | status | redes nao roteadas | timing
+V81_R1 | 0 | nao informado | TIMING_FAIL clk85m=86.001 clk42g=46.052 worst_other=-0.588 gated_neg=8 | 1 endpoints negativos fora do reset gated (pior -0.588)
+V81_R2 | 0 | nao informado | TIMING_FAIL clk85m=88.947 clk42g=60.130 worst_other=-1.801 gated_neg=8 | 1 endpoints negativos fora do reset gated (pior -1.801)
+V81_R0 | 0 | nao informado | TIMING_FAIL clk85m=85.601 clk42g=62.671 worst_other=-1.335 gated_neg=8 | 1 endpoints negativos fora do reset gated (pior -1.335)
+V81_R1_timing | 0 | nao informado | TIMING_FAIL clk85m=86.001 clk42g=46.052 worst_other=-0.588 gated_neg=8 | 1 endpoints negativos fora do reset gated (pior -0.588)
+NENHUM candidato fechou timing.

@@ -1,0 +1,2 @@
+PASS MEMORY_ARBITER_FAST legacy=2080 v9990=2088 refresh=64 switches=16 accepted=4168 legacy_slot=8 max90_cycles=11 words=262144
+integration_lab/memory_arbiter_fast_tb.sv:211: $finish called at 652310000 (1ps)

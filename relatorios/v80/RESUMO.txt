@@ -1,0 +1,1 @@
+V80_P1 | status 0 | redes nao roteadas nao informado | TIMING_FAIL clk85m=70.030 clk42g=41.159 worst_other=-1.292 gated_neg=8 | clk85m 70.030<85.500 MHz; clk42g 41.159<42.750 MHz; 5 endpoints negativos fora do reset gated (pior -1.292)

@@ -1,0 +1,649 @@
+//
+// t9990_sprite.sv
+//
+// BSD 3-Clause License
+// 
+// Copyright (c) 2024, Shinobu Hashimoto
+// 
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are met:
+// 
+// 1. Redistributions of source code must retain the above copyright notice, this
+//    list of conditions and the following disclaimer.
+// 
+// 2. Redistributions in binary form must reproduce the above copyright notice,
+//    this list of conditions and the following disclaimer in the documentation
+//    and/or other materials provided with the distribution.
+// 
+// 3. Neither the name of the copyright holder nor the names of its
+//    contributors may be used to endorse or promote products derived from
+//    this software without specific prior written permission.
+// 
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+// DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+// FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+// DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+// SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+// CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+// OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+
+`default_nettype none
+
+`define SPR_PAT_USE_DPB
+`define SPR_ATR_USE_DPB
+
+/***************************************************************
+ * スプライト/カーソル生成
+ ***************************************************************/
+module T9990_SPRITE #(
+    parameter SPR_ATR_ADDR_P1 = 19'h3FE00,
+    parameter SPR_ATR_ADDR_P2 = 19'h7BE00,
+    parameter CUR_ATR_ADDR = 19'h7FE00,
+    parameter CUR_PAT_ADDR = 19'h7FF00
+) (
+    input wire              RESET_n,
+    input wire              CLK,
+    input wire              DCLK_EN,
+    input wire              DISABLE,
+
+    T9990_REGISTER_IF.VDP   REG,
+
+    input wire              FETCH_START,
+    input wire              OUT_START,
+    input wire [8:0]        VCNT,
+
+    T9990_VDP_MEM_IF.VDP    MEM,
+
+    output wire [5:0]        PA,
+    output wire              EOR,
+    output wire [1:0]        PRI
+);
+
+    localparam  MAX_SPR_PLANE_COUNT = 125;
+    localparam  MAX_SPR_VIEW_COUNT = 16;
+    localparam  MAX_CUR_PLANE_COUNT = 2;
+
+    // Mode flag
+    wire IS_P2 = REG.DSPM[0];
+    wire IS_CUR = REG.DSPM == T9990_REG::DSPM_BITMAP;
+
+    enum logic[3:0] {
+        STATE_IDLE,
+        STATE_SPR_ATR,
+        STATE_SPR_PAT_START,
+        STATE_SPR_PAT_L,
+        STATE_SPR_PAT_R,
+        STATE_CUR_ATR_L,
+        STATE_CUR_ATR_H,
+        STATE_CUR_PAT_START,
+        STATE_CUR_PAT,
+        STATE_OUT_INIT
+    } state;
+
+    /***************************************************************
+     * アドレス
+     ***************************************************************/
+    wire [18:0] SPR_ATR_P1        = { SPR_ATR_ADDR_P1[18:9] , fetch_index[6:0], 2'b00 };
+    wire [18:0] SPR_ATR_P2        = { SPR_ATR_ADDR_P2[18:9] , fetch_index[6:0], 2'b00 };
+    wire [18:0] SPR_PAT_ADDR_P1_L = {1'b0, REG.SGBA[3:1], fetch_pat_num[7:4], fetch_pat_line[3:0], fetch_pat_num[3:0], 3'b000};
+    wire [18:0] SPR_PAT_ADDR_P1_R = {1'b0, REG.SGBA[3:1], fetch_pat_num[7:4], fetch_pat_line[3:0], fetch_pat_num[3:0], 3'b100};
+    wire [18:0] SPR_PAT_ADDR_P2_L = {      REG.SGBA[3:0], fetch_pat_num[7:5], fetch_pat_line[3:0], fetch_pat_num[4:0], 3'b000};
+    wire [18:0] SPR_PAT_ADDR_P2_R = {      REG.SGBA[3:0], fetch_pat_num[7:5], fetch_pat_line[3:0], fetch_pat_num[4:0], 3'b100};
+    wire [18:0] CUR_ATR_ADDR_L    = { CUR_ATR_ADDR[18:4], fetch_index[0], 3'b000 };
+    wire [18:0] CUR_ATR_ADDR_H    = { CUR_ATR_ADDR[18:4], fetch_index[0], 3'b100 };
+    wire [18:0] CUR_PAT_ADDR_LR   = { CUR_PAT_ADDR[18:8], fetch_index[0], fetch_pat_line[4:0], 2'b00 };
+
+    always_ff @(posedge CLK or negedge RESET_n) begin
+        if(!RESET_n) begin
+            MEM.ADDR <= 0;
+        end
+        else if(DISABLE) begin
+        end
+        else if(FETCH_START) begin
+            MEM.ADDR <= 0;
+        end
+        else if(MEM.REQ) begin
+            case (state)
+                STATE_SPR_ATR:   MEM.ADDR <= IS_P2 ? SPR_ATR_P2 : SPR_ATR_P1;
+                STATE_SPR_PAT_L: MEM.ADDR <= IS_P2 ? SPR_PAT_ADDR_P2_L : SPR_PAT_ADDR_P1_L;
+                STATE_SPR_PAT_R: MEM.ADDR <= IS_P2 ? SPR_PAT_ADDR_P2_R : SPR_PAT_ADDR_P1_R;
+                STATE_CUR_ATR_L: MEM.ADDR <= CUR_ATR_ADDR_L;
+                STATE_CUR_ATR_H: MEM.ADDR <= CUR_ATR_ADDR_H;
+                STATE_CUR_PAT:   MEM.ADDR <= CUR_PAT_ADDR_LR;
+            endcase
+        end
+    end
+
+    /***************************************************************
+     * リードデータ処理
+     ***************************************************************/
+    // Y座標が表示範囲内？
+    wire [8:0] spr_signed_y = MEM.DOUT[7:0] >= 8'd240 ?  {1'b1, MEM.DOUT[7:0]} : {1'b0,MEM.DOUT[7:0]};
+    wire [8:0] spr_offset_y = VCNT - spr_signed_y;
+    wire spr_y_flag = (spr_offset_y[8:4] == 0);
+
+    wire [8:0] cur_signed_y = {MEM.DOUT[16], MEM.DOUT[7:0]};
+    wire [8:0] cur_offset_y = VCNT - cur_signed_y;
+    reg cur_y_flag;
+
+`ifdef SPR_PAT_USE_DPB
+    reg [3:0]   spr_pat_r_addr;
+    wire [63:0] spr_pat_r_data;
+    reg [3:0]   spr_pat_w_addr;
+    reg         spr_pat_w_en;
+    reg [63:0]  spr_pat_w_data;
+    T9990_SPRITE_PATTERN u_pat (
+        .RESET_n,
+        .CLK,
+        .W_ADDR(spr_pat_w_addr),
+        .W_DATA(spr_pat_w_data),
+        .W_EN(spr_pat_w_en),
+        .R_ADDR(spr_pat_r_addr),
+        .R_DATA(spr_pat_r_data)
+    );
+
+    // パターン読み出し
+    always_ff @(posedge CLK or negedge RESET_n) begin
+        if(!RESET_n) begin
+            spr_pat_r_addr <= 0;
+        end
+        else if(FETCH_START) begin
+            spr_pat_r_addr <= 0;
+        end
+        else if(!copy_count[4] || state == STATE_OUT_INIT) begin
+            spr_pat_r_addr <= spr_pat_r_addr + 1'd1;
+        end
+        else begin
+            spr_pat_r_addr <= 0;
+        end
+    end
+
+    // パターン書き込み
+    always_ff @(posedge CLK or negedge RESET_n) begin
+        if(!RESET_n) begin
+            spr_pat_w_en <= 0;
+        end
+        else if(MEM.ACK && state == STATE_SPR_PAT_L) begin
+            spr_pat_w_data[63:32] <= { MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24]};
+            spr_pat_w_en <= 0;
+        end
+        else if(MEM.ACK && state == STATE_SPR_PAT_R) begin
+            if(fetch_pat_xpos[9:4] == 6'b111111) begin
+                // クリッピング
+                spr_pat_w_data <= { spr_pat_w_data[63:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24]} << (4 * (1 + ~fetch_pat_xpos[3:0]));
+/*
+                case (fetch_pat_xpos[3:0])
+                    4'b1111:    spr_pat_w_data <= { spr_pat_w_data[59:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24],  4'd0};  //  -1
+                    4'b1110:    spr_pat_w_data <= { spr_pat_w_data[55:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24],  8'd0};  //  -2
+                    4'b1101:    spr_pat_w_data <= { spr_pat_w_data[51:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 12'd0};  //  -3
+                    4'b1100:    spr_pat_w_data <= { spr_pat_w_data[47:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 16'd0};  //  -4
+                    4'b1011:    spr_pat_w_data <= { spr_pat_w_data[43:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 20'd0};  //  -5
+                    4'b1010:    spr_pat_w_data <= { spr_pat_w_data[39:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 24'd0};  //  -6
+                    4'b1001:    spr_pat_w_data <= { spr_pat_w_data[35:32], MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 28'd0};  //  -7
+                    4'b1000:    spr_pat_w_data <= {                        MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 32'd0};  //  -8
+                    4'b0111:    spr_pat_w_data <= {                        MEM.DOUT[3:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 36'd0};  //  -9
+                    4'b0110:    spr_pat_w_data <= {                                       MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 40'd0};  // -10
+                    4'b0101:    spr_pat_w_data <= {                                       MEM.DOUT[11:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 44'd0};  // -11
+                    4'b0100:    spr_pat_w_data <= {                                                       MEM.DOUT[23:16], MEM.DOUT[31:24], 48'd0};  // -12
+                    4'b0011:    spr_pat_w_data <= {                                                       MEM.DOUT[19:16], MEM.DOUT[31:24], 52'd0};  // -13
+                    4'b0010:    spr_pat_w_data <= {                                                                        MEM.DOUT[31:24], 56'd0};  // -14
+                    4'b0001:    spr_pat_w_data <= {                                                                        MEM.DOUT[27:24], 60'd0};  // -15
+                    4'b0000:    spr_pat_w_data <= {                                                                                         64'd0};  // -16
+                endcase
+*/
+            end
+            else begin
+                spr_pat_w_data[31:0] <= { MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24]};
+            end
+            spr_pat_w_addr <= fetch_index[3:0];
+            spr_pat_w_en <= 1;
+        end
+        else if(MEM.ACK && state == STATE_CUR_PAT) begin
+            if(fetch_pat_xpos[9:5] == 5'b11111) begin
+                // クリッピング
+                spr_pat_w_data <= { MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 32'h00000000 } << (1 + ~fetch_pat_xpos[4:0]);
+/*
+                case (fetch_pat_xpos[4:0])
+                    5'b11111:   spr_pat_w_data <= { MEM.DOUT[6:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 33'd0 };   //  -1
+                    5'b11110:   spr_pat_w_data <= { MEM.DOUT[5:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 34'd0 };   //  -2
+                    5'b11101:   spr_pat_w_data <= { MEM.DOUT[4:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 35'd0 };   //  -3
+                    5'b11100:   spr_pat_w_data <= { MEM.DOUT[3:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 36'd0 };   //  -4
+                    5'b11011:   spr_pat_w_data <= { MEM.DOUT[2:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 37'd0 };   //  -5
+                    5'b11010:   spr_pat_w_data <= { MEM.DOUT[1:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 38'd0 };   //  -6
+                    5'b11001:   spr_pat_w_data <= { MEM.DOUT[0:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 39'd0 };   //  -7
+                    5'b11000:   spr_pat_w_data <= {                MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 40'd0 };   //  -8
+                    5'b10111:   spr_pat_w_data <= {                MEM.DOUT[14:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 41'd0 };   //  -9
+                    5'b10110:   spr_pat_w_data <= {                MEM.DOUT[13:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 42'd0 };   // -10
+                    5'b10101:   spr_pat_w_data <= {                MEM.DOUT[12:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 43'd0 };   // -11
+                    5'b10100:   spr_pat_w_data <= {                MEM.DOUT[11:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 44'd0 };   // -12
+                    5'b10011:   spr_pat_w_data <= {                MEM.DOUT[10:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 45'd0 };   // -13
+                    5'b10010:   spr_pat_w_data <= {                MEM.DOUT[ 9:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 46'd0 };   // -14
+                    5'b10001:   spr_pat_w_data <= {                MEM.DOUT[ 8:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 47'd0 };   // -15
+                    5'b10000:   spr_pat_w_data <= {                                MEM.DOUT[23:16], MEM.DOUT[31:24], 48'd0 };   // -16
+                    5'b01111:   spr_pat_w_data <= {                                MEM.DOUT[22:16], MEM.DOUT[31:24], 49'd0 };   // -17
+                    5'b01110:   spr_pat_w_data <= {                                MEM.DOUT[21:16], MEM.DOUT[31:24], 50'd0 };   // -18
+                    5'b01101:   spr_pat_w_data <= {                                MEM.DOUT[20:16], MEM.DOUT[31:24], 51'd0 };   // -19
+                    5'b01100:   spr_pat_w_data <= {                                MEM.DOUT[19:16], MEM.DOUT[31:24], 52'd0 };   // -20
+                    5'b01011:   spr_pat_w_data <= {                                MEM.DOUT[18:16], MEM.DOUT[31:24], 53'd0 };   // -21
+                    5'b01010:   spr_pat_w_data <= {                                MEM.DOUT[17:16], MEM.DOUT[31:24], 54'd0 };   // -22
+                    5'b01001:   spr_pat_w_data <= {                                MEM.DOUT[16:16], MEM.DOUT[31:24], 55'd0 };   // -23
+                    5'b01000:   spr_pat_w_data <= {                                                 MEM.DOUT[31:24], 56'd0 };   // -24
+                    5'b00111:   spr_pat_w_data <= {                                                 MEM.DOUT[30:24], 57'd0 };   // -25
+                    5'b00110:   spr_pat_w_data <= {                                                 MEM.DOUT[29:24], 58'd0 };   // -26
+                    5'b00101:   spr_pat_w_data <= {                                                 MEM.DOUT[28:24], 59'd0 };   // -27
+                    5'b00100:   spr_pat_w_data <= {                                                 MEM.DOUT[27:24], 60'd0 };   // -28
+                    5'b00011:   spr_pat_w_data <= {                                                 MEM.DOUT[26:24], 61'd0 };   // -29
+                    5'b00010:   spr_pat_w_data <= {                                                 MEM.DOUT[25:24], 62'd0 };   // -30
+                    5'b00001:   spr_pat_w_data <= {                                                 MEM.DOUT[24:24], 63'd0 };   // -31
+                    5'b00000:   spr_pat_w_data <= {                                                                  64'd0 };   // -32
+                endcase
+*/
+            end
+            else begin
+                spr_pat_w_data <= { MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 32'h00000000 };
+            end
+            spr_pat_w_en <= 1;
+            spr_pat_w_addr <= fetch_index[3:0];
+        end
+        else begin
+            spr_pat_w_en <= 0;
+        end
+    end
+`else
+    logic [63:0] pat_buff[0:MAX_SPR_VIEW_COUNT-1] /* synthesis syn_ramstyle="block_ram" */;
+`endif
+
+`ifdef SPR_ATR_USE_DPB
+    // 16x32 attribute store: single SDPB32, synchronous read with
+    // lookahead. Fetch and copy share this port in successive phases.
+    reg [3:0] spr_atr_r_addr;
+    wire [31:0] spr_atr_r_data;
+    reg [15:0] cur_attr_low;
+    wire attr_sprite_write = RESET_n && !DISABLE && !FETCH_START &&
+        fetch_attr && state != STATE_SPR_PAT_START &&
+        state != STATE_CUR_PAT_START && state != STATE_OUT_INIT;
+    wire attr_cursor_write = RESET_n && !DISABLE && !FETCH_START &&
+        !fetch_attr && MEM.ACK && state == STATE_CUR_ATR_H;
+    wire spr_atr_w_en = attr_sprite_write || attr_cursor_write;
+    wire [3:0] spr_atr_w_addr = attr_sprite_write ? fetch_visible_count[3:0] : fetch_index[3:0];
+    wire [31:0] spr_atr_w_data = attr_sprite_write ? MEM.DOUT :
+      {cur_y_flag ? {MEM.DOUT[23:16], MEM.DOUT[7:0]} :
+                    {MEM.DOUT[23:21], 1'b1, MEM.DOUT[19:16], MEM.DOUT[7:0]}, cur_attr_low};
+    always_ff @(posedge CLK) begin
+        if(RESET_n && !DISABLE && !FETCH_START && !fetch_attr &&
+            MEM.ACK && state == STATE_CUR_ATR_L)
+            cur_attr_low <= {MEM.DOUT[23:16], MEM.DOUT[7:0]};
+    end
+    // At the PAT_START edge, existing R_DATA contains slot zero.
+    // At each pattern-completion edge, R_DATA contains the next slot.
+    // At OUT_INIT, prefetch slot zero for the first copy edge.
+    always_comb begin
+        spr_atr_r_addr = 4'd0;
+        if(!FETCH_START || DISABLE) begin
+            case(state)
+                STATE_SPR_PAT_START, STATE_CUR_PAT_START:
+                    spr_atr_r_addr = DISABLE ? 4'd0 : 4'd1;
+                STATE_SPR_PAT_L:
+                    spr_atr_r_addr = fetch_index[3:0] + 4'd1;
+                STATE_SPR_PAT_R, STATE_CUR_PAT:
+                    if(MEM.ACK && !DISABLE)
+                        spr_atr_r_addr = (fetch_remain == 0) ? 4'd0 : fetch_index[3:0] + 4'd2;
+                    else
+                        spr_atr_r_addr = fetch_index[3:0] + 4'd1;
+                STATE_IDLE:
+                    if(!copy_count[4]) spr_atr_r_addr = copy_count[3:0] + 4'd1;
+                default: spr_atr_r_addr = 4'd0;
+            endcase
+        end else if(!copy_count[4]) begin
+            // copy_count advances during disable in the reference.
+            spr_atr_r_addr = copy_count[3:0] + 4'd1;
+        end
+    end
+    T9990_SPRITE_ATTRIBUTE u_atr (
+        .RESET_n, .CLK,
+        .W_ADDR(spr_atr_w_addr), .W_DATA(spr_atr_w_data), .W_EN(spr_atr_w_en),
+        .R_ADDR(spr_atr_r_addr), .R_DATA(spr_atr_r_data)
+    );
+
+`else
+    logic [31:0] atr_buff[0:MAX_SPR_VIEW_COUNT-1] /* synthesis syn_ramstyle="block_ram" */;
+    logic [6:0] fetch_index_next;
+`endif
+
+    logic [6:0] fetch_remain;
+    logic [6:0] fetch_index;
+    logic [4:0] fetch_visible_count;
+    logic [7:0] fetch_pat_num;
+    logic [4:0] fetch_pat_line;
+    logic       fetch_attr;
+    logic [9:0] fetch_pat_xpos;
+
+    always_ff @(posedge CLK or negedge RESET_n) begin
+        if(!RESET_n) begin
+            fetch_attr <= 0;
+            fetch_index <= 0;
+            fetch_remain <= 0;
+            state <= STATE_SPR_ATR;
+        end
+        else if(DISABLE) begin
+        end
+
+        // FETCH 開始
+        else if(FETCH_START) begin
+            fetch_attr <= 0;
+            fetch_index <= 0;
+            fetch_visible_count <= 0;
+            fetch_remain <= IS_CUR ? (MAX_CUR_PLANE_COUNT - 1'd1) : (MAX_SPR_PLANE_COUNT - 1'd1);
+            state <= IS_CUR ? STATE_CUR_ATR_L : STATE_SPR_ATR;
+        end
+
+        // 出力開始
+        else if(state == STATE_OUT_INIT) begin
+            state <= STATE_IDLE;
+        end
+
+        // スプライトパターン取得準備
+        else if(state == STATE_SPR_PAT_START) begin
+            // 最初のパターン
+`ifdef SPR_ATR_USE_DPB
+            fetch_pat_num <= spr_atr_r_data[15:8];
+            fetch_pat_xpos <= spr_atr_r_data[25:16];
+            fetch_pat_line <= VCNT[4:0] - spr_atr_r_data[4:0];
+`else
+            fetch_pat_num <= atr_buff[0][15:8];
+            fetch_pat_xpos <= atr_buff[0][25:16];
+            fetch_pat_line <= VCNT[4:0] - atr_buff[0][4:0];
+            fetch_index_next <= 1'd1;
+`endif
+
+            fetch_index <= 0;
+            fetch_remain <= MAX_SPR_VIEW_COUNT - 1'd1;
+            state <= STATE_SPR_PAT_L;
+        end
+
+        // カーソルパターン取得準備
+        else if(state == STATE_CUR_PAT_START) begin
+            // 最初のパターン
+`ifdef SPR_ATR_USE_DPB
+            fetch_pat_xpos <= spr_atr_r_data[25:16];
+            fetch_pat_line <= VCNT[4:0] - spr_atr_r_data[4:0];
+`else
+            fetch_pat_xpos <= atr_buff[0][25:16];
+            fetch_pat_line <= VCNT[4:0] - atr_buff[0][4:0];
+            fetch_index_next <= 1'd1;
+`endif
+
+            fetch_index <= 0;
+            fetch_remain <= MAX_CUR_PLANE_COUNT - 1'd1;
+            state <= STATE_CUR_PAT;
+        end
+
+        // アトリビュートを取り込む
+        else if(fetch_attr) begin
+            fetch_attr <= 0;
+`ifndef SPR_ATR_USE_DPB
+            atr_buff[fetch_visible_count] <= MEM.DOUT;
+`endif
+            fetch_visible_count <= fetch_visible_count + 1'd1;
+        end
+
+        // メモリリード完了
+        else if(MEM.ACK) begin
+            case (state)
+                /***************************************************************
+                * スプライト
+                 ***************************************************************/
+                // アトリビュート
+                STATE_SPR_ATR: begin
+                    // Y 座標が範囲内?
+                    fetch_attr <= (fetch_visible_count != MAX_SPR_VIEW_COUNT) && spr_y_flag;
+
+                    // 次に取得するアトリビュート
+                    fetch_index <= fetch_index + 1'd1;
+
+                    // 125枚をカウント
+                    fetch_remain <= fetch_remain - 1'd1;
+                    if(fetch_remain == 0) state <= STATE_SPR_PAT_START;
+                end
+
+                // パターン(左半分)
+                STATE_SPR_PAT_L: begin
+                    // パターンをバッファへ格納
+`ifndef SPR_PAT_USE_DPB
+                    pat_buff[fetch_index][63:32] <= { MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24]};
+`endif
+                    state <= STATE_SPR_PAT_R;
+                end
+
+                // パターン(右半分)
+                STATE_SPR_PAT_R: begin
+                    // パターンをバッファへ格納
+`ifndef SPR_PAT_USE_DPB
+                    pat_buff[fetch_index][31:0] <= { MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24]};
+`endif
+                    fetch_index <= fetch_index + 1'd1;
+
+                    // 次のパターン番号を取得
+`ifdef SPR_ATR_USE_DPB
+                    fetch_pat_num <= spr_atr_r_data[15:8];
+                    fetch_pat_xpos <= spr_atr_r_data[25:16];
+                    fetch_pat_line <= VCNT[4:0] - spr_atr_r_data[4:0];
+`else
+                    fetch_pat_num <= atr_buff[fetch_index_next][15:8];
+                    fetch_pat_xpos <= atr_buff[fetch_index_next][25:16];
+                    fetch_pat_line <= VCNT[4:0] - atr_buff[fetch_index_next][4:0];
+                    fetch_index_next <= fetch_index_next + 1'd1;
+`endif
+
+                    // 16枚をカウント
+                    fetch_remain <= fetch_remain - 1'd1;
+                    if(fetch_remain == 0) state <= STATE_OUT_INIT;
+                    else                  state <= STATE_SPR_PAT_L;
+                end
+
+                /***************************************************************
+                * カーソル
+                 ***************************************************************/
+                // アトリビュート(下位)
+                STATE_CUR_ATR_L: begin
+`ifndef SPR_ATR_USE_DPB
+                    atr_buff[fetch_index][15:0] <= {MEM.DOUT[23:16], MEM.DOUT[7:0]};
+`endif
+                    cur_y_flag <= (cur_offset_y[8:5] == 0);
+                    fetch_visible_count <= fetch_visible_count + 1'd1;
+                    state <= STATE_CUR_ATR_H;
+                end
+
+                // アトリビュート(上位)
+                STATE_CUR_ATR_H: begin
+`ifndef SPR_ATR_USE_DPB
+                    atr_buff[fetch_index][31:16] <= cur_y_flag ? {MEM.DOUT[23:16], MEM.DOUT[7:0]} : {MEM.DOUT[23:21], 1'b1, MEM.DOUT[19:16], MEM.DOUT[7:0]};
+`endif
+                    fetch_index <= fetch_index + 1'd1;
+
+                    // 2枚をカウント
+                    fetch_remain <= fetch_remain - 1'd1;
+                    if(fetch_remain == 0) state <= STATE_CUR_PAT_START;
+                    else                  state <= STATE_CUR_ATR_L;
+                end
+
+                // パターン
+                STATE_CUR_PAT: begin
+                    // パターンをバッファへ格納
+`ifndef SPR_PAT_USE_DPB
+                    pat_buff[fetch_index] <= { MEM.DOUT[7:0], MEM.DOUT[15:8], MEM.DOUT[23:16], MEM.DOUT[31:24], 32'h00000000 };
+`endif
+                    fetch_index <= fetch_index + 1'd1;
+
+                    // 次のパターン Y オフセットを取得
+`ifdef SPR_ATR_USE_DPB
+                    fetch_pat_xpos <= spr_atr_r_data[25:16];
+                    fetch_pat_line <= VCNT[4:0] - spr_atr_r_data[4:0];
+`else
+                    fetch_pat_xpos <= atr_buff[fetch_index_next][25:16];
+                    fetch_pat_line <= VCNT[4:0] - atr_buff[fetch_index_next][4:0];
+                    fetch_index_next <= fetch_index_next + 1'd1;
+`endif
+
+                    // 2枚をカウント
+                    fetch_remain <= fetch_remain - 1'd1;
+                    if(fetch_remain == 0) state <= STATE_OUT_INIT;
+                end
+            endcase
+        end
+    end
+
+    /***************************************************************
+     * リードデータを出力側バッファへ転送
+     ***************************************************************/
+    // 1クロックで 1個ずつ attr->view へコピーするためのカウンタ
+    logic [4:0] copy_count;
+    wire copy_visible = copy_count < fetch_visible_count;
+    always_ff @(posedge CLK or negedge RESET_n) begin
+        if(!RESET_n) begin
+            copy_count <= MAX_SPR_VIEW_COUNT;
+        end
+        else if(state == STATE_OUT_INIT) begin
+            copy_count <= 0;
+        end
+        else if(!copy_count[4]) begin
+            copy_count <= copy_count + 1'd1;
+        end
+    end
+
+    logic spr_out_flag;
+    logic cur_out_flag;
+    always_ff @(posedge CLK or negedge RESET_n) begin
+        if(!RESET_n) begin
+            spr_out_flag <= 0;
+            cur_out_flag <= 0;
+        end
+        else if(DISABLE) begin
+        end
+        else if(state == STATE_OUT_INIT) begin
+            spr_out_flag <= 0;
+            cur_out_flag <= 0;
+        end
+        else if(OUT_START) begin
+            spr_out_flag <= !IS_CUR;
+            cur_out_flag <= IS_CUR;
+        end
+    end
+
+    // Trinity v0.13: four-bank compositor proven in v0.11/v0.12.
+    // Copy and launch use the original clock edge. The resulting pixel
+    // is consumed by T9990_PRIORITY on the following DCLK_EN edge.
+    // PA/PRI/EOR are not stable within the four-cycle computation.
+    wire [3:0] dual_lane = copy_count[3:0];
+    // copy_count and output flags are asynchronously cleared to inactive.
+    // u_dual independently inhibits memory writes and resets its state.
+    wire dual_load = !DISABLE && !copy_count[4];
+    wire dual_launch = !DISABLE && DCLK_EN && (spr_out_flag || cur_out_flag);
+`ifdef SPR_ATR_USE_DPB
+    wire [31:0] dual_attr = spr_atr_r_data;
+`else
+    wire [31:0] dual_attr = atr_buff[dual_lane];
+`endif
+`ifdef SPR_PAT_USE_DPB
+    wire [63:0] dual_pat = spr_pat_r_data;
+`else
+    wire [63:0] dual_pat = pat_buff[dual_lane];
+`endif
+    wire [9:0] dual_x = copy_visible ?
+        (dual_attr[25:16] + (IS_CUR ? 10'd32 : 10'd16)) : 10'd0;
+    wire [77:0] dual_payload = {
+        copy_visible ? dual_attr[31:30] : 2'b00,
+        copy_visible ? dual_attr[29:28] : 2'b01,
+        dual_x, dual_pat
+    };
+    wire dual_ready, dual_done, dual_conflict;
+    wire [8:0] dual_pixel;
+    sprite_banked_dual u_dual (
+        .clk(CLK), .reset_n(RESET_n), .load(dual_load),
+        .start(dual_launch), .cursor(cur_out_flag), .lane(dual_lane),
+        .csp(REG.CSP), .valid(copy_visible), .payload(dual_payload),
+        .ready(dual_ready), .done(dual_done), .pixel(dual_pixel),
+        .conflict(dual_conflict)
+    );
+    assign {EOR, PRI, PA} = dual_pixel;
+
+endmodule
+
+module T9990_SPRITE_ATTRIBUTE (
+    input wire          RESET_n,
+    input wire          CLK,
+
+    input wire [3:0]    W_ADDR,
+    input wire [31:0]   W_DATA,
+    input wire          W_EN,
+
+    input wire [3:0]    R_ADDR,
+    output wire [31:0]  R_DATA
+);
+    // Same primitive/configuration as the validated 32-bit pattern bank.
+    wire [31:0] raw;
+    reg fwd;
+    reg [31:0] fwd_data;
+    always @(posedge CLK) begin
+        if(!RESET_n) fwd <= 1'b0;
+        else begin
+            fwd <= W_EN && W_ADDR == R_ADDR;
+            if(W_EN && W_ADDR == R_ADDR) fwd_data <= W_DATA;
+        end
+    end
+    assign R_DATA = fwd ? fwd_data : raw;
+    SDPB ram32 (
+        .DO(raw), .DI(W_DATA),
+        .CLKA(CLK), .CEA(W_EN), .RESETA(!RESET_n),
+        .CLKB(CLK), .CEB(1'b1), .RESETB(!RESET_n), .OCE(1'b1),
+        .BLKSELA(3'b000), .BLKSELB(3'b000),
+        .ADA({5'b00000,W_ADDR,1'b0,4'b1111}),
+        .ADB({5'b00000,R_ADDR,5'b00000})
+    );
+    defparam ram32.READ_MODE = 1'b0;
+    defparam ram32.BIT_WIDTH_0 = 32;
+    defparam ram32.BIT_WIDTH_1 = 32;
+    defparam ram32.BLK_SEL_0 = 3'b000;
+    defparam ram32.BLK_SEL_1 = 3'b000;
+    defparam ram32.RESET_MODE = "SYNC";
+endmodule
+
+module T9990_SPRITE_PATTERN (
+    input wire          RESET_n,
+    input wire          CLK,
+
+    input wire [3:0]    W_ADDR,
+    input wire [63:0]   W_DATA,
+    input wire          W_EN,
+
+    input wire [3:0]    R_ADDR,
+    output wire [63:0]  R_DATA
+);
+    // Separate read/write ports; identical 16-word, 64-bit logical RAM.
+    // Same clock, bypass read, synchronous reset; all four write bytes enabled.
+    genvar bank;
+    generate for(bank=0; bank<2; bank=bank+1) begin: pattern_bank
+        SDPB ram32 (
+            .DO(R_DATA[32*bank+:32]),
+            .DI(W_DATA[32*bank+:32]),
+            .CLKA(CLK), .CEA(W_EN), .RESETA(!RESET_n),
+            .CLKB(CLK), .CEB(1'b1), .RESETB(!RESET_n), .OCE(1'b1),
+            .BLKSELA(3'b000), .BLKSELB(3'b000),
+            .ADA({5'b00000,W_ADDR,1'b0,4'b1111}),
+            .ADB({5'b00000,R_ADDR,5'b00000})
+        );
+        defparam ram32.READ_MODE = 1'b0;
+        defparam ram32.BIT_WIDTH_0 = 32;
+        defparam ram32.BIT_WIDTH_1 = 32;
+        defparam ram32.BLK_SEL_0 = 3'b000;
+        defparam ram32.BLK_SEL_1 = 3'b000;
+        defparam ram32.RESET_MODE = "SYNC";
+    end endgenerate
+
+endmodule
+
+`default_nettype wire

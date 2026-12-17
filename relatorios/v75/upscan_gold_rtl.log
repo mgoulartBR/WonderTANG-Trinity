@@ -1,0 +1,2 @@
+PASS UPSCAN_GOLD cycles=      32832 known=      26718
+integration_lab/upscan_gold_tb.sv:28: $finish called at 328326000 (1ps)

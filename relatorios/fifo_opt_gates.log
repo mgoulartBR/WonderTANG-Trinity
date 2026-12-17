@@ -1,0 +1,1568 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv testes/fifo_opt.v; synth -top fifo_opt -noabc; stat' --
+
+1. Executing Verilog-2005 frontend: testes/fifo_opt.v
+Parsing SystemVerilog input from `testes/fifo_opt.v' to AST representation.
+Generating RTLIL representation for module `\fifo_opt'.
+Warning: Replacing memory \enq with list of registers. See testes/fifo_opt.v:67
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \fifo_opt
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \fifo_opt
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$229 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$223 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$217 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$211 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$205 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$199 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$193 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$187 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$181 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$175 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$169 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$163 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$157 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$151 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$145 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$139 in module fifo_opt.
+Marked 2 switch rules as full_case in process $testes/fifo_opt.v:323$proc$100 in module fifo_opt.
+Marked 3 switch rules as full_case in process $testes/fifo_opt.v:308$proc$89 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:248$proc$83 in module fifo_opt.
+Removed 1 dead cases from process $testes/fifo_opt.v:239$proc$82 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:239$proc$82 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:234$proc$78 in module fifo_opt.
+Marked 4 switch rules as full_case in process $testes/fifo_opt.v:65$proc$1 in module fifo_opt.
+Removed a total of 1 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 17 redundant assignments.
+Promoted 67 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~80 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$314'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$312'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$310'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$308'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$306'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$304'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$302'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$300'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$298'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$296'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$294'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$292'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$290'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$288'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$286'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$285'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$284'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$283'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$282'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$281'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$280'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$279'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$278'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$277'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$276'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$275'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$274'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$273'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$272'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$271'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$270'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$269'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$268'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$267'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$266'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$265'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$264'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$263'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$262'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$261'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$260'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$259'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$258'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$257'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$256'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$255'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$254'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:262$proc$253'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:261$proc$252'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:260$proc$251'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:226$proc$250'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:225$proc$249'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:224$proc$248'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:223$proc$247'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:222$proc$246'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:221$proc$245'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:220$proc$244'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:219$proc$243'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:218$proc$242'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:217$proc$241'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:216$proc$240'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:215$proc$239'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:214$proc$238'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:213$proc$237'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:212$proc$236'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:211$proc$235'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$229'.
+     1/1: $0\DEQUEUE_DATA[31:30]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$223'.
+     1/1: $0\DEQUEUE_DATA[29:28]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$217'.
+     1/1: $0\DEQUEUE_DATA[27:26]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$211'.
+     1/1: $0\DEQUEUE_DATA[25:24]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$205'.
+     1/1: $0\DEQUEUE_DATA[23:22]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$199'.
+     1/1: $0\DEQUEUE_DATA[21:20]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$193'.
+     1/1: $0\DEQUEUE_DATA[19:18]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$187'.
+     1/1: $0\DEQUEUE_DATA[17:16]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$181'.
+     1/1: $0\DEQUEUE_DATA[15:14]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$175'.
+     1/1: $0\DEQUEUE_DATA[13:12]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$169'.
+     1/1: $0\DEQUEUE_DATA[11:10]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$163'.
+     1/1: $0\DEQUEUE_DATA[9:8]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$157'.
+     1/1: $0\DEQUEUE_DATA[7:6]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$151'.
+     1/1: $0\DEQUEUE_DATA[5:4]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$145'.
+     1/1: $0\DEQUEUE_DATA[3:2]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$139'.
+     1/1: $0\DEQUEUE_DATA[1:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$138'.
+     1/1: $0\buffer[63:62]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$137'.
+     1/1: $0\buffer[61:60]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$136'.
+     1/1: $0\buffer[59:58]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$135'.
+     1/1: $0\buffer[57:56]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$134'.
+     1/1: $0\buffer[55:54]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$133'.
+     1/1: $0\buffer[53:52]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$132'.
+     1/1: $0\buffer[51:50]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$131'.
+     1/1: $0\buffer[49:48]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$130'.
+     1/1: $0\buffer[47:46]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$129'.
+     1/1: $0\buffer[45:44]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$128'.
+     1/1: $0\buffer[43:42]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$127'.
+     1/1: $0\buffer[41:40]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$126'.
+     1/1: $0\buffer[39:38]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$125'.
+     1/1: $0\buffer[37:36]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$124'.
+     1/1: $0\buffer[35:34]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$123'.
+     1/1: $0\buffer[33:32]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$122'.
+     1/1: $0\buffer[31:30]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$121'.
+     1/1: $0\buffer[29:28]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$120'.
+     1/1: $0\buffer[27:26]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$119'.
+     1/1: $0\buffer[25:24]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$118'.
+     1/1: $0\buffer[23:22]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$117'.
+     1/1: $0\buffer[21:20]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$116'.
+     1/1: $0\buffer[19:18]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$115'.
+     1/1: $0\buffer[17:16]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$114'.
+     1/1: $0\buffer[15:14]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$113'.
+     1/1: $0\buffer[13:12]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$112'.
+     1/1: $0\buffer[11:10]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$111'.
+     1/1: $0\buffer[9:8]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$110'.
+     1/1: $0\buffer[7:6]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$109'.
+     1/1: $0\buffer[5:4]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$108'.
+     1/1: $0\buffer[3:2]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$107'.
+     1/1: $0\buffer[1:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:323$proc$100'.
+     1/1: $0\FREE_COUNT[5:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:308$proc$89'.
+     1/1: $0\AVAIL_COUNT[5:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:248$proc$83'.
+     1/1: $0\r_ptr[4:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:239$proc$82'.
+     1/1: $1\r_step[4:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:234$proc$78'.
+     1/1: $0\w_ptr[4:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+     1/18: $0\w_inc[0:0]
+     2/18: $0\enq[15][0:0]
+     3/18: $0\enq[14][0:0]
+     4/18: $0\enq[13][0:0]
+     5/18: $0\enq[12][0:0]
+     6/18: $0\enq[11][0:0]
+     7/18: $0\enq[10][0:0]
+     8/18: $0\enq[9][0:0]
+     9/18: $0\enq[8][0:0]
+    10/18: $0\enq[7][0:0]
+    11/18: $0\enq[6][0:0]
+    12/18: $0\enq[5][0:0]
+    13/18: $0\enq[4][0:0]
+    14/18: $0\enq[3][0:0]
+    15/18: $0\enq[2][0:0]
+    16/18: $0\enq[1][0:0]
+    17/18: $0\enq[0][0:0]
+    18/18: $0\w_inc_val[4:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fifo_opt.\r_data[5]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$314'.
+No latch inferred for signal `\fifo_opt.\w_mask[5]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$312'.
+No latch inferred for signal `\fifo_opt.\w_data[5]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$310'.
+No latch inferred for signal `\fifo_opt.\r_data[4]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$308'.
+No latch inferred for signal `\fifo_opt.\w_mask[4]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$306'.
+No latch inferred for signal `\fifo_opt.\w_data[4]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$304'.
+No latch inferred for signal `\fifo_opt.\r_data[3]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$302'.
+No latch inferred for signal `\fifo_opt.\w_mask[3]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$300'.
+No latch inferred for signal `\fifo_opt.\w_data[3]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$298'.
+No latch inferred for signal `\fifo_opt.\r_data[2]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$296'.
+No latch inferred for signal `\fifo_opt.\w_mask[2]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$294'.
+No latch inferred for signal `\fifo_opt.\w_data[2]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$292'.
+No latch inferred for signal `\fifo_opt.\r_data[1]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$290'.
+No latch inferred for signal `\fifo_opt.\w_mask[1]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$288'.
+No latch inferred for signal `\fifo_opt.\w_data[1]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$286'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [15]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$285'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [31:30]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$284'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [14]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$283'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [29:28]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$282'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [13]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$281'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [27:26]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$280'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [12]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$279'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [25:24]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$278'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [11]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$277'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [23:22]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$276'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [10]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$275'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [21:20]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$274'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [9]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$273'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [19:18]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$272'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [8]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$271'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [17:16]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$270'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [7]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$269'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [15:14]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$268'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [6]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$267'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [13:12]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$266'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [5]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$265'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [11:10]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$264'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [4]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$263'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [9:8]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$262'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [3]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$261'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [7:6]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$260'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [2]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$259'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [5:4]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$258'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [1]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$257'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [3:2]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$256'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [0]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$255'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [1:0]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$254'.
+No latch inferred for signal `\fifo_opt.\r_data[0]' from process `\fifo_opt.$testes/fifo_opt.v:262$proc$253'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [31:16]' from process `\fifo_opt.$testes/fifo_opt.v:261$proc$252'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [63:32]' from process `\fifo_opt.$testes/fifo_opt.v:260$proc$251'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[15]' from process `\fifo_opt.$testes/fifo_opt.v:226$proc$250'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[14]' from process `\fifo_opt.$testes/fifo_opt.v:225$proc$249'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[13]' from process `\fifo_opt.$testes/fifo_opt.v:224$proc$248'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[12]' from process `\fifo_opt.$testes/fifo_opt.v:223$proc$247'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[11]' from process `\fifo_opt.$testes/fifo_opt.v:222$proc$246'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[10]' from process `\fifo_opt.$testes/fifo_opt.v:221$proc$245'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[9]' from process `\fifo_opt.$testes/fifo_opt.v:220$proc$244'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[8]' from process `\fifo_opt.$testes/fifo_opt.v:219$proc$243'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[7]' from process `\fifo_opt.$testes/fifo_opt.v:218$proc$242'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[6]' from process `\fifo_opt.$testes/fifo_opt.v:217$proc$241'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[5]' from process `\fifo_opt.$testes/fifo_opt.v:216$proc$240'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[4]' from process `\fifo_opt.$testes/fifo_opt.v:215$proc$239'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[3]' from process `\fifo_opt.$testes/fifo_opt.v:214$proc$238'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[2]' from process `\fifo_opt.$testes/fifo_opt.v:213$proc$237'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[1]' from process `\fifo_opt.$testes/fifo_opt.v:212$proc$236'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[0]' from process `\fifo_opt.$testes/fifo_opt.v:211$proc$235'.
+No latch inferred for signal `\fifo_opt.\r_step' from process `\fifo_opt.$testes/fifo_opt.v:239$proc$82'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [31:30]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$229'.
+  created $dff cell `$procdff$712' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [29:28]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$223'.
+  created $dff cell `$procdff$713' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [27:26]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$217'.
+  created $dff cell `$procdff$714' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [25:24]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$211'.
+  created $dff cell `$procdff$715' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [23:22]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$205'.
+  created $dff cell `$procdff$716' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [21:20]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$199'.
+  created $dff cell `$procdff$717' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [19:18]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$193'.
+  created $dff cell `$procdff$718' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [17:16]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$187'.
+  created $dff cell `$procdff$719' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [15:14]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$181'.
+  created $dff cell `$procdff$720' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [13:12]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$175'.
+  created $dff cell `$procdff$721' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [11:10]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$169'.
+  created $dff cell `$procdff$722' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [9:8]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$163'.
+  created $dff cell `$procdff$723' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [7:6]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$157'.
+  created $dff cell `$procdff$724' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [5:4]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$151'.
+  created $dff cell `$procdff$725' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [3:2]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$145'.
+  created $dff cell `$procdff$726' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [1:0]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$139'.
+  created $dff cell `$procdff$727' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [63:62]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$138'.
+  created $dff cell `$procdff$728' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [61:60]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$137'.
+  created $dff cell `$procdff$729' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [59:58]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$136'.
+  created $dff cell `$procdff$730' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [57:56]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$135'.
+  created $dff cell `$procdff$731' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [55:54]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$134'.
+  created $dff cell `$procdff$732' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [53:52]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$133'.
+  created $dff cell `$procdff$733' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [51:50]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$132'.
+  created $dff cell `$procdff$734' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [49:48]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$131'.
+  created $dff cell `$procdff$735' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [47:46]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$130'.
+  created $dff cell `$procdff$736' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [45:44]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$129'.
+  created $dff cell `$procdff$737' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [43:42]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$128'.
+  created $dff cell `$procdff$738' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [41:40]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$127'.
+  created $dff cell `$procdff$739' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [39:38]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$126'.
+  created $dff cell `$procdff$740' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [37:36]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$125'.
+  created $dff cell `$procdff$741' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [35:34]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$124'.
+  created $dff cell `$procdff$742' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [33:32]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$123'.
+  created $dff cell `$procdff$743' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [31:30]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$122'.
+  created $dff cell `$procdff$744' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [29:28]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$121'.
+  created $dff cell `$procdff$745' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [27:26]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$120'.
+  created $dff cell `$procdff$746' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [25:24]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$119'.
+  created $dff cell `$procdff$747' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [23:22]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$118'.
+  created $dff cell `$procdff$748' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [21:20]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$117'.
+  created $dff cell `$procdff$749' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [19:18]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$116'.
+  created $dff cell `$procdff$750' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [17:16]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$115'.
+  created $dff cell `$procdff$751' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [15:14]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$114'.
+  created $dff cell `$procdff$752' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [13:12]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$113'.
+  created $dff cell `$procdff$753' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [11:10]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$112'.
+  created $dff cell `$procdff$754' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [9:8]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$111'.
+  created $dff cell `$procdff$755' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [7:6]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$110'.
+  created $dff cell `$procdff$756' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [5:4]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$109'.
+  created $dff cell `$procdff$757' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [3:2]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$108'.
+  created $dff cell `$procdff$758' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [1:0]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$107'.
+  created $dff cell `$procdff$759' with positive edge clock.
+Creating register for signal `\fifo_opt.\FREE_COUNT' using process `\fifo_opt.$testes/fifo_opt.v:323$proc$100'.
+  created $dff cell `$procdff$760' with positive edge clock.
+Creating register for signal `\fifo_opt.\AVAIL_COUNT' using process `\fifo_opt.$testes/fifo_opt.v:308$proc$89'.
+  created $dff cell `$procdff$761' with positive edge clock.
+Creating register for signal `\fifo_opt.\r_ptr' using process `\fifo_opt.$testes/fifo_opt.v:248$proc$83'.
+  created $dff cell `$procdff$762' with positive edge clock.
+Creating register for signal `\fifo_opt.\w_ptr' using process `\fifo_opt.$testes/fifo_opt.v:234$proc$78'.
+  created $dff cell `$procdff$763' with positive edge clock.
+Creating register for signal `\fifo_opt.\w_inc' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$764' with positive edge clock.
+Creating register for signal `\fifo_opt.\w_inc_val' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$765' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[0]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$766' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[1]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$767' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[2]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$768' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[3]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$769' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[4]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$770' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[5]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$771' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[6]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$772' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[7]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$773' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[8]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$774' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[9]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$775' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[10]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$776' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[11]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$777' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[12]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$778' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[13]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$779' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[14]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$780' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[15]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+  created $dff cell `$procdff$781' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$314'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$312'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$310'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$308'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$306'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$304'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$302'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$300'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$298'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$296'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$294'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$292'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$290'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$288'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$286'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$285'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$284'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$283'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$282'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$281'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$280'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$279'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$278'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$277'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$276'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$275'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$274'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$273'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$272'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$271'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$270'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$269'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$268'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$267'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$266'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$265'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$264'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$263'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$262'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$261'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$260'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$259'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$258'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$257'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$256'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$255'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$254'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:262$proc$253'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:261$proc$252'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:260$proc$251'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:226$proc$250'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:225$proc$249'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:224$proc$248'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:223$proc$247'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:222$proc$246'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:221$proc$245'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:220$proc$244'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:219$proc$243'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:218$proc$242'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:217$proc$241'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:216$proc$240'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:215$proc$239'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:214$proc$238'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:213$proc$237'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:212$proc$236'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:211$proc$235'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$229'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$229'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$223'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$223'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$217'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$217'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$211'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$211'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$205'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$205'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$199'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$199'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$193'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$193'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$187'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$187'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$181'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$181'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$175'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$175'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$169'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$169'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$163'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$163'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$157'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$157'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$151'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$151'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$145'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$145'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$139'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$139'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$138'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$138'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$137'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$137'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$136'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$136'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$135'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$135'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$134'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$134'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$133'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$133'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$132'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$132'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$131'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$131'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$130'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$130'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$129'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$129'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$128'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$128'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$127'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$127'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$126'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$126'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$125'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$125'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$124'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$124'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$123'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$123'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$122'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$122'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$121'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$121'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$120'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$120'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$119'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$119'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$118'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$118'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$117'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$117'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$116'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$116'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$115'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$115'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$114'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$114'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$113'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$113'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$112'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$112'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$111'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$111'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$110'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$110'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$109'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$109'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$108'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$108'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$107'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$107'.
+Found and cleaned up 3 empty switches in `\fifo_opt.$testes/fifo_opt.v:323$proc$100'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:323$proc$100'.
+Found and cleaned up 4 empty switches in `\fifo_opt.$testes/fifo_opt.v:308$proc$89'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:308$proc$89'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:248$proc$83'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:248$proc$83'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:239$proc$82'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:239$proc$82'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:234$proc$78'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:234$proc$78'.
+Found and cleaned up 4 empty switches in `\fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:65$proc$1'.
+Cleaned up 80 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~3 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.4. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_opt...
+Found and reported 0 problems.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 301 unused wires.
+<suppressed ~1 debug messages>
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 421 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 323 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 304 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~351 debug messages>
+Removed a total of 117 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~530 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 304 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 290 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 278 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 270 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 151 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~578 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 270 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 270 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~578 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 270 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$712 ($dff) from module fifo_opt (D = \dequeue_shifted [31:30], Q = \DEQUEUE_DATA [31:30]).
+Adding EN signal on $procdff$713 ($dff) from module fifo_opt (D = \dequeue_shifted [29:28], Q = \DEQUEUE_DATA [29:28]).
+Adding EN signal on $procdff$714 ($dff) from module fifo_opt (D = \dequeue_shifted [27:26], Q = \DEQUEUE_DATA [27:26]).
+Adding EN signal on $procdff$715 ($dff) from module fifo_opt (D = \dequeue_shifted [25:24], Q = \DEQUEUE_DATA [25:24]).
+Adding EN signal on $procdff$716 ($dff) from module fifo_opt (D = \dequeue_shifted [23:22], Q = \DEQUEUE_DATA [23:22]).
+Adding EN signal on $procdff$717 ($dff) from module fifo_opt (D = \dequeue_shifted [21:20], Q = \DEQUEUE_DATA [21:20]).
+Adding EN signal on $procdff$718 ($dff) from module fifo_opt (D = \dequeue_shifted [19:18], Q = \DEQUEUE_DATA [19:18]).
+Adding EN signal on $procdff$719 ($dff) from module fifo_opt (D = \dequeue_shifted [17:16], Q = \DEQUEUE_DATA [17:16]).
+Adding EN signal on $procdff$720 ($dff) from module fifo_opt (D = \dequeue_shifted [15:14], Q = \DEQUEUE_DATA [15:14]).
+Adding EN signal on $procdff$721 ($dff) from module fifo_opt (D = \dequeue_shifted [13:12], Q = \DEQUEUE_DATA [13:12]).
+Adding EN signal on $procdff$722 ($dff) from module fifo_opt (D = \dequeue_shifted [11:10], Q = \DEQUEUE_DATA [11:10]).
+Adding EN signal on $procdff$723 ($dff) from module fifo_opt (D = \dequeue_shifted [9:8], Q = \DEQUEUE_DATA [9:8]).
+Adding EN signal on $procdff$724 ($dff) from module fifo_opt (D = \dequeue_shifted [7:6], Q = \DEQUEUE_DATA [7:6]).
+Adding EN signal on $procdff$725 ($dff) from module fifo_opt (D = \dequeue_shifted [5:4], Q = \DEQUEUE_DATA [5:4]).
+Adding EN signal on $procdff$726 ($dff) from module fifo_opt (D = \dequeue_shifted [3:2], Q = \DEQUEUE_DATA [3:2]).
+Adding EN signal on $procdff$727 ($dff) from module fifo_opt (D = \dequeue_shifted [1:0], Q = \DEQUEUE_DATA [1:0]).
+Adding EN signal on $procdff$728 ($dff) from module fifo_opt (D = \w_data[5] [63:62], Q = \buffer [63:62]).
+Adding EN signal on $procdff$729 ($dff) from module fifo_opt (D = \w_data[5] [61:60], Q = \buffer [61:60]).
+Adding EN signal on $procdff$730 ($dff) from module fifo_opt (D = \w_data[5] [59:58], Q = \buffer [59:58]).
+Adding EN signal on $procdff$731 ($dff) from module fifo_opt (D = \w_data[5] [57:56], Q = \buffer [57:56]).
+Adding EN signal on $procdff$732 ($dff) from module fifo_opt (D = \w_data[5] [55:54], Q = \buffer [55:54]).
+Adding EN signal on $procdff$733 ($dff) from module fifo_opt (D = \w_data[5] [53:52], Q = \buffer [53:52]).
+Adding EN signal on $procdff$734 ($dff) from module fifo_opt (D = \w_data[5] [51:50], Q = \buffer [51:50]).
+Adding EN signal on $procdff$735 ($dff) from module fifo_opt (D = \w_data[5] [49:48], Q = \buffer [49:48]).
+Adding EN signal on $procdff$736 ($dff) from module fifo_opt (D = \w_data[5] [47:46], Q = \buffer [47:46]).
+Adding EN signal on $procdff$737 ($dff) from module fifo_opt (D = \w_data[5] [45:44], Q = \buffer [45:44]).
+Adding EN signal on $procdff$738 ($dff) from module fifo_opt (D = \w_data[5] [43:42], Q = \buffer [43:42]).
+Adding EN signal on $procdff$739 ($dff) from module fifo_opt (D = \w_data[5] [41:40], Q = \buffer [41:40]).
+Adding EN signal on $procdff$740 ($dff) from module fifo_opt (D = \w_data[5] [39:38], Q = \buffer [39:38]).
+Adding EN signal on $procdff$741 ($dff) from module fifo_opt (D = \w_data[5] [37:36], Q = \buffer [37:36]).
+Adding EN signal on $procdff$742 ($dff) from module fifo_opt (D = \w_data[5] [35:34], Q = \buffer [35:34]).
+Adding EN signal on $procdff$743 ($dff) from module fifo_opt (D = \w_data[5] [33:32], Q = \buffer [33:32]).
+Adding EN signal on $procdff$744 ($dff) from module fifo_opt (D = \w_data[5] [31:30], Q = \buffer [31:30]).
+Adding EN signal on $procdff$745 ($dff) from module fifo_opt (D = \w_data[5] [29:28], Q = \buffer [29:28]).
+Adding EN signal on $procdff$746 ($dff) from module fifo_opt (D = \w_data[5] [27:26], Q = \buffer [27:26]).
+Adding EN signal on $procdff$747 ($dff) from module fifo_opt (D = \w_data[5] [25:24], Q = \buffer [25:24]).
+Adding EN signal on $procdff$748 ($dff) from module fifo_opt (D = \w_data[5] [23:22], Q = \buffer [23:22]).
+Adding EN signal on $procdff$749 ($dff) from module fifo_opt (D = \w_data[5] [21:20], Q = \buffer [21:20]).
+Adding EN signal on $procdff$750 ($dff) from module fifo_opt (D = \w_data[5] [19:18], Q = \buffer [19:18]).
+Adding EN signal on $procdff$751 ($dff) from module fifo_opt (D = \w_data[5] [17:16], Q = \buffer [17:16]).
+Adding EN signal on $procdff$752 ($dff) from module fifo_opt (D = \w_data[5] [15:14], Q = \buffer [15:14]).
+Adding EN signal on $procdff$753 ($dff) from module fifo_opt (D = \w_data[5] [13:12], Q = \buffer [13:12]).
+Adding EN signal on $procdff$754 ($dff) from module fifo_opt (D = \w_data[5] [11:10], Q = \buffer [11:10]).
+Adding EN signal on $procdff$755 ($dff) from module fifo_opt (D = \w_data[5] [9:8], Q = \buffer [9:8]).
+Adding EN signal on $procdff$756 ($dff) from module fifo_opt (D = \w_data[5] [7:6], Q = \buffer [7:6]).
+Adding EN signal on $procdff$757 ($dff) from module fifo_opt (D = \w_data[5] [5:4], Q = \buffer [5:4]).
+Adding EN signal on $procdff$758 ($dff) from module fifo_opt (D = \w_data[5] [3:2], Q = \buffer [3:2]).
+Adding EN signal on $procdff$759 ($dff) from module fifo_opt (D = \w_data[5] [1:0], Q = \buffer [1:0]).
+Adding SRST signal on $procdff$760 ($dff) from module fifo_opt (D = $procmux$465_Y, Q = \FREE_COUNT, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$894 ($sdff) from module fifo_opt (D = $procmux$460_Y, Q = \FREE_COUNT).
+Adding SRST signal on $procdff$761 ($dff) from module fifo_opt (D = $procmux$476_Y, Q = \AVAIL_COUNT, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$896 ($sdff) from module fifo_opt (D = $procmux$476_Y, Q = \AVAIL_COUNT).
+Adding SRST signal on $procdff$762 ($dff) from module fifo_opt (D = $procmux$481_Y, Q = \r_ptr, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$900 ($sdff) from module fifo_opt (D = $testes/fifo_opt.v:250$add$87_Y, Q = \r_ptr).
+Adding SRST signal on $procdff$763 ($dff) from module fifo_opt (D = $procmux$491_Y, Q = \w_ptr, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$902 ($sdff) from module fifo_opt (D = $testes/fifo_opt.v:236$add$81_Y, Q = \w_ptr).
+Adding SRST signal on $procdff$764 ($dff) from module fifo_opt (D = $procmux$497_Y, Q = \w_inc, rval = 1'1).
+Adding EN signal on $procdff$765 ($dff) from module fifo_opt (D = $0\w_inc_val[4:0], Q = \w_inc_val).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 74 unused cells and 74 unused wires.
+<suppressed ~75 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~2 debug messages>
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~242 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 231 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 216 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~242 debug messages>
+
+2.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 216 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:75$gt$13 ($gt).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:76$gt$14 ($gt).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:77$gt$15 ($gt).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:78$gt$16 ($gt).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:79$gt$17 ($gt).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:80$gt$18 ($gt).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:81$gt$19 ($gt).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:82$gt$20 ($gt).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:96$gt$33 ($gt).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:98$gt$35 ($gt).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:100$gt$37 ($gt).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:102$gt$39 ($gt).
+Removed top 30 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:118$gt$54 ($gt).
+Removed top 30 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:122$gt$58 ($gt).
+Removed top 31 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:134$gt$69 ($gt).
+Removed top 31 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:142$gt$77 ($gt).
+Removed top 1 bits (of 6) from port A of cell fifo_opt.$testes/fifo_opt.v:330$sub$104 ($sub).
+Removed top 2 bits (of 6) from port A of cell fifo_opt.$testes/fifo_opt.v:331$sub$105 ($sub).
+Removed top 3 bits (of 6) from port A of cell fifo_opt.$testes/fifo_opt.v:332$sub$106 ($sub).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$143 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$149 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$155 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$161 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$167 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$173 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$179 ($le).
+Removed top 28 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$185 ($le).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$191 ($le).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$197 ($le).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$203 ($le).
+Removed top 29 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$209 ($le).
+Removed top 30 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$215 ($le).
+Removed top 30 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$221 ($le).
+Removed top 31 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$227 ($le).
+Removed top 31 bits (of 32) from port B of cell fifo_opt.$testes/fifo_opt.v:299$le$233 ($le).
+Removed top 30 bits (of 64) from mux cell fifo_opt.$testes/fifo_opt.v:272$ternary$287 ($mux).
+Removed top 15 bits (of 32) from mux cell fifo_opt.$testes/fifo_opt.v:274$ternary$289 ($mux).
+Removed top 26 bits (of 64) from mux cell fifo_opt.$testes/fifo_opt.v:272$ternary$293 ($mux).
+Removed top 13 bits (of 32) from mux cell fifo_opt.$testes/fifo_opt.v:274$ternary$295 ($mux).
+Removed top 18 bits (of 64) from mux cell fifo_opt.$testes/fifo_opt.v:272$ternary$299 ($mux).
+Removed top 9 bits (of 32) from mux cell fifo_opt.$testes/fifo_opt.v:274$ternary$301 ($mux).
+Removed top 2 bits (of 64) from mux cell fifo_opt.$testes/fifo_opt.v:272$ternary$305 ($mux).
+Removed top 1 bits (of 32) from mux cell fifo_opt.$testes/fifo_opt.v:274$ternary$307 ($mux).
+Removed top 32 bits (of 64) from mux cell fifo_opt.$testes/fifo_opt.v:276$ternary$315 ($mux).
+Removed top 1 bits (of 2) from port B of cell fifo_opt.$procmux$489_CMP0 ($eq).
+Removed top 32 bits (of 64) from wire fifo_opt.r_data[5].
+Removed top 1 bits (of 32) from wire fifo_opt.w_mask[4].
+Removed top 9 bits (of 32) from wire fifo_opt.w_mask[3].
+Removed top 13 bits (of 32) from wire fifo_opt.w_mask[2].
+Removed top 15 bits (of 32) from wire fifo_opt.w_mask[1].
+Removed top 16 bits (of 32) from wire fifo_opt.w_mask[0].
+Removed top 2 bits (of 64) from wire fifo_opt.w_data[4].
+Removed top 18 bits (of 64) from wire fifo_opt.w_data[3].
+Removed top 26 bits (of 64) from wire fifo_opt.w_data[2].
+Removed top 30 bits (of 64) from wire fifo_opt.w_data[1].
+Removed top 32 bits (of 64) from wire fifo_opt.w_data[0].
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fifo_opt:
+  creating $macc model for $testes/fifo_opt.v:332$sub$106 ($sub).
+  creating $macc model for $testes/fifo_opt.v:331$sub$105 ($sub).
+  creating $macc model for $testes/fifo_opt.v:330$sub$104 ($sub).
+  creating $macc model for $testes/fifo_opt.v:329$sub$103 ($sub).
+  creating $macc model for $testes/fifo_opt.v:319$sub$99 ($sub).
+  creating $macc model for $testes/fifo_opt.v:316$add$97 ($add).
+  creating $macc model for $testes/fifo_opt.v:313$sub$95 ($sub).
+  creating $macc model for $testes/fifo_opt.v:250$add$87 ($add).
+  creating $macc model for $testes/fifo_opt.v:236$add$81 ($add).
+  creating $alu model for $macc $testes/fifo_opt.v:236$add$81.
+  creating $alu model for $macc $testes/fifo_opt.v:250$add$87.
+  creating $alu model for $macc $testes/fifo_opt.v:313$sub$95.
+  creating $alu model for $macc $testes/fifo_opt.v:316$add$97.
+  creating $alu model for $macc $testes/fifo_opt.v:319$sub$99.
+  creating $alu model for $macc $testes/fifo_opt.v:329$sub$103.
+  creating $alu model for $macc $testes/fifo_opt.v:330$sub$104.
+  creating $alu model for $macc $testes/fifo_opt.v:331$sub$105.
+  creating $alu model for $macc $testes/fifo_opt.v:332$sub$106.
+  creating $alu model for $testes/fifo_opt.v:299$le$233 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$227 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$221 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$215 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$209 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$203 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$197 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$191 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$185 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$179 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$173 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$167 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$161 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$155 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$149 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:299$le$143 ($le): new $alu
+  creating $alu model for $testes/fifo_opt.v:142$gt$77 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:134$gt$69 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:122$gt$58 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:118$gt$54 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:102$gt$39 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:100$gt$37 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:98$gt$35 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:96$gt$33 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:82$gt$20 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:81$gt$19 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:80$gt$18 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:79$gt$17 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:78$gt$16 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:77$gt$15 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:76$gt$14 ($gt): new $alu
+  creating $alu model for $testes/fifo_opt.v:75$gt$13 ($gt): new $alu
+  creating $alu cell for $testes/fifo_opt.v:75$gt$13: $auto$alumacc.cc:578:replace_alu$953
+  creating $alu cell for $testes/fifo_opt.v:76$gt$14: $auto$alumacc.cc:578:replace_alu$964
+  creating $alu cell for $testes/fifo_opt.v:77$gt$15: $auto$alumacc.cc:578:replace_alu$975
+  creating $alu cell for $testes/fifo_opt.v:78$gt$16: $auto$alumacc.cc:578:replace_alu$986
+  creating $alu cell for $testes/fifo_opt.v:79$gt$17: $auto$alumacc.cc:578:replace_alu$997
+  creating $alu cell for $testes/fifo_opt.v:80$gt$18: $auto$alumacc.cc:578:replace_alu$1008
+  creating $alu cell for $testes/fifo_opt.v:81$gt$19: $auto$alumacc.cc:578:replace_alu$1019
+  creating $alu cell for $testes/fifo_opt.v:82$gt$20: $auto$alumacc.cc:578:replace_alu$1030
+  creating $alu cell for $testes/fifo_opt.v:96$gt$33: $auto$alumacc.cc:578:replace_alu$1041
+  creating $alu cell for $testes/fifo_opt.v:98$gt$35: $auto$alumacc.cc:578:replace_alu$1052
+  creating $alu cell for $testes/fifo_opt.v:100$gt$37: $auto$alumacc.cc:578:replace_alu$1063
+  creating $alu cell for $testes/fifo_opt.v:102$gt$39: $auto$alumacc.cc:578:replace_alu$1074
+  creating $alu cell for $testes/fifo_opt.v:118$gt$54: $auto$alumacc.cc:578:replace_alu$1085
+  creating $alu cell for $testes/fifo_opt.v:122$gt$58: $auto$alumacc.cc:578:replace_alu$1096
+  creating $alu cell for $testes/fifo_opt.v:134$gt$69: $auto$alumacc.cc:578:replace_alu$1107
+  creating $alu cell for $testes/fifo_opt.v:142$gt$77: $auto$alumacc.cc:578:replace_alu$1118
+  creating $alu cell for $testes/fifo_opt.v:299$le$143: $auto$alumacc.cc:578:replace_alu$1129
+  creating $alu cell for $testes/fifo_opt.v:299$le$149: $auto$alumacc.cc:578:replace_alu$1138
+  creating $alu cell for $testes/fifo_opt.v:299$le$155: $auto$alumacc.cc:578:replace_alu$1147
+  creating $alu cell for $testes/fifo_opt.v:299$le$161: $auto$alumacc.cc:578:replace_alu$1156
+  creating $alu cell for $testes/fifo_opt.v:299$le$167: $auto$alumacc.cc:578:replace_alu$1165
+  creating $alu cell for $testes/fifo_opt.v:299$le$173: $auto$alumacc.cc:578:replace_alu$1174
+  creating $alu cell for $testes/fifo_opt.v:299$le$179: $auto$alumacc.cc:578:replace_alu$1183
+  creating $alu cell for $testes/fifo_opt.v:299$le$185: $auto$alumacc.cc:578:replace_alu$1192
+  creating $alu cell for $testes/fifo_opt.v:299$le$191: $auto$alumacc.cc:578:replace_alu$1201
+  creating $alu cell for $testes/fifo_opt.v:299$le$197: $auto$alumacc.cc:578:replace_alu$1210
+  creating $alu cell for $testes/fifo_opt.v:299$le$203: $auto$alumacc.cc:578:replace_alu$1219
+  creating $alu cell for $testes/fifo_opt.v:299$le$209: $auto$alumacc.cc:578:replace_alu$1228
+  creating $alu cell for $testes/fifo_opt.v:299$le$215: $auto$alumacc.cc:578:replace_alu$1237
+  creating $alu cell for $testes/fifo_opt.v:299$le$221: $auto$alumacc.cc:578:replace_alu$1246
+  creating $alu cell for $testes/fifo_opt.v:299$le$227: $auto$alumacc.cc:578:replace_alu$1255
+  creating $alu cell for $testes/fifo_opt.v:299$le$233: $auto$alumacc.cc:578:replace_alu$1264
+  creating $alu cell for $testes/fifo_opt.v:332$sub$106: $auto$alumacc.cc:578:replace_alu$1273
+  creating $alu cell for $testes/fifo_opt.v:331$sub$105: $auto$alumacc.cc:578:replace_alu$1276
+  creating $alu cell for $testes/fifo_opt.v:330$sub$104: $auto$alumacc.cc:578:replace_alu$1279
+  creating $alu cell for $testes/fifo_opt.v:329$sub$103: $auto$alumacc.cc:578:replace_alu$1282
+  creating $alu cell for $testes/fifo_opt.v:319$sub$99: $auto$alumacc.cc:578:replace_alu$1285
+  creating $alu cell for $testes/fifo_opt.v:316$add$97: $auto$alumacc.cc:578:replace_alu$1288
+  creating $alu cell for $testes/fifo_opt.v:313$sub$95: $auto$alumacc.cc:578:replace_alu$1291
+  creating $alu cell for $testes/fifo_opt.v:250$add$87: $auto$alumacc.cc:578:replace_alu$1294
+  creating $alu cell for $testes/fifo_opt.v:236$add$81: $auto$alumacc.cc:578:replace_alu$1297
+  created 41 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~6 debug messages>
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 326 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~242 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 326 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$862 ($dffe) from module fifo_opt (D = \w_data[4] [31:30], Q = \buffer [63:62], rval = 2'00).
+Adding SRST signal on $auto$ff.cc:337:slice$878 ($dffe) from module fifo_opt (D = \w_data[4] [31:30], Q = \buffer [31:30], rval = 2'00).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 42 unused wires.
+<suppressed ~3 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~241 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 324 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~21 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 343 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 327 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 327 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~205 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+    Consolidated identical input bits for $mux cell $procmux$704:
+      Old ports: A={ \ENQUEUE_COUNT [1:0] 3'000 }, B={ \ENQUEUE_COUNT [2:0] 2'00 }, Y=$procmux$704_Y
+      New ports: A={ \ENQUEUE_COUNT [1:0] 1'0 }, B=\ENQUEUE_COUNT [2:0], Y=$procmux$704_Y [4:2]
+      New connections: $procmux$704_Y [1:0] = 2'00
+  Optimizing cells in module \fifo_opt.
+    Consolidated identical input bits for $mux cell $procmux$707:
+      Old ports: A=$procmux$704_Y, B={ \ENQUEUE_COUNT [3:0] 1'0 }, Y=$procmux$707_Y
+      New ports: A={ $procmux$704_Y [4:2] 1'0 }, B=\ENQUEUE_COUNT [3:0], Y=$procmux$707_Y [4:1]
+      New connections: $procmux$707_Y [0] = 1'0
+  Optimizing cells in module \fifo_opt.
+Performed a total of 2 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 327 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$460 in front of them:
+        $auto$alumacc.cc:578:replace_alu$1273
+        $auto$alumacc.cc:578:replace_alu$1276
+        $auto$alumacc.cc:578:replace_alu$1279
+        $auto$alumacc.cc:578:replace_alu$1282
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~207 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+    Consolidated identical input bits for $pmux cell $auto$opt_share.cc:247:merge_operators$1351:
+      Old ports: A=6'100000, B=18'010000001000000100, Y=$auto$rtlil.cc:3335:Pmux$1352
+      New ports: A=4'1000, B=12'010000100001, Y=$auto$rtlil.cc:3335:Pmux$1352 [5:2]
+      New connections: $auto$rtlil.cc:3335:Pmux$1352 [1:0] = 2'00
+    Consolidated identical input bits for $pmux cell $procmux$460:
+      Old ports: A=$auto$opt_share.cc:223:merge_operators$1350, B={ $auto$opt_share.cc:223:merge_operators$1350 $auto$opt_share.cc:223:merge_operators$1350 $auto$opt_share.cc:223:merge_operators$1350 }, Y=$procmux$460_Y
+      New connections: $procmux$460_Y = $auto$opt_share.cc:223:merge_operators$1350
+  Optimizing cells in module \fifo_opt.
+Performed a total of 2 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 324 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$907 ($dffe) from module fifo_opt (D = \ENQUEUE_COUNT [0], Q = \w_inc_val [0], rval = 1'0).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~205 debug messages>
+
+2.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+Performed a total of 0 changes.
+
+2.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 325 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.19.22. Executing OPT_SHARE pass.
+
+2.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+
+2.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+
+2.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$dad13a281fa6a9ffd6dd427a87dc9a952e80e9ea\_90_alu for cells of type $alu.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_90_alu for cells of type $alu.
+Using template $paramod$constmap:4163c5dc0c146ac9c68ac16c132e700789b057a2$paramod$feecc7a0dbd012970970f2858f15e786e251f677\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$2116a631f856d4d4902c2618dca73dafa3b8c9c0\_90_alu for cells of type $alu.
+Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
+Using template $paramod$8b1a36ab2238111d2a0f4cb4ef2e14f2a55fc1f9\_90_alu for cells of type $alu.
+Using template $paramod$5ccf584370207a3ccc3032757a8e590623d4de56\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$eae5c6d909a05153739c7821f34da2cbc0422532\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_90_alu for cells of type $alu.
+Using template $paramod$e04283ca12514baf3d204c6994bec8f178dd89f8\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2592 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~1175 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 1809 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 1637 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 1575 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 1558 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 1550 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 1548 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~783 debug messages>
+Removed a total of 261 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$1358 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [31], Q = \DEQUEUE_DATA [31], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1364 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [29], Q = \DEQUEUE_DATA [29], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1368 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [27], Q = \DEQUEUE_DATA [27], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1420 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [25], Q = \DEQUEUE_DATA [25], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1433 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [23], Q = \DEQUEUE_DATA [23], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1438 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [21], Q = \DEQUEUE_DATA [21], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1442 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [19], Q = \DEQUEUE_DATA [19], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1446 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [17], Q = \DEQUEUE_DATA [17], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1357 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [30], Q = \DEQUEUE_DATA [30], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1363 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [28], Q = \DEQUEUE_DATA [28], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1367 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [26], Q = \DEQUEUE_DATA [26], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1419 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [24], Q = \DEQUEUE_DATA [24], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1432 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [22], Q = \DEQUEUE_DATA [22], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1437 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [20], Q = \DEQUEUE_DATA [20], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1441 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [18], Q = \DEQUEUE_DATA [18], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1445 ($_DFFE_PP_) from module fifo_opt (D = $techmap$testes/fifo_opt.v:292$shr$88.$10\buffer[31:0] [16], Q = \DEQUEUE_DATA [16], rval = 1'0).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 134 unused cells and 1844 unused wires.
+<suppressed ~135 debug messages>
+
+2.21.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.21.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~2 debug messages>
+
+2.21.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 1412 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Removed a total of 0 cells.
+
+2.21.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Removed 2 unused cells and 3 unused wires.
+<suppressed ~3 debug messages>
+
+2.21.10. Finished fast OPT passes.
+
+2.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fifo_opt'. Setting top module to fifo_opt.
+
+2.22.1. Analyzing design hierarchy..
+Top module:  \fifo_opt
+
+2.22.2. Analyzing design hierarchy..
+Top module:  \fifo_opt
+Removed 0 unused modules.
+
+2.23. Printing statistics.
+
+=== fifo_opt ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      441 wires
+     1817 wire bits
+       72 public wires
+     1061 public wire bits
+       14 ports
+       98 port bits
+     1410 cells
+      204   $_AND_
+       80   $_DFFE_PP_
+       16   $_DFF_P_
+      821   $_MUX_
+       76   $_NOT_
+      112   $_OR_
+        3   $_SDFFCE_PN0P_
+       18   $_SDFFCE_PP0P_
+       22   $_SDFFE_PP0P_
+        1   $_SDFF_PP1_
+       57   $_XOR_
+
+2.24. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_opt...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== fifo_opt ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      441 wires
+     1817 wire bits
+       72 public wires
+     1061 public wire bits
+       14 ports
+       98 port bits
+     1410 cells
+      204   $_AND_
+       80   $_DFFE_PP_
+       16   $_DFF_P_
+      821   $_MUX_
+       76   $_NOT_
+      112   $_OR_
+        3   $_SDFFCE_PN0P_
+       18   $_SDFFCE_PP0P_
+       22   $_SDFFE_PP0P_
+        1   $_SDFF_PP1_
+       57   $_XOR_
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 6379fbe98e, time: 0.33s, user: 0.34s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 22% 33x opt_expr (0 sec), 18% 1x techmap (0 sec), ...

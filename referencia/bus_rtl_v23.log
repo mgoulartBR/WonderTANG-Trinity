@@ -1,0 +1,2 @@
+PASS BUS_INTEGRATION total=672 legacy=78 v9990=96 unrelated=498
+integration_lab/bus_tb.sv:110: $finish called at 490860000 (1ps)

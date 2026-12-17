@@ -1,0 +1,1 @@
+NO_TIMING_REPORT: PnR did not generate budget.tr

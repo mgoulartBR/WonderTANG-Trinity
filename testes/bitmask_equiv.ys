@@ -1,0 +1,8 @@
+read_verilog -sv testes/bitmask_gold.v testes/bitmask_opt.v
+proc
+memory_map
+opt
+miter -equiv -flatten bitmask_gold bitmask_opt bitmask_miter
+hierarchy -top bitmask_miter
+opt
+sat -seq 3 -set-init-zero -prove-skip 1 -prove trigger 0 -verify

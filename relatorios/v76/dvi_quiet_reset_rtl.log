@@ -1,0 +1,3 @@
+TRACE releases=2195 violations=0 min_before=175490ps min_after=193596ps edges=129981 gaps=0 misaligned_trials=0 aborted=100 cancelled=195
+PASS DVI_QUIET_RESET trials=400 releases=2195 min_gap_ns=175.5 edges=129981 aborted=100
+integration_lab/dvi_quiet_reset_tb.sv:154: $finish called at 1665508933 (1ps)

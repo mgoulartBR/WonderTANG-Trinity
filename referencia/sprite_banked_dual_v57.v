@@ -1,0 +1,197 @@
+// Four engines, four successive groups. 16 independent state slots.
+// Immutable versioned pattern store + dynamic position; one dot per four clocks.
+module sprite_banked_dual(
+ input wire clk, reset_n, load, start, cursor,
+ input wire [3:0] lane, csp,
+ input wire valid,
+ input wire [77:0] payload,
+ output wire ready,
+ output reg done,
+ output wire [8:0] pixel,
+ output reg conflict
+);
+ reg busy;
+ reg [1:0] group;
+ reg mode;
+ reg [3:0] csp_latched;
+ // Each slot has two immutable load versions. A load writes the opposite
+ // version. The current dot snapshots version, validity and freshness.
+ // At least 16 clocks between writes to a slot (producer contract);
+ // the four-cycle dot therefore cannot lose a snapshotted payload.
+ reg [15:0] mask, mask_snap, tag, tag_snap, fresh, fresh_snap, dirty;
+ reg acc_hit;
+ assign ready = !busy;
+ wire launch = start && !busy;
+ wire step = busy || launch;
+ // Group is always zero when idle; no launch-dependent RAM address mux.
+ wire [1:0] index = group;
+ wire mode_now = busy ? mode : cursor;
+ wire [3:0] csp_now = busy ? csp_latched : csp;
+ wire [3:0] hits;
+ wire [8:0] colors [0:3];
+ wire [3:0] clear_fresh;
+ wire [3:0] alias_hazard;
+ // v53: decode the next row directly from the four legal sequencer
+ // states. Idle always has group=0; busy has group=1,2,3.
+ // A shared one-hot decode replaces cascaded dynamic slot muxes.
+ wire row0 = (!busy && !start) || (busy && group==2'd3);
+ wire row1 = launch;
+ wire row2 = busy && group==2'd1;
+ wire row3 = busy && group==2'd2;
+ wire [1:0] pre_row = {row2 | row3, row1 | row3};
+ genvar b, bit_i, nib_i;
+ generate for(b=0;b<4;b=b+1) begin: bank
+    // One write port for loads, one asynchronous lookahead read port.
+    // Its output is captured a cycle before rendering.
+    reg [77:0] patterns [0:7] /* synthesis syn_ramstyle="distributed_ram" */;
+    reg [9:0] work_x [0:3] /* synthesis syn_ramstyle="distributed_ram" */;
+    reg [6:0] work_off [0:3] /* synthesis syn_ramstyle="distributed_ram" */;
+    // Store the predecoded window index alongside the binary offset.
+    // It is initialized and updated by exactly the same writes, so the
+    // read path no longer decodes a binary distributed-RAM output.
+    reg [15:0] work_window_sel [0:3] /* synthesis syn_ramstyle="distributed_ram" */;
+    localparam [1:0] B = b;
+    wire [3:0] slot_id = {group,B};
+    wire incoming = load && lane[1:0]==B;
+    // The same decoded row selects tag, freshness and validity.
+    // Rows 0/1 use the live state, rows 2/3 use the dot snapshot.
+    wire pre_tag = (row0 & tag[{2'd0,B}]) |
+                   (row1 & tag[{2'd1,B}]) |
+                   (row2 & tag_snap[{2'd2,B}]) |
+                   (row3 & tag_snap[{2'd3,B}]);
+    wire pre_fresh = (row0 & fresh[{2'd0,B}]) |
+                     (row1 & fresh[{2'd1,B}]) |
+                     (row2 & fresh_snap[{2'd2,B}]) |
+                     (row3 & fresh_snap[{2'd3,B}]);
+    wire pre_valid = (row0 & mask[{2'd0,B}]) |
+                     (row1 & mask[{2'd1,B}]) |
+                     (row2 & mask_snap[{2'd2,B}]) |
+                     (row3 & mask_snap[{2'd3,B}]);
+    // Row-zero concurrent loads forward new data and metadata.
+    wire pre_bypass = row0 && incoming && lane[3:2]==0;
+    reg selected_tag, selected_fresh, selected_valid;
+    always @(posedge clk or negedge reset_n) begin
+       if(!reset_n) begin
+           selected_tag<=0; selected_fresh<=0; selected_valid<=0;
+       end else begin
+           selected_tag<=pre_bypass ? ~tag[{2'd0,B}] : pre_tag;
+           selected_fresh<=pre_bypass | pre_fresh;
+           selected_valid<=pre_bypass ? valid : pre_valid;
+       end
+    end
+    // Keep the v49 unconditionally updated 29-bit prefetch cache.
+    wire [77:0] pre_pattern = patterns[{pre_tag,pre_row}];
+    wire [6:0] pre_off = work_off[pre_row];
+    wire [67:0] pre_pad = {pre_pattern[63:0],4'b0};
+    wire [15:0] pre_sel = work_window_sel[pre_row];
+    wire [15:0] window_terms [0:7];
+    for(bit_i=0;bit_i<8;bit_i=bit_i+1) begin: win_bit
+        for(nib_i=0;nib_i<16;nib_i=nib_i+1) begin: win_nib
+            assign window_terms[bit_i][nib_i] =
+                 pre_sel[nib_i] & pre_pad[(15-nib_i)*4+bit_i];
+        end
+    end
+    wire [7:0] pre_window;
+    assign pre_window = {(|window_terms[7]),(|window_terms[6]),
+                         (|window_terms[5]),(|window_terms[4]),
+                         (|window_terms[3]),(|window_terms[2]),
+                         (|window_terms[1]),(|window_terms[0])};
+    reg [7:0] window;
+    reg [9:0] x;
+    reg [6:0] off;
+    reg [3:0] meta;
+    always @(posedge clk) begin
+       window <= pre_bypass ? payload[63:56] :
+                 pre_fresh ? pre_pattern[63:56] : pre_window;
+       x <= pre_bypass ? payload[73:64] :
+            pre_fresh ? pre_pattern[73:64] : work_x[pre_row];
+       off <= (pre_bypass || pre_fresh) ? 7'd0 : pre_off;
+       meta <= pre_bypass ? payload[77:74] : pre_pattern[77:74];
+    end
+    wire [1:0] pri = meta[1:0];
+    wire [1:0] sc = meta[3:2];
+    wire cur_lane = (group==0) && (b<2);
+    wire advance = step && selected_valid && (!mode_now || cur_lane);
+    wire area = mode_now ? (x[9:5]==0) : (x[9:4]==0);
+    reg [3:0] nibble;
+    always @* begin
+        case(off[1:0])
+            2'd0: nibble = window[7:4];
+            2'd1: nibble = window[6:3];
+            2'd2: nibble = window[5:2];
+            2'd3: nibble = window[4:1];
+            default: nibble = 4'bx;
+        endcase
+    end
+    wire [3:0] top = off[6] ? 4'd0 : nibble;
+    assign hits[b] = advance && area &&
+                 (mode_now ? (top[3] && ({sc,pri[1]}!=0)) : ((top!=0) && !pri[0]));
+    assign colors[b] = mode_now ? {((sc==0)&&pri[1]),1'b0,pri[0],csp_now,sc}
+                                : {1'b0,pri,sc,top};
+    wire [6:0] inc_off = off + (mode_now ? 7'd1 : 7'd4);
+    wire [6:0] next_off = (advance && area && !off[6]) ? inc_off : off;
+    // A fresh slot must initialize its dynamic state even if invalid or
+    // not advanced in cursor mode. A later load always wins freshness.
+    assign clear_fresh[b] = step && selected_fresh &&
+                            (!busy || !dirty[slot_id]);
+    always @(posedge clk) begin
+       if(reset_n && incoming) patterns[{~tag[lane],lane[3:2]}] <= payload;
+       if(reset_n && step && (advance || selected_fresh)) begin
+           work_x[group] <= advance ? x - 10'd1 : x;
+           work_off[group] <= next_off;
+           work_window_sel[group] <= 16'b1 << next_off[5:2];
+       end
+    end
+    // A second write while a not-yet-read old version is live would
+    // overwrite the snapshot. This is outside the producer contract.
+    assign alias_hazard[b] = incoming && busy && lane[3:2]>group &&
+                             (~tag[lane] == tag_snap[lane]);
+ end endgenerate
+ // Capture raw lane candidates before priority. Group N is computed
+ // while group N-1 is reduced. At done, groups 0..2 are accumulated,
+ // and group 3 is in candidate registers; the final comb result is
+ // valid for consumption by the following rising edge (next dot).
+ reg [3:0] cand_hit;
+ reg [35:0] cand_color;
+ reg [8:0] acc_color;
+ wire group_hit = |cand_hit;
+ wire [3:0] winner = {cand_hit[3] & !(|cand_hit[2:0]),
+                      cand_hit[2] & !(|cand_hit[1:0]),
+                      cand_hit[1] & !cand_hit[0], cand_hit[0]};
+ wire [8:0] group_color = ({9{winner[0]}} & cand_color[8:0]) |
+                           ({9{winner[1]}} & cand_color[17:9]) |
+                           ({9{winner[2]}} & cand_color[26:18]) |
+                           ({9{winner[3]}} & cand_color[35:27]);
+ assign pixel = acc_hit ? acc_color : group_hit ? group_color : {mode,2'b01,6'b0};
+ always @(posedge clk or negedge reset_n) begin
+    if(!reset_n) begin
+       busy<=0; group<=0; mode<=0; csp_latched<=0; mask<=0; mask_snap<=0; tag<=0; tag_snap<=0; fresh<=0; fresh_snap<=0; dirty<=0;
+       done<=0; acc_hit<=0; acc_color<=0; conflict<=0;
+       cand_hit<=0; cand_color<=0;
+    end else begin
+       done<=0;
+       if((busy && start) || (|alias_hazard)) conflict<=1;
+       if(clear_fresh[0]) fresh[{index,2'd0}]<=0;
+       if(clear_fresh[1]) fresh[{index,2'd1}]<=0;
+       if(clear_fresh[2]) fresh[{index,2'd2}]<=0;
+       if(clear_fresh[3]) fresh[{index,2'd3}]<=0;
+       if(load) begin mask[lane]<=valid; tag[lane]<=~tag[lane]; fresh[lane]<=1; end
+       if(launch) begin
+          mask_snap<=mask; tag_snap<=tag; fresh_snap<=fresh; dirty<=0;
+          if(load) dirty[lane]<=1;
+       end else if(busy && load) dirty[lane]<=1;
+       if(step) begin
+          cand_hit<=hits;
+          cand_color<={colors[3],colors[2],colors[1],colors[0]};
+       end
+       if(launch) begin
+          busy<=1; group<=1; mode<=cursor; csp_latched<=csp;
+          acc_hit<=0; acc_color<=0;
+       end else if(busy) begin
+          if(!acc_hit && group_hit) begin acc_hit<=1; acc_color<=group_color; end
+          if(group==3) begin busy<=0; done<=1; group<=0; end
+          else group<=group+1'b1;
+       end
+    end
+ end
+endmodule

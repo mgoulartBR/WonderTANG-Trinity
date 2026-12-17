@@ -1,0 +1,3 @@
+TRACE releases=2195 violations=4390 min_before=2ps min_after=1ps edges=129981 gaps=0 misaligned_trials=178 aborted=100 cancelled=0
+PASS DVI_QUIET_MUTATION detected=4390
+integration_lab/dvi_quiet_reset_tb.sv:154: $finish called at 1665508933 (1ps)

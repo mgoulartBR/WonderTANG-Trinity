@@ -1,0 +1,5 @@
+unknown place option value
+
+    while executing
+"set_option -place_option 3"
+    (file "synth.tcl" line 4)

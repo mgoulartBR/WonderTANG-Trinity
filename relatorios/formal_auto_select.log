@@ -1,0 +1,404 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `testes/formal.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/auto_select.v
+Parsing formal Verilog input from `rtl/auto_select.v' to AST representation.
+Generating RTLIL representation for module `\auto_select'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: testes/auto_select_formal.v
+Parsing formal Verilog input from `testes/auto_select_formal.v' to AST representation.
+Generating RTLIL representation for module `\auto_select_formal'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \auto_select_formal
+Used module:     \auto_select
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \auto_select_formal
+Used module:     \auto_select
+Removed 0 unused modules.
+Module auto_select_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell auto_select_formal.dut (auto_select).
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $testes/auto_select_formal.v:18$proc$60 in module auto_select_formal.
+Marked 1 switch rules as full_case in process $rtl/auto_select.v:20$proc$11 in module auto_select.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 13 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\auto_select_formal.$testes/auto_select_formal.v:9$proc$86'.
+  Set init value: \past_valid = 1'0
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~7 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\auto_select_formal.$testes/auto_select_formal.v:9$proc$86'.
+Creating decoders for process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+     1/4: $testes/auto_select_formal.v:24$assert$82_EN
+     2/4: $testes/auto_select_formal.v:23$assert$80_EN
+     3/4: $testes/auto_select_formal.v:22$assert$75_EN
+     4/4: $testes/auto_select_formal.v:21$assert$69_EN
+Creating decoders for process `\auto_select_formal.$testes/auto_select_formal.v:10$proc$21'.
+     1/1: $testes/auto_select_formal.v:16$assert$56_EN
+Creating decoders for process `\auto_select.$rtl/auto_select.v:20$proc$11'.
+     1/2: $0\selected_valid[0:0]
+     2/2: $0\select90[0:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\auto_select_formal.\past_valid' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$134' with positive edge clock.
+Creating register for signal `\auto_select_formal.$past$testes/auto_select_formal.v:21$14$0' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$135' with positive edge clock.
+Creating register for signal `\auto_select_formal.$past$testes/auto_select_formal.v:22$15$0' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$136' with positive edge clock.
+Creating register for signal `\auto_select_formal.$past$testes/auto_select_formal.v:22$16$0' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$137' with positive edge clock.
+Creating register for signal `\auto_select_formal.$past$testes/auto_select_formal.v:23$17$0' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$138' with positive edge clock.
+Creating register for signal `\auto_select_formal.$past$testes/auto_select_formal.v:23$18$0' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$139' with positive edge clock.
+Creating register for signal `\auto_select_formal.$past$testes/auto_select_formal.v:24$19$0' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$140' with positive edge clock.
+Creating register for signal `\auto_select_formal.$past$testes/auto_select_formal.v:24$20$0' using process `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+  created $dff cell `$procdff$141' with positive edge clock.
+Creating register for signal `\auto_select.\select90' using process `\auto_select.$rtl/auto_select.v:20$proc$11'.
+  created $dff cell `$procdff$142' with positive edge clock.
+Creating register for signal `\auto_select.\selected_valid' using process `\auto_select.$rtl/auto_select.v:20$proc$11'.
+  created $dff cell `$procdff$143' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `auto_select_formal.$testes/auto_select_formal.v:9$proc$86'.
+Found and cleaned up 4 empty switches in `\auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+Removing empty process `auto_select_formal.$testes/auto_select_formal.v:18$proc$60'.
+Found and cleaned up 1 empty switch in `\auto_select_formal.$testes/auto_select_formal.v:10$proc$21'.
+Removing empty process `auto_select_formal.$testes/auto_select_formal.v:10$proc$21'.
+Found and cleaned up 2 empty switches in `\auto_select.$rtl/auto_select.v:20$proc$11'.
+Removing empty process `auto_select.$rtl/auto_select.v:20$proc$11'.
+Cleaned up 7 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module auto_select_formal.
+<suppressed ~4 debug messages>
+Optimizing module auto_select.
+<suppressed ~2 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module auto_select_formal...
+Checking module auto_select...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module auto_select.
+<suppressed ~1 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module auto_select_formal.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module auto_select_formal...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \auto_select_formal..
+Removed 2 unused cells and 43 unused wires.
+<suppressed ~3 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module auto_select_formal.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\auto_select_formal'.
+Computing hashes of 95 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+Computing hashes of 92 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+Computing hashes of 91 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+Computing hashes of 90 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \auto_select_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \auto_select_formal.
+Performed a total of 0 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\auto_select_formal'.
+Computing hashes of 90 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \auto_select_formal..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module auto_select_formal.
+<suppressed ~1 debug messages>
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \auto_select_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \auto_select_formal.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\auto_select_formal'.
+Computing hashes of 89 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \auto_select_formal..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module auto_select_formal.
+
+3.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \auto_select_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+3.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \auto_select_formal.
+Performed a total of 0 changes.
+
+3.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\auto_select_formal'.
+Computing hashes of 89 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+Removed a total of 0 cells.
+
+3.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \auto_select_formal..
+
+3.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module auto_select_formal.
+
+3.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 8) from port B of cell auto_select_formal.$testes/auto_select_formal.v:14$ge$41 ($ge).
+Removed top 1 bits (of 8) from port B of cell auto_select_formal.$testes/auto_select_formal.v:14$le$43 ($le).
+Removed top 1 bits (of 4) from port B of cell auto_select_formal.$flatten\dut.$rtl/auto_select.v:16$eq$9 ($eq).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \auto_select_formal..
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module auto_select_formal.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\auto_select_formal'.
+Computing hashes of 89 cells of `\auto_select_formal'.
+Finding duplicate cells in `\auto_select_formal'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \auto_select_formal..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== auto_select_formal ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       96 wires
+      110 wire bits
+       23 public wires
+       37 public wire bits
+        6 ports
+       13 port bits
+       89 cells
+        9   $check
+       10   $dff
+       13   $eq
+        2   $ge
+        2   $le
+       18   $logic_and
+        8   $logic_not
+        7   $logic_or
+       18   $mux
+        1   $scopeinfo
+        1   $xor
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module auto_select_formal...
+Found and reported 0 problems.
+
+4. Executing ASYNC2SYNC pass.
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 119 cells to SAT database.
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$167 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$163 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$161 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$157 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$155 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$151 = 1'0
+Import set-constraint from init attribute: $auto$async2sync.cc:116:execute$149 = 1'1
+Import set-constraint from init attribute: $auto$async2sync.cc:107:execute$145 = 1'0
+Import set-constraint from init attribute: \past_valid = 1'0
+Final init constraint equation: { $past$testes/auto_select_formal.v:24$20$0 $past$testes/auto_select_formal.v:24$19$0 $past$testes/auto_select_formal.v:23$18$0 $past$testes/auto_select_formal.v:23$17$0 $past$testes/auto_select_formal.v:22$16$0 $past$testes/auto_select_formal.v:22$15$0 $past$testes/auto_select_formal.v:21$14$0 \dut.selected_valid \dut.select90 \past_valid $auto$async2sync.cc:107:execute$145 $auto$async2sync.cc:116:execute$149 $auto$async2sync.cc:107:execute$151 $auto$async2sync.cc:116:execute$155 $auto$async2sync.cc:107:execute$157 $auto$async2sync.cc:116:execute$161 $auto$async2sync.cc:107:execute$163 $auto$async2sync.cc:116:execute$167 } = 18'000000000001010101
+Import proof for assert: $testes/auto_select_formal.v:11$eq$33_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:14$eq$45_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:15$logic_and$54_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:16$logic_not$59_Y when $procmux$122_Y.
+Import proof for assert: $auto$async2sync.cc:116:execute$149 when $auto$async2sync.cc:107:execute$145.
+Import proof for assert: $auto$async2sync.cc:116:execute$155 when $auto$async2sync.cc:107:execute$151.
+Import proof for assert: $auto$async2sync.cc:116:execute$161 when $auto$async2sync.cc:107:execute$157.
+Import proof for assert: $auto$async2sync.cc:116:execute$167 when $auto$async2sync.cc:107:execute$163.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 119 cells to SAT database.
+Import proof for assert: $testes/auto_select_formal.v:11$eq$33_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:14$eq$45_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:15$logic_and$54_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:16$logic_not$59_Y when $procmux$122_Y.
+Import proof for assert: $auto$async2sync.cc:116:execute$149 when $auto$async2sync.cc:107:execute$145.
+Import proof for assert: $auto$async2sync.cc:116:execute$155 when $auto$async2sync.cc:107:execute$151.
+Import proof for assert: $auto$async2sync.cc:116:execute$161 when $auto$async2sync.cc:107:execute$157.
+Import proof for assert: $auto$async2sync.cc:116:execute$167 when $auto$async2sync.cc:107:execute$163.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 119 cells to SAT database.
+Import proof for assert: $testes/auto_select_formal.v:11$eq$33_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:14$eq$45_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:15$logic_and$54_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:16$logic_not$59_Y when $procmux$122_Y.
+Import proof for assert: $auto$async2sync.cc:116:execute$149 when $auto$async2sync.cc:107:execute$145.
+Import proof for assert: $auto$async2sync.cc:116:execute$155 when $auto$async2sync.cc:107:execute$151.
+Import proof for assert: $auto$async2sync.cc:116:execute$161 when $auto$async2sync.cc:107:execute$157.
+Import proof for assert: $auto$async2sync.cc:116:execute$167 when $auto$async2sync.cc:107:execute$163.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 119 cells to SAT database.
+Import proof for assert: $testes/auto_select_formal.v:11$eq$33_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:14$eq$45_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:15$logic_and$54_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:16$logic_not$59_Y when $procmux$122_Y.
+Import proof for assert: $auto$async2sync.cc:116:execute$149 when $auto$async2sync.cc:107:execute$145.
+Import proof for assert: $auto$async2sync.cc:116:execute$155 when $auto$async2sync.cc:107:execute$151.
+Import proof for assert: $auto$async2sync.cc:116:execute$161 when $auto$async2sync.cc:107:execute$157.
+Import proof for assert: $auto$async2sync.cc:116:execute$167 when $auto$async2sync.cc:107:execute$163.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 119 cells to SAT database.
+Import proof for assert: $testes/auto_select_formal.v:11$eq$33_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:14$eq$45_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:15$logic_and$54_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:16$logic_not$59_Y when $procmux$122_Y.
+Import proof for assert: $auto$async2sync.cc:116:execute$149 when $auto$async2sync.cc:107:execute$145.
+Import proof for assert: $auto$async2sync.cc:116:execute$155 when $auto$async2sync.cc:107:execute$151.
+Import proof for assert: $auto$async2sync.cc:116:execute$161 when $auto$async2sync.cc:107:execute$157.
+Import proof for assert: $auto$async2sync.cc:116:execute$167 when $auto$async2sync.cc:107:execute$163.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 119 cells to SAT database.
+Import proof for assert: $testes/auto_select_formal.v:11$eq$33_Y when 1'1.
+Import proof for assert: 1'1 when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:14$eq$45_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:15$logic_and$54_Y when 1'1.
+Import proof for assert: $testes/auto_select_formal.v:16$logic_not$59_Y when $procmux$122_Y.
+Import proof for assert: $auto$async2sync.cc:116:execute$149 when $auto$async2sync.cc:107:execute$145.
+Import proof for assert: $auto$async2sync.cc:116:execute$155 when $auto$async2sync.cc:107:execute$151.
+Import proof for assert: $auto$async2sync.cc:116:execute$161 when $auto$async2sync.cc:107:execute$157.
+Import proof for assert: $auto$async2sync.cc:116:execute$167 when $auto$async2sync.cc:107:execute$163.
+
+Solving problem with 3993 variables and 10866 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 21fdcd7cb9, time: 0.05s, user: 0.05s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 52% 1x sat (0 sec), 8% 7x opt_expr (0 sec), ...

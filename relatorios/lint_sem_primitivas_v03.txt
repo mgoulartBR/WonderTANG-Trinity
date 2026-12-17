@@ -1,0 +1,5 @@
+rtl/tiny9990/t9990_color_decode.sv:92:5: error: unknown module 'SDPB'
+rtl/tiny9990/t9990_palette.sv:228:5: error: unknown module 'DPB'
+rtl/tiny9990/t9990_palette.sv:265:5: error: unknown module 'DPB'
+rtl/tiny9990/t9990_palette.sv:302:5: error: unknown module 'DPB'
+rtl/tiny9990/t9990_sprite.sv:880:9: error: unknown module 'SDPB'

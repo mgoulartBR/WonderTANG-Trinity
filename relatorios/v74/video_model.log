@@ -1,0 +1,4 @@
+PASS VIDEO_DDA_MODEL width=284 distinct=284 output=800
+PASS VIDEO_DDA_MODEL width=384 distinct=384 output=800
+PASS VIDEO_DDA_MODEL width=568 distinct=568 output=800
+PASS VIDEO_DDA_MODEL width=768 distinct=768 output=800

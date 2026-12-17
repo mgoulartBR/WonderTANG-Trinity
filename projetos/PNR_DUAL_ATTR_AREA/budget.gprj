@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+  <Template>FPGA</Template>
+  <Version>5</Version>
+  <Device name="GW2AR-18C" pn="GW2AR-LV18QN88C8/I7">gw2ar18c-000</Device>
+  <FileList>
+    <File path="../../rtl/board_shell/board/board_id.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/board_shell/board/wt101c/board_wt101c_config.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/board_shell/msx_slot/msx_slot_wtall.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/board_shell/debugger/ip_debugger.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/board_shell/dvi_tx/dvi_tx.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/board_shell/sdram/ip_sdram_tangnano20k_c.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/board_shell/ws2812_led/ip_ws2812_led.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/ram/ip_ram.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/geo3d/geo3d_bus.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/geo3d/geo3d_core.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/geo3d/geo3d_engine.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_color_palette.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_color_palette_ram.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_command.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_command_cache.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_cpu_interface.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_sprite_divide_table.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_sprite_info_collect.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_sprite_makeup_pixel.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_sprite_select_visible_planes.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_timing_control.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_timing_control_screen_mode.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_timing_control_sprite.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_timing_control_ssg.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_upscan.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_upscan_line_buffer.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_video_double_buffer.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_video_out.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_video_out_bilinear.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_video_ram_line_buffer.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/v9968/vdp_vram_interface.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/config.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/ram.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_bitmap.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_blit.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_blit_addr.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_blit_bitmask.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_blit_fifo.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_clock.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_color_decode.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_palette.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_pattern.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_port.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_priority.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_ram.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_selector.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_shift_buffer.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_sprite.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/t9990_timing.sv" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/sprite_banked_dual.v" type="file.verilog" enable="1" />
+    <File path="../../rtl/tiny9990/sprite_slot_math.v" type="file.verilog" enable="1" />
+    <File path="budget_probe.sv" type="file.verilog" enable="1" />
+    <File path="board_probe.v" type="file.verilog" enable="1" />
+    <File path="probe.cst" type="file.cst" enable="1" />
+    <File path="probe.sdc" type="file.sdc" enable="1" />
+  </FileList>
+</Project>

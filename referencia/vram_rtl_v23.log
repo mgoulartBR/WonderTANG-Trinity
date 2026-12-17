@@ -1,0 +1,2 @@
+PASS VRAM90 operations=10306 backend=10306 refresh=50 bytes=524288
+integration_lab/vram90_tb.sv:94: $finish called at 932320000 (1ps)

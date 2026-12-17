@@ -1,0 +1,4 @@
+TRACE_REAL68 stage=         5 screen_bits=0c display=1 requests=       6123 accepted=       6123 missed=          0 overlap=          0 reads=       5997 writes=         16 bg=       2900 sprite=       3097 command=         84 refresh=        110 min_gap=          8 max_refresh_gap=       5472
+TRACE_REAL68 stage=         8 screen_bits=1c display=1 requests=      16954 accepted=      16954 missed=          0 overlap=          0 reads=      16718 writes=         16 bg=       9772 sprite=       6946 command=         84 refresh=        220 min_gap=          8 max_refresh_gap=       5472
+PASS REAL68_TRACE missed=0 overlap=0 sticky=1
+integration_lab/real68_tb.sv:182: $finish called at 12281550000 (1ps)

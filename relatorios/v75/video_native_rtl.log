@@ -1,0 +1,6 @@
+TRACE_NATIVE m14=0 dckm=0 width=        284 lines=        262 visible=        240 pixels=     384000
+TRACE_NATIVE m14=1 dckm=1 width=        384 lines=        262 visible=        240 pixels=     384000
+TRACE_NATIVE m14=0 dckm=1 width=        568 lines=        262 visible=        240 pixels=     384000
+TRACE_NATIVE m14=1 dckm=2 width=        768 lines=        262 visible=        240 pixels=     384000
+PASS VIDEO_NATIVE profiles=          4 pixels=    1536000
+- integration_lab/video_native_tb.sv:117: Verilog $finish

@@ -1,0 +1,6 @@
+TRACE_FIRST port=64 write=1 owner90=1 assert=          7 total=        100
+TRACE_FIRST port=89 write=0 owner90=0 assert=          7 total=         95
+TRACE_FIRST port=65 write=0 owner90=1 assert=          7 total=         99
+TRACE_FIRST port=8d write=1 owner90=0 assert=          7 total=         86
+PASS SLOT_WAIT total=       1030 claimed=         50 ignored=        980 legacy=         16 v9990=         34 max_clocks=        100
+integration_lab/slot_wait_tb.sv:155: $finish called at 266530000 (1ps)

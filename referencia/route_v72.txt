@@ -1,0 +1,3 @@
+Candidato | status | redes nao roteadas
+V71_P2_R1 | 1 | 417
+V71_P0_R1 | 1 | 258

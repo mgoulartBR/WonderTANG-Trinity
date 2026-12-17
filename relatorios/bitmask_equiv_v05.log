@@ -1,0 +1,523 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `testes/bitmask_equiv.ys' --
+
+1. Executing Verilog-2005 frontend: testes/bitmask_gold.v
+Parsing SystemVerilog input from `testes/bitmask_gold.v' to AST representation.
+Generating RTLIL representation for module `\bitmask_gold'.
+Generating RTLIL representation for module `\T9990_BLIT_BITMASK_2BPP'.
+Generating RTLIL representation for module `\T9990_BLIT_BITMASK_4BPP'.
+Generating RTLIL representation for module `\T9990_BLIT_BITMASK_8BPP'.
+Generating RTLIL representation for module `\T9990_BLIT_BITMASK_16BPP'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: testes/bitmask_opt.v
+Parsing SystemVerilog input from `testes/bitmask_opt.v' to AST representation.
+Generating RTLIL representation for module `\bitmask_opt'.
+Generating RTLIL representation for module `\T9990_BLIT_MASK_ROM'.
+Successfully finished Verilog frontend.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $testes/bitmask_opt.v:100$proc$25 in module T9990_BLIT_MASK_ROM.
+Marked 2 switch rules as full_case in process $testes/bitmask_opt.v:77$proc$19 in module bitmask_opt.
+Marked 1 switch rules as full_case in process $testes/bitmask_gold.v:890$proc$17 in module T9990_BLIT_BITMASK_16BPP.
+Marked 1 switch rules as full_case in process $testes/bitmask_gold.v:835$proc$16 in module T9990_BLIT_BITMASK_8BPP.
+Marked 1 switch rules as full_case in process $testes/bitmask_gold.v:676$proc$15 in module T9990_BLIT_BITMASK_4BPP.
+Marked 1 switch rules as full_case in process $testes/bitmask_gold.v:117$proc$14 in module T9990_BLIT_BITMASK_2BPP.
+Marked 2 switch rules as full_case in process $testes/bitmask_gold.v:91$proc$8 in module bitmask_gold.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 5 switches.
+<suppressed ~4 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\T9990_BLIT_MASK_ROM.$testes/bitmask_opt.v:100$proc$25'.
+     1/1: $0\OUT[29:0]
+Creating decoders for process `\bitmask_opt.$testes/bitmask_opt.v:77$proc$19'.
+     1/1: $0\BIT_MASK[31:0]
+Creating decoders for process `\T9990_BLIT_BITMASK_16BPP.$testes/bitmask_gold.v:890$proc$17'.
+     1/1: $0\OUT[31:0]
+Creating decoders for process `\T9990_BLIT_BITMASK_8BPP.$testes/bitmask_gold.v:835$proc$16'.
+     1/1: $0\OUT[31:0]
+Creating decoders for process `\T9990_BLIT_BITMASK_4BPP.$testes/bitmask_gold.v:676$proc$15'.
+     1/1: $0\OUT[31:0]
+Creating decoders for process `\T9990_BLIT_BITMASK_2BPP.$testes/bitmask_gold.v:117$proc$14'.
+     1/1: $0\OUT[31:0]
+Creating decoders for process `\bitmask_gold.$testes/bitmask_gold.v:91$proc$8'.
+     1/1: $0\BIT_MASK[31:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\T9990_BLIT_MASK_ROM.\OUT' using process `\T9990_BLIT_MASK_ROM.$testes/bitmask_opt.v:100$proc$25'.
+  created $dff cell `$procdff$67' with positive edge clock.
+Creating register for signal `\bitmask_opt.\BIT_MASK' using process `\bitmask_opt.$testes/bitmask_opt.v:77$proc$19'.
+  created $dff cell `$procdff$68' with positive edge clock.
+Creating register for signal `\T9990_BLIT_BITMASK_16BPP.\OUT' using process `\T9990_BLIT_BITMASK_16BPP.$testes/bitmask_gold.v:890$proc$17'.
+  created $dff cell `$procdff$69' with positive edge clock.
+Creating register for signal `\T9990_BLIT_BITMASK_8BPP.\OUT' using process `\T9990_BLIT_BITMASK_8BPP.$testes/bitmask_gold.v:835$proc$16'.
+  created $dff cell `$procdff$70' with positive edge clock.
+Creating register for signal `\T9990_BLIT_BITMASK_4BPP.\OUT' using process `\T9990_BLIT_BITMASK_4BPP.$testes/bitmask_gold.v:676$proc$15'.
+  created $dff cell `$procdff$71' with positive edge clock.
+Creating register for signal `\T9990_BLIT_BITMASK_2BPP.\OUT' using process `\T9990_BLIT_BITMASK_2BPP.$testes/bitmask_gold.v:117$proc$14'.
+  created $dff cell `$procdff$72' with positive edge clock.
+Creating register for signal `\bitmask_gold.\BIT_MASK' using process `\bitmask_gold.$testes/bitmask_gold.v:91$proc$8'.
+  created $dff cell `$procdff$73' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\T9990_BLIT_MASK_ROM.$testes/bitmask_opt.v:100$proc$25'.
+Removing empty process `T9990_BLIT_MASK_ROM.$testes/bitmask_opt.v:100$proc$25'.
+Found and cleaned up 2 empty switches in `\bitmask_opt.$testes/bitmask_opt.v:77$proc$19'.
+Removing empty process `bitmask_opt.$testes/bitmask_opt.v:77$proc$19'.
+Found and cleaned up 1 empty switch in `\T9990_BLIT_BITMASK_16BPP.$testes/bitmask_gold.v:890$proc$17'.
+Removing empty process `T9990_BLIT_BITMASK_16BPP.$testes/bitmask_gold.v:890$proc$17'.
+Found and cleaned up 1 empty switch in `\T9990_BLIT_BITMASK_8BPP.$testes/bitmask_gold.v:835$proc$16'.
+Removing empty process `T9990_BLIT_BITMASK_8BPP.$testes/bitmask_gold.v:835$proc$16'.
+Found and cleaned up 1 empty switch in `\T9990_BLIT_BITMASK_4BPP.$testes/bitmask_gold.v:676$proc$15'.
+Removing empty process `T9990_BLIT_BITMASK_4BPP.$testes/bitmask_gold.v:676$proc$15'.
+Found and cleaned up 1 empty switch in `\T9990_BLIT_BITMASK_2BPP.$testes/bitmask_gold.v:117$proc$14'.
+Removing empty process `T9990_BLIT_BITMASK_2BPP.$testes/bitmask_gold.v:117$proc$14'.
+Found and cleaned up 2 empty switches in `\bitmask_gold.$testes/bitmask_gold.v:91$proc$8'.
+Removing empty process `bitmask_gold.$testes/bitmask_gold.v:91$proc$8'.
+Cleaned up 9 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module T9990_BLIT_MASK_ROM.
+Optimizing module bitmask_opt.
+<suppressed ~2 debug messages>
+Optimizing module T9990_BLIT_BITMASK_16BPP.
+Optimizing module T9990_BLIT_BITMASK_8BPP.
+Optimizing module T9990_BLIT_BITMASK_4BPP.
+Optimizing module T9990_BLIT_BITMASK_2BPP.
+Optimizing module bitmask_gold.
+<suppressed ~2 debug messages>
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$27 in module \T9990_BLIT_MASK_ROM:
+  created 512 $dff cells and 0 static cells of width 30.
+  read interface: 0 $dff and 511 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$31 in module \T9990_BLIT_BITMASK_16BPP:
+  created 8 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$35 in module \T9990_BLIT_BITMASK_8BPP:
+  created 32 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 31 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$39 in module \T9990_BLIT_BITMASK_4BPP:
+  created 128 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 127 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $auto$proc_rom.cc:155:do_switch$43 in module \T9990_BLIT_BITMASK_2BPP:
+  created 512 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 511 $mux cells.
+  write interface: 0 write mux blocks.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module T9990_BLIT_MASK_ROM.
+Optimizing module bitmask_opt.
+Optimizing module T9990_BLIT_BITMASK_16BPP.
+Optimizing module T9990_BLIT_BITMASK_8BPP.
+Optimizing module T9990_BLIT_BITMASK_4BPP.
+Optimizing module T9990_BLIT_BITMASK_2BPP.
+Optimizing module bitmask_gold.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\T9990_BLIT_MASK_ROM'.
+Computing hashes of 512 cells of `\T9990_BLIT_MASK_ROM'.
+Finding duplicate cells in `\T9990_BLIT_MASK_ROM'.
+Finding identical cells in module `\bitmask_opt'.
+Computing hashes of 14 cells of `\bitmask_opt'.
+Finding duplicate cells in `\bitmask_opt'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_16BPP'.
+Computing hashes of 8 cells of `\T9990_BLIT_BITMASK_16BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_16BPP'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_8BPP'.
+Computing hashes of 32 cells of `\T9990_BLIT_BITMASK_8BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_8BPP'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_4BPP'.
+Computing hashes of 128 cells of `\T9990_BLIT_BITMASK_4BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_4BPP'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_2BPP'.
+Computing hashes of 512 cells of `\T9990_BLIT_BITMASK_2BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_2BPP'.
+Finding identical cells in module `\bitmask_gold'.
+Computing hashes of 23 cells of `\bitmask_gold'.
+Finding duplicate cells in `\bitmask_gold'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \T9990_BLIT_MASK_ROM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \bitmask_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_16BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_8BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_4BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_2BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \bitmask_gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1208 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \T9990_BLIT_MASK_ROM.
+  Optimizing cells in module \bitmask_opt.
+  Optimizing cells in module \T9990_BLIT_BITMASK_16BPP.
+  Optimizing cells in module \T9990_BLIT_BITMASK_8BPP.
+  Optimizing cells in module \T9990_BLIT_BITMASK_4BPP.
+  Optimizing cells in module \T9990_BLIT_BITMASK_2BPP.
+  Optimizing cells in module \bitmask_gold.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\T9990_BLIT_MASK_ROM'.
+Computing hashes of 512 cells of `\T9990_BLIT_MASK_ROM'.
+Finding duplicate cells in `\T9990_BLIT_MASK_ROM'.
+Computing hashes of 392 cells of `\T9990_BLIT_MASK_ROM'.
+Finding duplicate cells in `\T9990_BLIT_MASK_ROM'.
+Computing hashes of 340 cells of `\T9990_BLIT_MASK_ROM'.
+Finding duplicate cells in `\T9990_BLIT_MASK_ROM'.
+Computing hashes of 322 cells of `\T9990_BLIT_MASK_ROM'.
+Finding duplicate cells in `\T9990_BLIT_MASK_ROM'.
+Computing hashes of 321 cells of `\T9990_BLIT_MASK_ROM'.
+Finding duplicate cells in `\T9990_BLIT_MASK_ROM'.
+<suppressed ~573 debug messages>
+Finding identical cells in module `\bitmask_opt'.
+Computing hashes of 14 cells of `\bitmask_opt'.
+Finding duplicate cells in `\bitmask_opt'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_16BPP'.
+Computing hashes of 8 cells of `\T9990_BLIT_BITMASK_16BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_16BPP'.
+Computing hashes of 7 cells of `\T9990_BLIT_BITMASK_16BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_16BPP'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\T9990_BLIT_BITMASK_8BPP'.
+Computing hashes of 32 cells of `\T9990_BLIT_BITMASK_8BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_8BPP'.
+Computing hashes of 25 cells of `\T9990_BLIT_BITMASK_8BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_8BPP'.
+Computing hashes of 24 cells of `\T9990_BLIT_BITMASK_8BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_8BPP'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\T9990_BLIT_BITMASK_4BPP'.
+Computing hashes of 128 cells of `\T9990_BLIT_BITMASK_4BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_4BPP'.
+Computing hashes of 94 cells of `\T9990_BLIT_BITMASK_4BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_4BPP'.
+Computing hashes of 83 cells of `\T9990_BLIT_BITMASK_4BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_4BPP'.
+Computing hashes of 82 cells of `\T9990_BLIT_BITMASK_4BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_4BPP'.
+<suppressed ~138 debug messages>
+Finding identical cells in module `\T9990_BLIT_BITMASK_2BPP'.
+Computing hashes of 512 cells of `\T9990_BLIT_BITMASK_2BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_2BPP'.
+Computing hashes of 364 cells of `\T9990_BLIT_BITMASK_2BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_2BPP'.
+Computing hashes of 306 cells of `\T9990_BLIT_BITMASK_2BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_2BPP'.
+Computing hashes of 287 cells of `\T9990_BLIT_BITMASK_2BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_2BPP'.
+Computing hashes of 286 cells of `\T9990_BLIT_BITMASK_2BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_2BPP'.
+<suppressed ~678 debug messages>
+Finding identical cells in module `\bitmask_gold'.
+Computing hashes of 23 cells of `\bitmask_gold'.
+Finding duplicate cells in `\bitmask_gold'.
+Removed a total of 472 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$68 ($dff) from module bitmask_opt (D = $procmux$47_Y, Q = \BIT_MASK, rval = 0).
+Adding SRST signal on $procdff$73 ($dff) from module bitmask_gold (D = $procmux$59_Y, Q = \BIT_MASK, rval = 0).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \T9990_BLIT_MASK_ROM..
+Finding unused cells or wires in module \bitmask_opt..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_16BPP..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_8BPP..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_4BPP..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_2BPP..
+Finding unused cells or wires in module \bitmask_gold..
+Removed 2 unused cells and 1675 unused wires.
+<suppressed ~9 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module T9990_BLIT_MASK_ROM.
+Optimizing module bitmask_opt.
+Optimizing module T9990_BLIT_BITMASK_16BPP.
+Optimizing module T9990_BLIT_BITMASK_8BPP.
+Optimizing module T9990_BLIT_BITMASK_4BPP.
+Optimizing module T9990_BLIT_BITMASK_2BPP.
+Optimizing module bitmask_gold.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \T9990_BLIT_MASK_ROM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \bitmask_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_16BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_8BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_4BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \T9990_BLIT_BITMASK_2BPP..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \bitmask_gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1438 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \T9990_BLIT_MASK_ROM.
+  Optimizing cells in module \bitmask_opt.
+  Optimizing cells in module \T9990_BLIT_BITMASK_16BPP.
+  Optimizing cells in module \T9990_BLIT_BITMASK_8BPP.
+  Optimizing cells in module \T9990_BLIT_BITMASK_4BPP.
+  Optimizing cells in module \T9990_BLIT_BITMASK_2BPP.
+  Optimizing cells in module \bitmask_gold.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\T9990_BLIT_MASK_ROM'.
+Computing hashes of 321 cells of `\T9990_BLIT_MASK_ROM'.
+Finding duplicate cells in `\T9990_BLIT_MASK_ROM'.
+Finding identical cells in module `\bitmask_opt'.
+Computing hashes of 13 cells of `\bitmask_opt'.
+Finding duplicate cells in `\bitmask_opt'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_16BPP'.
+Computing hashes of 7 cells of `\T9990_BLIT_BITMASK_16BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_16BPP'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_8BPP'.
+Computing hashes of 24 cells of `\T9990_BLIT_BITMASK_8BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_8BPP'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_4BPP'.
+Computing hashes of 82 cells of `\T9990_BLIT_BITMASK_4BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_4BPP'.
+Finding identical cells in module `\T9990_BLIT_BITMASK_2BPP'.
+Computing hashes of 286 cells of `\T9990_BLIT_BITMASK_2BPP'.
+Finding duplicate cells in `\T9990_BLIT_BITMASK_2BPP'.
+Finding identical cells in module `\bitmask_gold'.
+Computing hashes of 22 cells of `\bitmask_gold'.
+Finding duplicate cells in `\bitmask_gold'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \T9990_BLIT_MASK_ROM..
+Finding unused cells or wires in module \bitmask_opt..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_16BPP..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_8BPP..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_4BPP..
+Finding unused cells or wires in module \T9990_BLIT_BITMASK_2BPP..
+Finding unused cells or wires in module \bitmask_gold..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module T9990_BLIT_MASK_ROM.
+Optimizing module bitmask_opt.
+Optimizing module T9990_BLIT_BITMASK_16BPP.
+Optimizing module T9990_BLIT_BITMASK_8BPP.
+Optimizing module T9990_BLIT_BITMASK_4BPP.
+Optimizing module T9990_BLIT_BITMASK_2BPP.
+Optimizing module bitmask_gold.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing MITER pass (creating miter circuit).
+Creating miter cell "bitmask_miter" with gold cell "bitmask_gold" and gate cell "bitmask_opt".
+
+6.1. Executing FLATTEN pass (flatten design).
+<suppressed ~7 debug messages>
+
+6.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bitmask_miter.
+Removed 0 unused cells and 5 unused wires.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \bitmask_miter
+
+7.2. Analyzing design hierarchy..
+Top module:  \bitmask_miter
+Removing unused module `\T9990_BLIT_MASK_ROM'.
+Removing unused module `\bitmask_opt'.
+Removing unused module `\T9990_BLIT_BITMASK_16BPP'.
+Removing unused module `\T9990_BLIT_BITMASK_8BPP'.
+Removing unused module `\T9990_BLIT_BITMASK_4BPP'.
+Removing unused module `\T9990_BLIT_BITMASK_2BPP'.
+Removing unused module `\bitmask_gold'.
+Removed 7 unused modules.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bitmask_miter.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bitmask_miter'.
+Computing hashes of 761 cells of `\bitmask_miter'.
+Finding duplicate cells in `\bitmask_miter'.
+Computing hashes of 756 cells of `\bitmask_miter'.
+Finding duplicate cells in `\bitmask_miter'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bitmask_miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1438 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bitmask_miter.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bitmask_miter'.
+Computing hashes of 756 cells of `\bitmask_miter'.
+Finding duplicate cells in `\bitmask_miter'.
+Computing hashes of 755 cells of `\bitmask_miter'.
+Finding duplicate cells in `\bitmask_miter'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bitmask_miter..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bitmask_miter.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bitmask_miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1436 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bitmask_miter.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bitmask_miter'.
+Computing hashes of 755 cells of `\bitmask_miter'.
+Finding duplicate cells in `\bitmask_miter'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bitmask_miter..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bitmask_miter.
+
+8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 755 cells to SAT database.
+Final init constraint equation: { \gold.BIT_MASK \gate.u_packed.OUT \gold.u_2bpp.OUT \gold.u_4bpp.OUT \gold.u_8bpp.OUT \gold.u_16bpp.OUT \gate.BIT_MASK } = 222'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 755 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 755 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Solving problem with 387166 variables and 1024899 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 5d6b31d477, time: 5.38s, user: 5.47s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 89% 1x sat (4 sec), 1% 4x opt_dff (0 sec), ...

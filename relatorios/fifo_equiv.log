@@ -1,0 +1,1590 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `testes/fifo_equiv.ys' --
+
+1. Executing Verilog-2005 frontend: testes/fifo_gold.v
+Parsing SystemVerilog input from `testes/fifo_gold.v' to AST representation.
+Generating RTLIL representation for module `\fifo_gold'.
+Warning: Replacing memory \r_offset with list of registers. See testes/fifo_gold.v:296
+Warning: Replacing memory \w_offset with list of registers. See testes/fifo_gold.v:271, testes/fifo_gold.v:232
+Warning: Replacing memory \enq with list of registers. See testes/fifo_gold.v:67
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: testes/fifo_opt.v
+Parsing SystemVerilog input from `testes/fifo_opt.v' to AST representation.
+Generating RTLIL representation for module `\fifo_opt'.
+Warning: Replacing memory \enq with list of registers. See testes/fifo_opt.v:67
+Successfully finished Verilog frontend.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$764 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$758 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$752 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$746 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$740 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$734 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$728 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$722 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$716 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$710 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$704 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$698 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$692 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$686 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$680 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:295$proc$674 in module fifo_opt.
+Marked 2 switch rules as full_case in process $testes/fifo_opt.v:323$proc$635 in module fifo_opt.
+Marked 3 switch rules as full_case in process $testes/fifo_opt.v:308$proc$624 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:248$proc$618 in module fifo_opt.
+Removed 1 dead cases from process $testes/fifo_opt.v:239$proc$617 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:239$proc$617 in module fifo_opt.
+Marked 1 switch rules as full_case in process $testes/fifo_opt.v:234$proc$613 in module fifo_opt.
+Marked 4 switch rules as full_case in process $testes/fifo_opt.v:65$proc$536 in module fifo_opt.
+Marked 2 switch rules as full_case in process $testes/fifo_gold.v:584$proc$513 in module fifo_gold.
+Marked 3 switch rules as full_case in process $testes/fifo_gold.v:569$proc$502 in module fifo_gold.
+Marked 2 switch rules as full_case in process $testes/fifo_gold.v:389$proc$362 in module fifo_gold.
+Marked 4 switch rules as full_case in process $testes/fifo_gold.v:294$proc$226 in module fifo_gold.
+Marked 16 switch rules as full_case in process $testes/fifo_gold.v:270$proc$129 in module fifo_gold.
+Marked 1 switch rules as full_case in process $testes/fifo_gold.v:230$proc$94 in module fifo_gold.
+Marked 4 switch rules as full_case in process $testes/fifo_gold.v:65$proc$17 in module fifo_gold.
+Removed a total of 1 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 34 redundant assignments.
+Promoted 131 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~118 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$849'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$847'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$845'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$843'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$841'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$839'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$837'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$835'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$833'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$831'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$829'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$827'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:276$proc$825'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:274$proc$823'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:272$proc$821'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$820'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$819'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$818'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$817'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$816'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$815'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$814'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$813'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$812'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$811'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$810'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$809'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$808'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$807'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$806'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$805'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$804'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$803'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$802'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$801'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$800'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$799'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$798'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$797'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$796'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$795'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$794'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$793'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$792'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$791'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:267$proc$790'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:266$proc$789'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:262$proc$788'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:261$proc$787'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:260$proc$786'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:226$proc$785'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:225$proc$784'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:224$proc$783'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:223$proc$782'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:222$proc$781'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:221$proc$780'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:220$proc$779'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:219$proc$778'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:218$proc$777'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:217$proc$776'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:216$proc$775'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:215$proc$774'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:214$proc$773'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:213$proc$772'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:212$proc$771'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:211$proc$770'.
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$764'.
+     1/1: $0\DEQUEUE_DATA[31:30]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$758'.
+     1/1: $0\DEQUEUE_DATA[29:28]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$752'.
+     1/1: $0\DEQUEUE_DATA[27:26]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$746'.
+     1/1: $0\DEQUEUE_DATA[25:24]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$740'.
+     1/1: $0\DEQUEUE_DATA[23:22]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$734'.
+     1/1: $0\DEQUEUE_DATA[21:20]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$728'.
+     1/1: $0\DEQUEUE_DATA[19:18]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$722'.
+     1/1: $0\DEQUEUE_DATA[17:16]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$716'.
+     1/1: $0\DEQUEUE_DATA[15:14]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$710'.
+     1/1: $0\DEQUEUE_DATA[13:12]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$704'.
+     1/1: $0\DEQUEUE_DATA[11:10]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$698'.
+     1/1: $0\DEQUEUE_DATA[9:8]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$692'.
+     1/1: $0\DEQUEUE_DATA[7:6]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$686'.
+     1/1: $0\DEQUEUE_DATA[5:4]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$680'.
+     1/1: $0\DEQUEUE_DATA[3:2]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:295$proc$674'.
+     1/1: $0\DEQUEUE_DATA[1:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$673'.
+     1/1: $0\buffer[63:62]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$672'.
+     1/1: $0\buffer[61:60]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$671'.
+     1/1: $0\buffer[59:58]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$670'.
+     1/1: $0\buffer[57:56]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$669'.
+     1/1: $0\buffer[55:54]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$668'.
+     1/1: $0\buffer[53:52]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$667'.
+     1/1: $0\buffer[51:50]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$666'.
+     1/1: $0\buffer[49:48]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$665'.
+     1/1: $0\buffer[47:46]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$664'.
+     1/1: $0\buffer[45:44]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$663'.
+     1/1: $0\buffer[43:42]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$662'.
+     1/1: $0\buffer[41:40]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$661'.
+     1/1: $0\buffer[39:38]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$660'.
+     1/1: $0\buffer[37:36]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$659'.
+     1/1: $0\buffer[35:34]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$658'.
+     1/1: $0\buffer[33:32]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$657'.
+     1/1: $0\buffer[31:30]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$656'.
+     1/1: $0\buffer[29:28]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$655'.
+     1/1: $0\buffer[27:26]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$654'.
+     1/1: $0\buffer[25:24]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$653'.
+     1/1: $0\buffer[23:22]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$652'.
+     1/1: $0\buffer[21:20]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$651'.
+     1/1: $0\buffer[19:18]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$650'.
+     1/1: $0\buffer[17:16]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$649'.
+     1/1: $0\buffer[15:14]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$648'.
+     1/1: $0\buffer[13:12]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$647'.
+     1/1: $0\buffer[11:10]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$646'.
+     1/1: $0\buffer[9:8]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$645'.
+     1/1: $0\buffer[7:6]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$644'.
+     1/1: $0\buffer[5:4]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$643'.
+     1/1: $0\buffer[3:2]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:280$proc$642'.
+     1/1: $0\buffer[1:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:323$proc$635'.
+     1/1: $0\FREE_COUNT[5:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:308$proc$624'.
+     1/1: $0\AVAIL_COUNT[5:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:248$proc$618'.
+     1/1: $0\r_ptr[4:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:239$proc$617'.
+     1/1: $1\r_step[4:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:234$proc$613'.
+     1/1: $0\w_ptr[4:0]
+Creating decoders for process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+     1/18: $0\w_inc[0:0]
+     2/18: $0\enq[15][0:0]
+     3/18: $0\enq[14][0:0]
+     4/18: $0\enq[13][0:0]
+     5/18: $0\enq[12][0:0]
+     6/18: $0\enq[11][0:0]
+     7/18: $0\enq[10][0:0]
+     8/18: $0\enq[9][0:0]
+     9/18: $0\enq[8][0:0]
+    10/18: $0\enq[7][0:0]
+    11/18: $0\enq[6][0:0]
+    12/18: $0\enq[5][0:0]
+    13/18: $0\enq[4][0:0]
+    14/18: $0\enq[3][0:0]
+    15/18: $0\enq[2][0:0]
+    16/18: $0\enq[1][0:0]
+    17/18: $0\enq[0][0:0]
+    18/18: $0\w_inc_val[4:0]
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:226$proc$535'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:225$proc$534'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:224$proc$533'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:223$proc$532'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:222$proc$531'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:221$proc$530'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:220$proc$529'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:219$proc$528'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:218$proc$527'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:217$proc$526'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:216$proc$525'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:215$proc$524'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:214$proc$523'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:213$proc$522'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:212$proc$521'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:211$proc$520'.
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:584$proc$513'.
+     1/1: $0\FREE_COUNT[5:0]
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:569$proc$502'.
+     1/1: $0\AVAIL_COUNT[5:0]
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:389$proc$362'.
+     1/16: $0\DEQUEUE_DATA[31:0] [3:2]
+     2/16: $0\DEQUEUE_DATA[31:0] [1:0]
+     3/16: $0\DEQUEUE_DATA[31:0] [5:4]
+     4/16: $0\DEQUEUE_DATA[31:0] [7:6]
+     5/16: $0\DEQUEUE_DATA[31:0] [9:8]
+     6/16: $0\DEQUEUE_DATA[31:0] [11:10]
+     7/16: $0\DEQUEUE_DATA[31:0] [13:12]
+     8/16: $0\DEQUEUE_DATA[31:0] [15:14]
+     9/16: $0\DEQUEUE_DATA[31:0] [17:16]
+    10/16: $0\DEQUEUE_DATA[31:0] [19:18]
+    11/16: $0\DEQUEUE_DATA[31:0] [21:20]
+    12/16: $0\DEQUEUE_DATA[31:0] [23:22]
+    13/16: $0\DEQUEUE_DATA[31:0] [25:24]
+    14/16: $0\DEQUEUE_DATA[31:0] [27:26]
+    15/16: $0\DEQUEUE_DATA[31:0] [29:28]
+    16/16: $0\DEQUEUE_DATA[31:0] [31:30]
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+     1/16: $0\r_offset[15][4:0]
+     2/16: $0\r_offset[14][4:0]
+     3/16: $0\r_offset[13][4:0]
+     4/16: $0\r_offset[12][4:0]
+     5/16: $0\r_offset[11][4:0]
+     6/16: $0\r_offset[10][4:0]
+     7/16: $0\r_offset[9][4:0]
+     8/16: $0\r_offset[8][4:0]
+     9/16: $0\r_offset[7][4:0]
+    10/16: $0\r_offset[6][4:0]
+    11/16: $0\r_offset[5][4:0]
+    12/16: $0\r_offset[4][4:0]
+    13/16: $0\r_offset[3][4:0]
+    14/16: $0\r_offset[2][4:0]
+    15/16: $0\r_offset[1][4:0]
+    16/16: $0\r_offset[0][4:0]
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+     1/48: $1$memwr$\buffer$testes/fifo_gold.v:286$16_EN[1:0]$225
+     2/48: $1$memwr$\buffer$testes/fifo_gold.v:286$16_DATA[1:0]$224
+     3/48: $1$memwr$\buffer$testes/fifo_gold.v:286$16_ADDR[4:0]$223
+     4/48: $1$memwr$\buffer$testes/fifo_gold.v:285$15_EN[1:0]$222
+     5/48: $1$memwr$\buffer$testes/fifo_gold.v:285$15_DATA[1:0]$221
+     6/48: $1$memwr$\buffer$testes/fifo_gold.v:285$15_ADDR[4:0]$220
+     7/48: $1$memwr$\buffer$testes/fifo_gold.v:284$14_EN[1:0]$219
+     8/48: $1$memwr$\buffer$testes/fifo_gold.v:284$14_DATA[1:0]$218
+     9/48: $1$memwr$\buffer$testes/fifo_gold.v:284$14_ADDR[4:0]$217
+    10/48: $1$memwr$\buffer$testes/fifo_gold.v:283$13_EN[1:0]$216
+    11/48: $1$memwr$\buffer$testes/fifo_gold.v:283$13_DATA[1:0]$215
+    12/48: $1$memwr$\buffer$testes/fifo_gold.v:283$13_ADDR[4:0]$214
+    13/48: $1$memwr$\buffer$testes/fifo_gold.v:282$12_EN[1:0]$213
+    14/48: $1$memwr$\buffer$testes/fifo_gold.v:282$12_DATA[1:0]$212
+    15/48: $1$memwr$\buffer$testes/fifo_gold.v:282$12_ADDR[4:0]$211
+    16/48: $1$memwr$\buffer$testes/fifo_gold.v:281$11_EN[1:0]$210
+    17/48: $1$memwr$\buffer$testes/fifo_gold.v:281$11_DATA[1:0]$209
+    18/48: $1$memwr$\buffer$testes/fifo_gold.v:281$11_ADDR[4:0]$208
+    19/48: $1$memwr$\buffer$testes/fifo_gold.v:280$10_EN[1:0]$207
+    20/48: $1$memwr$\buffer$testes/fifo_gold.v:280$10_DATA[1:0]$206
+    21/48: $1$memwr$\buffer$testes/fifo_gold.v:280$10_ADDR[4:0]$205
+    22/48: $1$memwr$\buffer$testes/fifo_gold.v:279$9_EN[1:0]$204
+    23/48: $1$memwr$\buffer$testes/fifo_gold.v:279$9_DATA[1:0]$203
+    24/48: $1$memwr$\buffer$testes/fifo_gold.v:279$9_ADDR[4:0]$202
+    25/48: $1$memwr$\buffer$testes/fifo_gold.v:278$8_EN[1:0]$201
+    26/48: $1$memwr$\buffer$testes/fifo_gold.v:278$8_DATA[1:0]$200
+    27/48: $1$memwr$\buffer$testes/fifo_gold.v:278$8_ADDR[4:0]$199
+    28/48: $1$memwr$\buffer$testes/fifo_gold.v:277$7_EN[1:0]$198
+    29/48: $1$memwr$\buffer$testes/fifo_gold.v:277$7_DATA[1:0]$197
+    30/48: $1$memwr$\buffer$testes/fifo_gold.v:277$7_ADDR[4:0]$196
+    31/48: $1$memwr$\buffer$testes/fifo_gold.v:276$6_EN[1:0]$195
+    32/48: $1$memwr$\buffer$testes/fifo_gold.v:276$6_DATA[1:0]$194
+    33/48: $1$memwr$\buffer$testes/fifo_gold.v:276$6_ADDR[4:0]$193
+    34/48: $1$memwr$\buffer$testes/fifo_gold.v:275$5_EN[1:0]$192
+    35/48: $1$memwr$\buffer$testes/fifo_gold.v:275$5_DATA[1:0]$191
+    36/48: $1$memwr$\buffer$testes/fifo_gold.v:275$5_ADDR[4:0]$190
+    37/48: $1$memwr$\buffer$testes/fifo_gold.v:274$4_EN[1:0]$189
+    38/48: $1$memwr$\buffer$testes/fifo_gold.v:274$4_DATA[1:0]$188
+    39/48: $1$memwr$\buffer$testes/fifo_gold.v:274$4_ADDR[4:0]$187
+    40/48: $1$memwr$\buffer$testes/fifo_gold.v:273$3_EN[1:0]$186
+    41/48: $1$memwr$\buffer$testes/fifo_gold.v:273$3_DATA[1:0]$185
+    42/48: $1$memwr$\buffer$testes/fifo_gold.v:273$3_ADDR[4:0]$184
+    43/48: $1$memwr$\buffer$testes/fifo_gold.v:272$2_EN[1:0]$183
+    44/48: $1$memwr$\buffer$testes/fifo_gold.v:272$2_DATA[1:0]$182
+    45/48: $1$memwr$\buffer$testes/fifo_gold.v:272$2_ADDR[4:0]$181
+    46/48: $1$memwr$\buffer$testes/fifo_gold.v:271$1_EN[1:0]$180
+    47/48: $1$memwr$\buffer$testes/fifo_gold.v:271$1_DATA[1:0]$179
+    48/48: $1$memwr$\buffer$testes/fifo_gold.v:271$1_ADDR[4:0]$178
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+     1/16: $0\w_offset[15][4:0]
+     2/16: $0\w_offset[14][4:0]
+     3/16: $0\w_offset[13][4:0]
+     4/16: $0\w_offset[12][4:0]
+     5/16: $0\w_offset[11][4:0]
+     6/16: $0\w_offset[10][4:0]
+     7/16: $0\w_offset[9][4:0]
+     8/16: $0\w_offset[8][4:0]
+     9/16: $0\w_offset[7][4:0]
+    10/16: $0\w_offset[6][4:0]
+    11/16: $0\w_offset[5][4:0]
+    12/16: $0\w_offset[4][4:0]
+    13/16: $0\w_offset[3][4:0]
+    14/16: $0\w_offset[2][4:0]
+    15/16: $0\w_offset[1][4:0]
+    16/16: $0\w_offset[0][4:0]
+Creating decoders for process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+     1/18: $0\w_inc[0:0]
+     2/18: $0\enq[15][0:0]
+     3/18: $0\enq[14][0:0]
+     4/18: $0\enq[13][0:0]
+     5/18: $0\enq[12][0:0]
+     6/18: $0\enq[11][0:0]
+     7/18: $0\enq[10][0:0]
+     8/18: $0\enq[9][0:0]
+     9/18: $0\enq[8][0:0]
+    10/18: $0\enq[7][0:0]
+    11/18: $0\enq[6][0:0]
+    12/18: $0\enq[5][0:0]
+    13/18: $0\enq[4][0:0]
+    14/18: $0\enq[3][0:0]
+    15/18: $0\enq[2][0:0]
+    16/18: $0\enq[1][0:0]
+    17/18: $0\enq[0][0:0]
+    18/18: $0\w_inc_val[4:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fifo_opt.\r_data[5]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$849'.
+No latch inferred for signal `\fifo_opt.\w_mask[5]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$847'.
+No latch inferred for signal `\fifo_opt.\w_data[5]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$845'.
+No latch inferred for signal `\fifo_opt.\r_data[4]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$843'.
+No latch inferred for signal `\fifo_opt.\w_mask[4]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$841'.
+No latch inferred for signal `\fifo_opt.\w_data[4]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$839'.
+No latch inferred for signal `\fifo_opt.\r_data[3]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$837'.
+No latch inferred for signal `\fifo_opt.\w_mask[3]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$835'.
+No latch inferred for signal `\fifo_opt.\w_data[3]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$833'.
+No latch inferred for signal `\fifo_opt.\r_data[2]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$831'.
+No latch inferred for signal `\fifo_opt.\w_mask[2]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$829'.
+No latch inferred for signal `\fifo_opt.\w_data[2]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$827'.
+No latch inferred for signal `\fifo_opt.\r_data[1]' from process `\fifo_opt.$testes/fifo_opt.v:276$proc$825'.
+No latch inferred for signal `\fifo_opt.\w_mask[1]' from process `\fifo_opt.$testes/fifo_opt.v:274$proc$823'.
+No latch inferred for signal `\fifo_opt.\w_data[1]' from process `\fifo_opt.$testes/fifo_opt.v:272$proc$821'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [15]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$820'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [31:30]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$819'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [14]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$818'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [29:28]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$817'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [13]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$816'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [27:26]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$815'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [12]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$814'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [25:24]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$813'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [11]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$812'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [23:22]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$811'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [10]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$810'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [21:20]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$809'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [9]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$808'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [19:18]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$807'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [8]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$806'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [17:16]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$805'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [7]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$804'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [15:14]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$803'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [6]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$802'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [13:12]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$801'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [5]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$800'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [11:10]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$799'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [4]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$798'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [9:8]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$797'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [3]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$796'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [7:6]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$795'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [2]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$794'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [5:4]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$793'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [1]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$792'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [3:2]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$791'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [0]' from process `\fifo_opt.$testes/fifo_opt.v:267$proc$790'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [1:0]' from process `\fifo_opt.$testes/fifo_opt.v:266$proc$789'.
+No latch inferred for signal `\fifo_opt.\r_data[0]' from process `\fifo_opt.$testes/fifo_opt.v:262$proc$788'.
+No latch inferred for signal `\fifo_opt.\w_mask[0] [31:16]' from process `\fifo_opt.$testes/fifo_opt.v:261$proc$787'.
+No latch inferred for signal `\fifo_opt.\w_data[0] [63:32]' from process `\fifo_opt.$testes/fifo_opt.v:260$proc$786'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[15]' from process `\fifo_opt.$testes/fifo_opt.v:226$proc$785'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[14]' from process `\fifo_opt.$testes/fifo_opt.v:225$proc$784'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[13]' from process `\fifo_opt.$testes/fifo_opt.v:224$proc$783'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[12]' from process `\fifo_opt.$testes/fifo_opt.v:223$proc$782'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[11]' from process `\fifo_opt.$testes/fifo_opt.v:222$proc$781'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[10]' from process `\fifo_opt.$testes/fifo_opt.v:221$proc$780'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[9]' from process `\fifo_opt.$testes/fifo_opt.v:220$proc$779'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[8]' from process `\fifo_opt.$testes/fifo_opt.v:219$proc$778'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[7]' from process `\fifo_opt.$testes/fifo_opt.v:218$proc$777'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[6]' from process `\fifo_opt.$testes/fifo_opt.v:217$proc$776'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[5]' from process `\fifo_opt.$testes/fifo_opt.v:216$proc$775'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[4]' from process `\fifo_opt.$testes/fifo_opt.v:215$proc$774'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[3]' from process `\fifo_opt.$testes/fifo_opt.v:214$proc$773'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[2]' from process `\fifo_opt.$testes/fifo_opt.v:213$proc$772'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[1]' from process `\fifo_opt.$testes/fifo_opt.v:212$proc$771'.
+No latch inferred for signal `\fifo_opt.\in_pixel_2[0]' from process `\fifo_opt.$testes/fifo_opt.v:211$proc$770'.
+No latch inferred for signal `\fifo_opt.\r_step' from process `\fifo_opt.$testes/fifo_opt.v:239$proc$617'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[15]' from process `\fifo_gold.$testes/fifo_gold.v:226$proc$535'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[14]' from process `\fifo_gold.$testes/fifo_gold.v:225$proc$534'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[13]' from process `\fifo_gold.$testes/fifo_gold.v:224$proc$533'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[12]' from process `\fifo_gold.$testes/fifo_gold.v:223$proc$532'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[11]' from process `\fifo_gold.$testes/fifo_gold.v:222$proc$531'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[10]' from process `\fifo_gold.$testes/fifo_gold.v:221$proc$530'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[9]' from process `\fifo_gold.$testes/fifo_gold.v:220$proc$529'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[8]' from process `\fifo_gold.$testes/fifo_gold.v:219$proc$528'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[7]' from process `\fifo_gold.$testes/fifo_gold.v:218$proc$527'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[6]' from process `\fifo_gold.$testes/fifo_gold.v:217$proc$526'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[5]' from process `\fifo_gold.$testes/fifo_gold.v:216$proc$525'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[4]' from process `\fifo_gold.$testes/fifo_gold.v:215$proc$524'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[3]' from process `\fifo_gold.$testes/fifo_gold.v:214$proc$523'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[2]' from process `\fifo_gold.$testes/fifo_gold.v:213$proc$522'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[1]' from process `\fifo_gold.$testes/fifo_gold.v:212$proc$521'.
+No latch inferred for signal `\fifo_gold.\in_pixel_2[0]' from process `\fifo_gold.$testes/fifo_gold.v:211$proc$520'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [31:30]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$764'.
+  created $dff cell `$procdff$2316' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [29:28]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$758'.
+  created $dff cell `$procdff$2317' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [27:26]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$752'.
+  created $dff cell `$procdff$2318' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [25:24]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$746'.
+  created $dff cell `$procdff$2319' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [23:22]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$740'.
+  created $dff cell `$procdff$2320' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [21:20]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$734'.
+  created $dff cell `$procdff$2321' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [19:18]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$728'.
+  created $dff cell `$procdff$2322' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [17:16]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$722'.
+  created $dff cell `$procdff$2323' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [15:14]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$716'.
+  created $dff cell `$procdff$2324' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [13:12]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$710'.
+  created $dff cell `$procdff$2325' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [11:10]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$704'.
+  created $dff cell `$procdff$2326' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [9:8]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$698'.
+  created $dff cell `$procdff$2327' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [7:6]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$692'.
+  created $dff cell `$procdff$2328' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [5:4]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$686'.
+  created $dff cell `$procdff$2329' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [3:2]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$680'.
+  created $dff cell `$procdff$2330' with positive edge clock.
+Creating register for signal `\fifo_opt.\DEQUEUE_DATA [1:0]' using process `\fifo_opt.$testes/fifo_opt.v:295$proc$674'.
+  created $dff cell `$procdff$2331' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [63:62]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$673'.
+  created $dff cell `$procdff$2332' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [61:60]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$672'.
+  created $dff cell `$procdff$2333' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [59:58]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$671'.
+  created $dff cell `$procdff$2334' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [57:56]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$670'.
+  created $dff cell `$procdff$2335' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [55:54]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$669'.
+  created $dff cell `$procdff$2336' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [53:52]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$668'.
+  created $dff cell `$procdff$2337' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [51:50]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$667'.
+  created $dff cell `$procdff$2338' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [49:48]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$666'.
+  created $dff cell `$procdff$2339' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [47:46]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$665'.
+  created $dff cell `$procdff$2340' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [45:44]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$664'.
+  created $dff cell `$procdff$2341' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [43:42]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$663'.
+  created $dff cell `$procdff$2342' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [41:40]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$662'.
+  created $dff cell `$procdff$2343' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [39:38]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$661'.
+  created $dff cell `$procdff$2344' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [37:36]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$660'.
+  created $dff cell `$procdff$2345' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [35:34]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$659'.
+  created $dff cell `$procdff$2346' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [33:32]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$658'.
+  created $dff cell `$procdff$2347' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [31:30]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$657'.
+  created $dff cell `$procdff$2348' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [29:28]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$656'.
+  created $dff cell `$procdff$2349' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [27:26]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$655'.
+  created $dff cell `$procdff$2350' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [25:24]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$654'.
+  created $dff cell `$procdff$2351' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [23:22]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$653'.
+  created $dff cell `$procdff$2352' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [21:20]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$652'.
+  created $dff cell `$procdff$2353' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [19:18]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$651'.
+  created $dff cell `$procdff$2354' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [17:16]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$650'.
+  created $dff cell `$procdff$2355' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [15:14]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$649'.
+  created $dff cell `$procdff$2356' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [13:12]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$648'.
+  created $dff cell `$procdff$2357' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [11:10]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$647'.
+  created $dff cell `$procdff$2358' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [9:8]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$646'.
+  created $dff cell `$procdff$2359' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [7:6]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$645'.
+  created $dff cell `$procdff$2360' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [5:4]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$644'.
+  created $dff cell `$procdff$2361' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [3:2]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$643'.
+  created $dff cell `$procdff$2362' with positive edge clock.
+Creating register for signal `\fifo_opt.\buffer [1:0]' using process `\fifo_opt.$testes/fifo_opt.v:280$proc$642'.
+  created $dff cell `$procdff$2363' with positive edge clock.
+Creating register for signal `\fifo_opt.\FREE_COUNT' using process `\fifo_opt.$testes/fifo_opt.v:323$proc$635'.
+  created $dff cell `$procdff$2364' with positive edge clock.
+Creating register for signal `\fifo_opt.\AVAIL_COUNT' using process `\fifo_opt.$testes/fifo_opt.v:308$proc$624'.
+  created $dff cell `$procdff$2365' with positive edge clock.
+Creating register for signal `\fifo_opt.\r_ptr' using process `\fifo_opt.$testes/fifo_opt.v:248$proc$618'.
+  created $dff cell `$procdff$2366' with positive edge clock.
+Creating register for signal `\fifo_opt.\w_ptr' using process `\fifo_opt.$testes/fifo_opt.v:234$proc$613'.
+  created $dff cell `$procdff$2367' with positive edge clock.
+Creating register for signal `\fifo_opt.\w_inc' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2368' with positive edge clock.
+Creating register for signal `\fifo_opt.\w_inc_val' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2369' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[0]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2370' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[1]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2371' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[2]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2372' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[3]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2373' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[4]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2374' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[5]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2375' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[6]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2376' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[7]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2377' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[8]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2378' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[9]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2379' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[10]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2380' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[11]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2381' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[12]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2382' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[13]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2383' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[14]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2384' with positive edge clock.
+Creating register for signal `\fifo_opt.\enq[15]' using process `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+  created $dff cell `$procdff$2385' with positive edge clock.
+Creating register for signal `\fifo_gold.\FREE_COUNT' using process `\fifo_gold.$testes/fifo_gold.v:584$proc$513'.
+  created $dff cell `$procdff$2386' with positive edge clock.
+Creating register for signal `\fifo_gold.\AVAIL_COUNT' using process `\fifo_gold.$testes/fifo_gold.v:569$proc$502'.
+  created $dff cell `$procdff$2387' with positive edge clock.
+Creating register for signal `\fifo_gold.\DEQUEUE_DATA' using process `\fifo_gold.$testes/fifo_gold.v:389$proc$362'.
+  created $dff cell `$procdff$2388' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[0]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2389' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[1]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2390' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[2]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2391' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[3]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2392' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[4]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2393' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[5]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2394' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[6]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2395' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[7]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2396' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[8]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2397' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[9]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2398' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[10]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2399' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[11]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2400' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[12]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2401' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[13]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2402' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[14]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2403' with positive edge clock.
+Creating register for signal `\fifo_gold.\r_offset[15]' using process `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+  created $dff cell `$procdff$2404' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:271$1_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2405' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:271$1_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2406' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:271$1_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2407' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:272$2_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2408' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:272$2_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2409' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:272$2_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2410' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:273$3_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2411' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:273$3_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2412' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:273$3_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2413' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:274$4_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2414' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:274$4_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2415' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:274$4_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2416' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:275$5_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2417' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:275$5_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2418' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:275$5_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2419' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:276$6_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2420' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:276$6_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2421' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:276$6_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2422' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:277$7_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2423' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:277$7_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2424' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:277$7_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2425' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:278$8_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2426' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:278$8_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2427' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:278$8_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2428' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:279$9_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2429' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:279$9_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2430' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:279$9_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2431' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:280$10_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2432' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:280$10_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2433' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:280$10_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2434' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:281$11_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2435' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:281$11_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2436' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:281$11_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2437' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:282$12_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2438' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:282$12_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2439' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:282$12_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2440' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:283$13_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2441' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:283$13_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2442' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:283$13_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2443' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:284$14_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2444' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:284$14_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2445' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:284$14_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2446' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:285$15_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2447' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:285$15_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2448' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:285$15_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2449' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:286$16_ADDR' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2450' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:286$16_DATA' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2451' with positive edge clock.
+Creating register for signal `\fifo_gold.$memwr$\buffer$testes/fifo_gold.v:286$16_EN' using process `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+  created $dff cell `$procdff$2452' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[0]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2453' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[1]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2454' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[2]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2455' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[3]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2456' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[4]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2457' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[5]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2458' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[6]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2459' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[7]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2460' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[8]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2461' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[9]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2462' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[10]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2463' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[11]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2464' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[12]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2465' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[13]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2466' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[14]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2467' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_offset[15]' using process `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+  created $dff cell `$procdff$2468' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_inc' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2469' with positive edge clock.
+Creating register for signal `\fifo_gold.\w_inc_val' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2470' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[0]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2471' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[1]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2472' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[2]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2473' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[3]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2474' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[4]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2475' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[5]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2476' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[6]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2477' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[7]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2478' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[8]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2479' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[9]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2480' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[10]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2481' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[11]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2482' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[12]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2483' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[13]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2484' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[14]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2485' with positive edge clock.
+Creating register for signal `\fifo_gold.\enq[15]' using process `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+  created $dff cell `$procdff$2486' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$849'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$847'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$845'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$843'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$841'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$839'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$837'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$835'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$833'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$831'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$829'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$827'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:276$proc$825'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:274$proc$823'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:272$proc$821'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$820'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$819'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$818'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$817'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$816'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$815'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$814'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$813'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$812'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$811'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$810'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$809'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$808'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$807'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$806'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$805'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$804'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$803'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$802'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$801'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$800'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$799'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$798'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$797'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$796'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$795'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$794'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$793'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$792'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$791'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:267$proc$790'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:266$proc$789'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:262$proc$788'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:261$proc$787'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:260$proc$786'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:226$proc$785'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:225$proc$784'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:224$proc$783'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:223$proc$782'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:222$proc$781'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:221$proc$780'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:220$proc$779'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:219$proc$778'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:218$proc$777'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:217$proc$776'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:216$proc$775'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:215$proc$774'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:214$proc$773'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:213$proc$772'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:212$proc$771'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:211$proc$770'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$764'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$764'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$758'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$758'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$752'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$752'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$746'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$746'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$740'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$740'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$734'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$734'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$728'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$728'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$722'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$722'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$716'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$716'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$710'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$710'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$704'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$704'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$698'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$698'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$692'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$692'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$686'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$686'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$680'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$680'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:295$proc$674'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:295$proc$674'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$673'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$673'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$672'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$672'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$671'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$671'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$670'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$670'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$669'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$669'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$668'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$668'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$667'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$667'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$666'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$666'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$665'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$665'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$664'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$664'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$663'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$663'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$662'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$662'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$661'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$661'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$660'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$660'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$659'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$659'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$658'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$658'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$657'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$657'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$656'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$656'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$655'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$655'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$654'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$654'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$653'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$653'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$652'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$652'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$651'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$651'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$650'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$650'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$649'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$649'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$648'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$648'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$647'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$647'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$646'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$646'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$645'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$645'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$644'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$644'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$643'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$643'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:280$proc$642'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:280$proc$642'.
+Found and cleaned up 3 empty switches in `\fifo_opt.$testes/fifo_opt.v:323$proc$635'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:323$proc$635'.
+Found and cleaned up 4 empty switches in `\fifo_opt.$testes/fifo_opt.v:308$proc$624'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:308$proc$624'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:248$proc$618'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:248$proc$618'.
+Found and cleaned up 1 empty switch in `\fifo_opt.$testes/fifo_opt.v:239$proc$617'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:239$proc$617'.
+Found and cleaned up 2 empty switches in `\fifo_opt.$testes/fifo_opt.v:234$proc$613'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:234$proc$613'.
+Found and cleaned up 4 empty switches in `\fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+Removing empty process `fifo_opt.$testes/fifo_opt.v:65$proc$536'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:226$proc$535'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:225$proc$534'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:224$proc$533'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:223$proc$532'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:222$proc$531'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:221$proc$530'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:220$proc$529'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:219$proc$528'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:218$proc$527'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:217$proc$526'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:216$proc$525'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:215$proc$524'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:214$proc$523'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:213$proc$522'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:212$proc$521'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:211$proc$520'.
+Found and cleaned up 3 empty switches in `\fifo_gold.$testes/fifo_gold.v:584$proc$513'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:584$proc$513'.
+Found and cleaned up 4 empty switches in `\fifo_gold.$testes/fifo_gold.v:569$proc$502'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:569$proc$502'.
+Found and cleaned up 3 empty switches in `\fifo_gold.$testes/fifo_gold.v:389$proc$362'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:389$proc$362'.
+Found and cleaned up 6 empty switches in `\fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:294$proc$226'.
+Found and cleaned up 16 empty switches in `\fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:270$proc$129'.
+Found and cleaned up 2 empty switches in `\fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:230$proc$94'.
+Found and cleaned up 4 empty switches in `\fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+Removing empty process `fifo_gold.$testes/fifo_gold.v:65$proc$17'.
+Cleaned up 118 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~3 debug messages>
+Optimizing module fifo_gold.
+<suppressed ~99 debug messages>
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \buffer in module \fifo_gold:
+  created 32 $dff cells and 0 static cells of width 2.
+  read interface: 0 $dff and 4216 $mux cells.
+  write interface: 1024 write mux blocks.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+Optimizing module fifo_gold.
+<suppressed ~160 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 421 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 323 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 304 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~351 debug messages>
+Finding identical cells in module `\fifo_gold'.
+Computing hashes of 7872 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 7684 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 7680 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+<suppressed ~576 debug messages>
+Removed a total of 309 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6253 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+  Optimizing cells in module \fifo_gold.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 304 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 290 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 278 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 270 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~102 debug messages>
+Finding identical cells in module `\fifo_gold'.
+Computing hashes of 7680 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 5746 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 4774 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 4286 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 4046 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 3926 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+<suppressed ~11262 debug messages>
+Removed a total of 3788 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$2316 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [31:30], Q = \DEQUEUE_DATA [31:30]).
+Adding EN signal on $procdff$2317 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [29:28], Q = \DEQUEUE_DATA [29:28]).
+Adding EN signal on $procdff$2318 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [27:26], Q = \DEQUEUE_DATA [27:26]).
+Adding EN signal on $procdff$2319 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [25:24], Q = \DEQUEUE_DATA [25:24]).
+Adding EN signal on $procdff$2320 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [23:22], Q = \DEQUEUE_DATA [23:22]).
+Adding EN signal on $procdff$2321 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [21:20], Q = \DEQUEUE_DATA [21:20]).
+Adding EN signal on $procdff$2322 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [19:18], Q = \DEQUEUE_DATA [19:18]).
+Adding EN signal on $procdff$2323 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [17:16], Q = \DEQUEUE_DATA [17:16]).
+Adding EN signal on $procdff$2324 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [15:14], Q = \DEQUEUE_DATA [15:14]).
+Adding EN signal on $procdff$2325 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [13:12], Q = \DEQUEUE_DATA [13:12]).
+Adding EN signal on $procdff$2326 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [11:10], Q = \DEQUEUE_DATA [11:10]).
+Adding EN signal on $procdff$2327 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [9:8], Q = \DEQUEUE_DATA [9:8]).
+Adding EN signal on $procdff$2328 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [7:6], Q = \DEQUEUE_DATA [7:6]).
+Adding EN signal on $procdff$2329 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [5:4], Q = \DEQUEUE_DATA [5:4]).
+Adding EN signal on $procdff$2330 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [3:2], Q = \DEQUEUE_DATA [3:2]).
+Adding EN signal on $procdff$2331 ($dff) from module fifo_opt (D = $testes/fifo_opt.v:292$shr$623_Y [1:0], Q = \DEQUEUE_DATA [1:0]).
+Adding EN signal on $procdff$2332 ($dff) from module fifo_opt (D = \w_data[5] [63:62], Q = \buffer [63:62]).
+Adding EN signal on $procdff$2333 ($dff) from module fifo_opt (D = \w_data[5] [61:60], Q = \buffer [61:60]).
+Adding EN signal on $procdff$2334 ($dff) from module fifo_opt (D = \w_data[5] [59:58], Q = \buffer [59:58]).
+Adding EN signal on $procdff$2335 ($dff) from module fifo_opt (D = \w_data[5] [57:56], Q = \buffer [57:56]).
+Adding EN signal on $procdff$2336 ($dff) from module fifo_opt (D = \w_data[5] [55:54], Q = \buffer [55:54]).
+Adding EN signal on $procdff$2337 ($dff) from module fifo_opt (D = \w_data[5] [53:52], Q = \buffer [53:52]).
+Adding EN signal on $procdff$2338 ($dff) from module fifo_opt (D = \w_data[5] [51:50], Q = \buffer [51:50]).
+Adding EN signal on $procdff$2339 ($dff) from module fifo_opt (D = \w_data[5] [49:48], Q = \buffer [49:48]).
+Adding EN signal on $procdff$2340 ($dff) from module fifo_opt (D = \w_data[5] [47:46], Q = \buffer [47:46]).
+Adding EN signal on $procdff$2341 ($dff) from module fifo_opt (D = \w_data[5] [45:44], Q = \buffer [45:44]).
+Adding EN signal on $procdff$2342 ($dff) from module fifo_opt (D = \w_data[5] [43:42], Q = \buffer [43:42]).
+Adding EN signal on $procdff$2343 ($dff) from module fifo_opt (D = \w_data[5] [41:40], Q = \buffer [41:40]).
+Adding EN signal on $procdff$2344 ($dff) from module fifo_opt (D = \w_data[5] [39:38], Q = \buffer [39:38]).
+Adding EN signal on $procdff$2345 ($dff) from module fifo_opt (D = \w_data[5] [37:36], Q = \buffer [37:36]).
+Adding EN signal on $procdff$2346 ($dff) from module fifo_opt (D = \w_data[5] [35:34], Q = \buffer [35:34]).
+Adding EN signal on $procdff$2347 ($dff) from module fifo_opt (D = \w_data[5] [33:32], Q = \buffer [33:32]).
+Adding EN signal on $procdff$2348 ($dff) from module fifo_opt (D = \w_data[5] [31:30], Q = \buffer [31:30]).
+Adding EN signal on $procdff$2349 ($dff) from module fifo_opt (D = \w_data[5] [29:28], Q = \buffer [29:28]).
+Adding EN signal on $procdff$2350 ($dff) from module fifo_opt (D = \w_data[5] [27:26], Q = \buffer [27:26]).
+Adding EN signal on $procdff$2351 ($dff) from module fifo_opt (D = \w_data[5] [25:24], Q = \buffer [25:24]).
+Adding EN signal on $procdff$2352 ($dff) from module fifo_opt (D = \w_data[5] [23:22], Q = \buffer [23:22]).
+Adding EN signal on $procdff$2353 ($dff) from module fifo_opt (D = \w_data[5] [21:20], Q = \buffer [21:20]).
+Adding EN signal on $procdff$2354 ($dff) from module fifo_opt (D = \w_data[5] [19:18], Q = \buffer [19:18]).
+Adding EN signal on $procdff$2355 ($dff) from module fifo_opt (D = \w_data[5] [17:16], Q = \buffer [17:16]).
+Adding EN signal on $procdff$2356 ($dff) from module fifo_opt (D = \w_data[5] [15:14], Q = \buffer [15:14]).
+Adding EN signal on $procdff$2357 ($dff) from module fifo_opt (D = \w_data[5] [13:12], Q = \buffer [13:12]).
+Adding EN signal on $procdff$2358 ($dff) from module fifo_opt (D = \w_data[5] [11:10], Q = \buffer [11:10]).
+Adding EN signal on $procdff$2359 ($dff) from module fifo_opt (D = \w_data[5] [9:8], Q = \buffer [9:8]).
+Adding EN signal on $procdff$2360 ($dff) from module fifo_opt (D = \w_data[5] [7:6], Q = \buffer [7:6]).
+Adding EN signal on $procdff$2361 ($dff) from module fifo_opt (D = \w_data[5] [5:4], Q = \buffer [5:4]).
+Adding EN signal on $procdff$2362 ($dff) from module fifo_opt (D = \w_data[5] [3:2], Q = \buffer [3:2]).
+Adding EN signal on $procdff$2363 ($dff) from module fifo_opt (D = \w_data[5] [1:0], Q = \buffer [1:0]).
+Adding SRST signal on $procdff$2364 ($dff) from module fifo_opt (D = $procmux$1000_Y, Q = \FREE_COUNT, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$21279 ($sdff) from module fifo_opt (D = $procmux$995_Y, Q = \FREE_COUNT).
+Adding SRST signal on $procdff$2365 ($dff) from module fifo_opt (D = $procmux$1011_Y, Q = \AVAIL_COUNT, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$21281 ($sdff) from module fifo_opt (D = $procmux$1011_Y, Q = \AVAIL_COUNT).
+Adding SRST signal on $procdff$2366 ($dff) from module fifo_opt (D = $procmux$1016_Y, Q = \r_ptr, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$21285 ($sdff) from module fifo_opt (D = $testes/fifo_opt.v:250$add$622_Y, Q = \r_ptr).
+Adding SRST signal on $procdff$2367 ($dff) from module fifo_opt (D = $procmux$1026_Y, Q = \w_ptr, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$21287 ($sdff) from module fifo_opt (D = $testes/fifo_opt.v:236$add$616_Y, Q = \w_ptr).
+Adding SRST signal on $procdff$2368 ($dff) from module fifo_opt (D = $procmux$1032_Y, Q = \w_inc, rval = 1'1).
+Adding EN signal on $procdff$2369 ($dff) from module fifo_opt (D = $procmux$1245_Y, Q = \w_inc_val).
+Adding EN signal on $procdff$2470 ($dff) from module fifo_gold (D = $procmux$2314_Y, Q = \w_inc_val).
+Adding SRST signal on $procdff$2469 ($dff) from module fifo_gold (D = $procmux$2101_Y, Q = \w_inc, rval = 1'1).
+Adding SRST signal on $procdff$2468 ($dff) from module fifo_gold (D = $procmux$2020_Y, Q = \w_offset[15], rval = 5'01111).
+Adding EN signal on $auto$ff.cc:337:slice$21301 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:265$and$128_Y, Q = \w_offset[15]).
+Adding SRST signal on $procdff$2467 ($dff) from module fifo_gold (D = $procmux$2025_Y, Q = \w_offset[14], rval = 5'01110).
+Adding EN signal on $auto$ff.cc:337:slice$21303 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:264$and$126_Y, Q = \w_offset[14]).
+Adding SRST signal on $procdff$2466 ($dff) from module fifo_gold (D = $procmux$2030_Y, Q = \w_offset[13], rval = 5'01101).
+Adding EN signal on $auto$ff.cc:337:slice$21305 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:263$and$124_Y, Q = \w_offset[13]).
+Adding SRST signal on $procdff$2465 ($dff) from module fifo_gold (D = $procmux$2035_Y, Q = \w_offset[12], rval = 5'01100).
+Adding EN signal on $auto$ff.cc:337:slice$21307 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:262$and$122_Y, Q = \w_offset[12]).
+Adding SRST signal on $procdff$2464 ($dff) from module fifo_gold (D = $procmux$2040_Y, Q = \w_offset[11], rval = 5'01011).
+Adding EN signal on $auto$ff.cc:337:slice$21309 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:261$and$120_Y, Q = \w_offset[11]).
+Adding SRST signal on $procdff$2463 ($dff) from module fifo_gold (D = $procmux$2045_Y, Q = \w_offset[10], rval = 5'01010).
+Adding EN signal on $auto$ff.cc:337:slice$21311 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:260$and$118_Y, Q = \w_offset[10]).
+Adding SRST signal on $procdff$2462 ($dff) from module fifo_gold (D = $procmux$2050_Y, Q = \w_offset[9], rval = 5'01001).
+Adding EN signal on $auto$ff.cc:337:slice$21313 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:259$and$116_Y, Q = \w_offset[9]).
+Adding SRST signal on $procdff$2461 ($dff) from module fifo_gold (D = $procmux$2055_Y, Q = \w_offset[8], rval = 5'01000).
+Adding EN signal on $auto$ff.cc:337:slice$21315 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:258$and$114_Y, Q = \w_offset[8]).
+Adding SRST signal on $procdff$2460 ($dff) from module fifo_gold (D = $procmux$2060_Y, Q = \w_offset[7], rval = 5'00111).
+Adding EN signal on $auto$ff.cc:337:slice$21317 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:257$and$112_Y, Q = \w_offset[7]).
+Adding SRST signal on $procdff$2459 ($dff) from module fifo_gold (D = $procmux$2065_Y, Q = \w_offset[6], rval = 5'00110).
+Adding EN signal on $auto$ff.cc:337:slice$21319 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:256$and$110_Y, Q = \w_offset[6]).
+Adding SRST signal on $procdff$2458 ($dff) from module fifo_gold (D = $procmux$2070_Y, Q = \w_offset[5], rval = 5'00101).
+Adding EN signal on $auto$ff.cc:337:slice$21321 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:255$and$108_Y, Q = \w_offset[5]).
+Adding SRST signal on $procdff$2457 ($dff) from module fifo_gold (D = $procmux$2075_Y, Q = \w_offset[4], rval = 5'00100).
+Adding EN signal on $auto$ff.cc:337:slice$21323 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:254$and$106_Y, Q = \w_offset[4]).
+Adding SRST signal on $procdff$2456 ($dff) from module fifo_gold (D = $procmux$2080_Y, Q = \w_offset[3], rval = 5'00011).
+Adding EN signal on $auto$ff.cc:337:slice$21325 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:253$and$104_Y, Q = \w_offset[3]).
+Adding SRST signal on $procdff$2455 ($dff) from module fifo_gold (D = $procmux$2085_Y, Q = \w_offset[2], rval = 5'00010).
+Adding EN signal on $auto$ff.cc:337:slice$21327 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:252$and$102_Y, Q = \w_offset[2]).
+Adding SRST signal on $procdff$2454 ($dff) from module fifo_gold (D = $procmux$2090_Y, Q = \w_offset[1], rval = 5'00001).
+Adding EN signal on $auto$ff.cc:337:slice$21329 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:251$and$100_Y, Q = \w_offset[1]).
+Adding SRST signal on $procdff$2453 ($dff) from module fifo_gold (D = $procmux$2095_Y, Q = \w_offset[0], rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$21331 ($sdff) from module fifo_gold (D = $testes/fifo_gold.v:250$and$98_Y, Q = \w_offset[0]).
+Adding SRST signal on $procdff$2386 ($dff) from module fifo_gold (D = $procmux$1252_Y, Q = \FREE_COUNT, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$21333 ($sdff) from module fifo_gold (D = $procmux$1247_Y, Q = \FREE_COUNT).
+Adding SRST signal on $procdff$2387 ($dff) from module fifo_gold (D = $procmux$1263_Y, Q = \AVAIL_COUNT, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$21335 ($sdff) from module fifo_gold (D = $procmux$1263_Y, Q = \AVAIL_COUNT).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1290_Y, Q = \DEQUEUE_DATA [1:0]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $testes/fifo_gold.v:395$memrd$366$\buffer_DATA, Q = \DEQUEUE_DATA [31:30]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1269_Y, Q = \DEQUEUE_DATA [3:2]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1314_Y, Q = \DEQUEUE_DATA [5:4]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1337_Y, Q = \DEQUEUE_DATA [7:6]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1360_Y, Q = \DEQUEUE_DATA [9:8]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1383_Y, Q = \DEQUEUE_DATA [11:10]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1406_Y, Q = \DEQUEUE_DATA [13:12]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1429_Y, Q = \DEQUEUE_DATA [15:14]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1452_Y, Q = \DEQUEUE_DATA [17:16]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1475_Y, Q = \DEQUEUE_DATA [19:18]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1498_Y, Q = \DEQUEUE_DATA [21:20]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1521_Y, Q = \DEQUEUE_DATA [23:22]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1544_Y, Q = \DEQUEUE_DATA [25:24]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1567_Y, Q = \DEQUEUE_DATA [27:26]).
+Adding EN signal on $procdff$2388 ($dff) from module fifo_gold (D = $procmux$1590_Y, Q = \DEQUEUE_DATA [29:28]).
+Adding SRST signal on $procdff$2389 ($dff) from module fifo_gold (D = $procmux$1871_Y, Q = \r_offset[0], rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$21447 ($sdff) from module fifo_gold (D = $procmux$1869_Y, Q = \r_offset[0]).
+Adding SRST signal on $procdff$2390 ($dff) from module fifo_gold (D = $procmux$1855_Y, Q = \r_offset[1], rval = 5'00001).
+Adding EN signal on $auto$ff.cc:337:slice$21453 ($sdff) from module fifo_gold (D = $procmux$1853_Y, Q = \r_offset[1]).
+Adding SRST signal on $procdff$2391 ($dff) from module fifo_gold (D = $procmux$1839_Y, Q = \r_offset[2], rval = 5'00010).
+Adding EN signal on $auto$ff.cc:337:slice$21459 ($sdff) from module fifo_gold (D = $procmux$1837_Y, Q = \r_offset[2]).
+Adding SRST signal on $procdff$2392 ($dff) from module fifo_gold (D = $procmux$1823_Y, Q = \r_offset[3], rval = 5'00011).
+Adding EN signal on $auto$ff.cc:337:slice$21465 ($sdff) from module fifo_gold (D = $procmux$1821_Y, Q = \r_offset[3]).
+Adding SRST signal on $procdff$2393 ($dff) from module fifo_gold (D = $procmux$1807_Y, Q = \r_offset[4], rval = 5'00100).
+Adding EN signal on $auto$ff.cc:337:slice$21471 ($sdff) from module fifo_gold (D = $procmux$1805_Y, Q = \r_offset[4]).
+Adding SRST signal on $procdff$2394 ($dff) from module fifo_gold (D = $procmux$1791_Y, Q = \r_offset[5], rval = 5'00101).
+Adding EN signal on $auto$ff.cc:337:slice$21477 ($sdff) from module fifo_gold (D = $procmux$1789_Y, Q = \r_offset[5]).
+Adding SRST signal on $procdff$2395 ($dff) from module fifo_gold (D = $procmux$1775_Y, Q = \r_offset[6], rval = 5'00110).
+Adding EN signal on $auto$ff.cc:337:slice$21483 ($sdff) from module fifo_gold (D = $procmux$1773_Y, Q = \r_offset[6]).
+Adding SRST signal on $procdff$2396 ($dff) from module fifo_gold (D = $procmux$1759_Y, Q = \r_offset[7], rval = 5'00111).
+Adding EN signal on $auto$ff.cc:337:slice$21489 ($sdff) from module fifo_gold (D = $procmux$1757_Y, Q = \r_offset[7]).
+Adding SRST signal on $procdff$2397 ($dff) from module fifo_gold (D = $procmux$1743_Y, Q = \r_offset[8], rval = 5'01000).
+Adding EN signal on $auto$ff.cc:337:slice$21495 ($sdff) from module fifo_gold (D = $procmux$1741_Y, Q = \r_offset[8]).
+Adding SRST signal on $procdff$2398 ($dff) from module fifo_gold (D = $procmux$1727_Y, Q = \r_offset[9], rval = 5'01001).
+Adding EN signal on $auto$ff.cc:337:slice$21501 ($sdff) from module fifo_gold (D = $procmux$1725_Y, Q = \r_offset[9]).
+Adding SRST signal on $procdff$2399 ($dff) from module fifo_gold (D = $procmux$1711_Y, Q = \r_offset[10], rval = 5'01010).
+Adding EN signal on $auto$ff.cc:337:slice$21507 ($sdff) from module fifo_gold (D = $procmux$1709_Y, Q = \r_offset[10]).
+Adding SRST signal on $procdff$2400 ($dff) from module fifo_gold (D = $procmux$1695_Y, Q = \r_offset[11], rval = 5'01011).
+Adding EN signal on $auto$ff.cc:337:slice$21513 ($sdff) from module fifo_gold (D = $procmux$1693_Y, Q = \r_offset[11]).
+Adding SRST signal on $procdff$2401 ($dff) from module fifo_gold (D = $procmux$1679_Y, Q = \r_offset[12], rval = 5'01100).
+Adding EN signal on $auto$ff.cc:337:slice$21519 ($sdff) from module fifo_gold (D = $procmux$1677_Y, Q = \r_offset[12]).
+Adding SRST signal on $procdff$2402 ($dff) from module fifo_gold (D = $procmux$1663_Y, Q = \r_offset[13], rval = 5'01101).
+Adding EN signal on $auto$ff.cc:337:slice$21525 ($sdff) from module fifo_gold (D = $procmux$1661_Y, Q = \r_offset[13]).
+Adding SRST signal on $procdff$2403 ($dff) from module fifo_gold (D = $procmux$1647_Y, Q = \r_offset[14], rval = 5'01110).
+Adding EN signal on $auto$ff.cc:337:slice$21531 ($sdff) from module fifo_gold (D = $procmux$1645_Y, Q = \r_offset[14]).
+Adding SRST signal on $procdff$2404 ($dff) from module fifo_gold (D = $procmux$1631_Y, Q = \r_offset[15], rval = 5'01111).
+Adding EN signal on $auto$ff.cc:337:slice$21537 ($sdff) from module fifo_gold (D = $procmux$1629_Y, Q = \r_offset[15]).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Finding unused cells or wires in module \fifo_gold..
+Removed 225 unused cells and 9618 unused wires.
+<suppressed ~227 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+<suppressed ~2 debug messages>
+Optimizing module fifo_gold.
+<suppressed ~32 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6901 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+  Optimizing cells in module \fifo_gold.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 231 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Computing hashes of 216 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+<suppressed ~45 debug messages>
+Finding identical cells in module `\fifo_gold'.
+Computing hashes of 3871 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 3841 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Computing hashes of 3826 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+<suppressed ~135 debug messages>
+Removed a total of 60 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\buffer[0]$2503 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[0][15][0]$y$15626, Q = \buffer[0] [0]).
+Adding EN signal on $memory\buffer[0]$2503 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[0][15][1]$y$15630, Q = \buffer[0] [1]).
+Adding EN signal on $memory\buffer[1]$2505 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[1][15][0]$y$15850, Q = \buffer[1] [0]).
+Adding EN signal on $memory\buffer[1]$2505 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[1][15][1]$y$15854, Q = \buffer[1] [1]).
+Adding EN signal on $memory\buffer[2]$2507 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[2][15][0]$y$16074, Q = \buffer[2] [0]).
+Adding EN signal on $memory\buffer[2]$2507 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[2][15][1]$y$16078, Q = \buffer[2] [1]).
+Adding EN signal on $memory\buffer[3]$2509 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[3][15][0]$y$16266, Q = \buffer[3] [0]).
+Adding EN signal on $memory\buffer[3]$2509 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[3][15][1]$y$16270, Q = \buffer[3] [1]).
+Adding EN signal on $memory\buffer[4]$2511 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[4][15][0]$y$16490, Q = \buffer[4] [0]).
+Adding EN signal on $memory\buffer[4]$2511 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[4][15][1]$y$16494, Q = \buffer[4] [1]).
+Adding EN signal on $memory\buffer[5]$2513 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[5][15][0]$y$16650, Q = \buffer[5] [0]).
+Adding EN signal on $memory\buffer[5]$2513 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[5][15][1]$y$16654, Q = \buffer[5] [1]).
+Adding EN signal on $memory\buffer[6]$2515 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[6][15][0]$y$16810, Q = \buffer[6] [0]).
+Adding EN signal on $memory\buffer[6]$2515 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[6][15][1]$y$16814, Q = \buffer[6] [1]).
+Adding EN signal on $memory\buffer[7]$2517 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[7][15][0]$y$16970, Q = \buffer[7] [0]).
+Adding EN signal on $memory\buffer[7]$2517 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[7][15][1]$y$16974, Q = \buffer[7] [1]).
+Adding EN signal on $memory\buffer[8]$2519 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[8][15][0]$y$17226, Q = \buffer[8] [0]).
+Adding EN signal on $memory\buffer[8]$2519 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[8][15][1]$y$17230, Q = \buffer[8] [1]).
+Adding EN signal on $memory\buffer[9]$2521 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[9][15][0]$y$17386, Q = \buffer[9] [0]).
+Adding EN signal on $memory\buffer[9]$2521 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[9][15][1]$y$17390, Q = \buffer[9] [1]).
+Adding EN signal on $memory\buffer[10]$2523 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[10][15][0]$y$17546, Q = \buffer[10] [0]).
+Adding EN signal on $memory\buffer[10]$2523 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[10][15][1]$y$17550, Q = \buffer[10] [1]).
+Adding EN signal on $memory\buffer[11]$2525 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[11][15][0]$y$17706, Q = \buffer[11] [0]).
+Adding EN signal on $memory\buffer[11]$2525 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[11][15][1]$y$17710, Q = \buffer[11] [1]).
+Adding EN signal on $memory\buffer[12]$2527 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[12][15][0]$y$17898, Q = \buffer[12] [0]).
+Adding EN signal on $memory\buffer[12]$2527 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[12][15][1]$y$17902, Q = \buffer[12] [1]).
+Adding EN signal on $memory\buffer[13]$2529 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[13][15][0]$y$18058, Q = \buffer[13] [0]).
+Adding EN signal on $memory\buffer[13]$2529 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[13][15][1]$y$18062, Q = \buffer[13] [1]).
+Adding EN signal on $memory\buffer[14]$2531 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[14][15][0]$y$18218, Q = \buffer[14] [0]).
+Adding EN signal on $memory\buffer[14]$2531 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[14][15][1]$y$18222, Q = \buffer[14] [1]).
+Adding EN signal on $memory\buffer[15]$2533 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[15][15][0]$y$18378, Q = \buffer[15] [0]).
+Adding EN signal on $memory\buffer[15]$2533 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[15][15][1]$y$18382, Q = \buffer[15] [1]).
+Adding EN signal on $memory\buffer[16]$2535 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[16][15][0]$y$18634, Q = \buffer[16] [0]).
+Adding EN signal on $memory\buffer[16]$2535 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[16][15][1]$y$18638, Q = \buffer[16] [1]).
+Adding EN signal on $memory\buffer[17]$2537 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[17][15][0]$y$18794, Q = \buffer[17] [0]).
+Adding EN signal on $memory\buffer[17]$2537 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[17][15][1]$y$18798, Q = \buffer[17] [1]).
+Adding EN signal on $memory\buffer[18]$2539 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[18][15][0]$y$18954, Q = \buffer[18] [0]).
+Adding EN signal on $memory\buffer[18]$2539 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[18][15][1]$y$18958, Q = \buffer[18] [1]).
+Adding EN signal on $memory\buffer[19]$2541 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[19][15][0]$y$19114, Q = \buffer[19] [0]).
+Adding EN signal on $memory\buffer[19]$2541 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[19][15][1]$y$19118, Q = \buffer[19] [1]).
+Adding EN signal on $memory\buffer[20]$2543 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[20][15][0]$y$19306, Q = \buffer[20] [0]).
+Adding EN signal on $memory\buffer[20]$2543 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[20][15][1]$y$19310, Q = \buffer[20] [1]).
+Adding EN signal on $memory\buffer[21]$2545 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[21][15][0]$y$19466, Q = \buffer[21] [0]).
+Adding EN signal on $memory\buffer[21]$2545 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[21][15][1]$y$19470, Q = \buffer[21] [1]).
+Adding EN signal on $memory\buffer[22]$2547 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[22][15][0]$y$19626, Q = \buffer[22] [0]).
+Adding EN signal on $memory\buffer[22]$2547 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[22][15][1]$y$19630, Q = \buffer[22] [1]).
+Adding EN signal on $memory\buffer[23]$2549 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[23][15][0]$y$19786, Q = \buffer[23] [0]).
+Adding EN signal on $memory\buffer[23]$2549 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[23][15][1]$y$19790, Q = \buffer[23] [1]).
+Adding EN signal on $memory\buffer[24]$2551 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[24][15][0]$y$20010, Q = \buffer[24] [0]).
+Adding EN signal on $memory\buffer[24]$2551 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[24][15][1]$y$20014, Q = \buffer[24] [1]).
+Adding EN signal on $memory\buffer[25]$2553 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[25][15][0]$y$20170, Q = \buffer[25] [0]).
+Adding EN signal on $memory\buffer[25]$2553 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[25][15][1]$y$20174, Q = \buffer[25] [1]).
+Adding EN signal on $memory\buffer[26]$2555 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[26][15][0]$y$20330, Q = \buffer[26] [0]).
+Adding EN signal on $memory\buffer[26]$2555 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[26][15][1]$y$20334, Q = \buffer[26] [1]).
+Adding EN signal on $memory\buffer[27]$2557 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[27][15][0]$y$20490, Q = \buffer[27] [0]).
+Adding EN signal on $memory\buffer[27]$2557 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[27][15][1]$y$20494, Q = \buffer[27] [1]).
+Adding EN signal on $memory\buffer[28]$2559 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[28][15][0]$y$20682, Q = \buffer[28] [0]).
+Adding EN signal on $memory\buffer[28]$2559 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[28][15][1]$y$20686, Q = \buffer[28] [1]).
+Adding EN signal on $memory\buffer[29]$2561 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[29][15][0]$y$20842, Q = \buffer[29] [0]).
+Adding EN signal on $memory\buffer[29]$2561 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[29][15][1]$y$20846, Q = \buffer[29] [1]).
+Adding EN signal on $memory\buffer[30]$2563 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[30][15][0]$y$21002, Q = \buffer[30] [0]).
+Adding EN signal on $memory\buffer[30]$2563 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[30][15][1]$y$21006, Q = \buffer[30] [1]).
+Adding EN signal on $memory\buffer[31]$2565 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[31][15][0]$y$21162, Q = \buffer[31] [0]).
+Adding EN signal on $memory\buffer[31]$2565 ($dff) from module fifo_gold (D = $memory\buffer$wrmux[31][15][1]$y$21166, Q = \buffer[31] [1]).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Finding unused cells or wires in module \fifo_gold..
+Removed 0 unused cells and 60 unused wires.
+<suppressed ~2 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+Optimizing module fifo_gold.
+<suppressed ~64 debug messages>
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_opt..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_gold..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6901 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_opt.
+  Optimizing cells in module \fifo_gold.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_opt'.
+Computing hashes of 216 cells of `\fifo_opt'.
+Finding duplicate cells in `\fifo_opt'.
+Finding identical cells in module `\fifo_gold'.
+Computing hashes of 3922 cells of `\fifo_gold'.
+Finding duplicate cells in `\fifo_gold'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_opt..
+Finding unused cells or wires in module \fifo_gold..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_opt.
+Optimizing module fifo_gold.
+
+5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing MITER pass (creating miter circuit).
+Creating miter cell "fifo_miter" with gold cell "fifo_gold" and gate cell "fifo_opt".
+
+6.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+6.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_miter.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \fifo_miter
+
+7.2. Analyzing design hierarchy..
+Top module:  \fifo_miter
+Removing unused module `\fifo_opt'.
+Removing unused module `\fifo_gold'.
+Removed 2 unused modules.
+
+8. Executing ASYNC2SYNC pass.
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_miter.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_miter'.
+Computing hashes of 4145 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4122 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4116 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4112 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+<suppressed ~99 debug messages>
+Removed a total of 33 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6949 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_miter.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_miter'.
+Computing hashes of 4112 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4108 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4102 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4093 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4076 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Computing hashes of 4059 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+<suppressed ~159 debug messages>
+Removed a total of 53 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_miter..
+Removed 0 unused cells and 68 unused wires.
+<suppressed ~1 debug messages>
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_miter.
+
+9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6814 debug messages>
+
+9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_miter.
+Performed a total of 0 changes.
+
+9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_miter'.
+Computing hashes of 4059 cells of `\fifo_miter'.
+Finding duplicate cells in `\fifo_miter'.
+Removed a total of 0 cells.
+
+9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_miter..
+
+9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_miter.
+
+9.16. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint for this timestep: \in_RESET_n = 1'0
+Final constraint equation: \in_RESET_n = 1'0
+Imported 4059 cells to SAT database.
+Final init constraint equation: { \gate.buffer [53:52] \gold.buffer[31] [0] \gold.buffer[30] [0] \gold.buffer[29] [0] \gold.buffer[28] [0] \gold.buffer[27] [0] \gold.buffer[26] [0] \gold.buffer[25] [0] \gold.buffer[24] [0] \gold.buffer[23] [0] \gold.buffer[22] [0] \gold.buffer[21] [0] \gold.buffer[20] [0] \gold.buffer[19] [0] \gold.buffer[18] [0] \gold.buffer[17] [0] \gold.buffer[16] [0] \gold.buffer[15] [0] \gold.buffer[14] [0] \gold.buffer[13] [0] \gold.buffer[12] [0] \gold.buffer[11] [0] \gold.buffer[10] [0] \gold.buffer[9] [0] \gold.buffer[8] [0] \gold.buffer[7] [0] \gold.buffer[6] [0] \gold.buffer[5] [0] \gold.buffer[4] [0] \gold.buffer[3] [0] \gold.buffer[2] [0] \gold.buffer[1] [0] \gold.buffer[0] [0] \gold.buffer[31] [1] \gold.buffer[30] [1] \gold.buffer[29] [1] \gold.buffer[28] [1] \gold.buffer[27] [1] \gold.buffer[26] [1] \gold.buffer[25] [1] \gold.buffer[24] [1] \gold.buffer[23] [1] \gold.buffer[22] [1] \gold.buffer[21] [1] \gold.buffer[20] [1] \gold.buffer[19] [1] \gold.buffer[18] [1] \gold.buffer[17] [1] \gold.buffer[16] [1] \gold.buffer[15] [1] \gold.buffer[14] [1] \gold.buffer[13] [1] \gold.buffer[12] [1] \gold.buffer[11] [1] \gold.buffer[10] [1] \gold.buffer[9] [1] \gold.buffer[8] [1] \gold.buffer[7] [1] \gold.buffer[6] [1] \gold.buffer[5] [1] \gold.buffer[4] [1] \gold.buffer[3] [1] \gold.buffer[2] [1] \gold.buffer[1] [1] \gold.buffer[0] [1] \gold.r_offset[15] \gold.r_offset[14] \gold.r_offset[13] \gold.r_offset[12] \gold.r_offset[11] \gold.r_offset[10] \gold.r_offset[9] \gold.r_offset[8] \gold.r_offset[7] \gold.r_offset[6] \gold.r_offset[5] \gold.r_offset[4] \gold.r_offset[3] \gold.r_offset[2] \gold.r_offset[1] \gold.r_offset[0] \gold.DEQUEUE_DATA [29:28] \gold.AVAIL_COUNT \gold.FREE_COUNT \gate.DEQUEUE_DATA [15:14] \gate.buffer [55:54] \gate.DEQUEUE_DATA [17:16] \gate.buffer [57:56] \gate.buffer [59:58] \gate.DEQUEUE_DATA [19:18] \gate.buffer [61:60] \gate.buffer [63:62] \gate.DEQUEUE_DATA [21:20] \gate.DEQUEUE_DATA [1:0] \gate.DEQUEUE_DATA [3:2] \gate.DEQUEUE_DATA [23:22] \gate.DEQUEUE_DATA [5:4] \gate.DEQUEUE_DATA [25:24] \gate.DEQUEUE_DATA [7:6] \gate.DEQUEUE_DATA [27:26] \gate.DEQUEUE_DATA [9:8] \gate.DEQUEUE_DATA [11:10] \gate.DEQUEUE_DATA [29:28] \gate.DEQUEUE_DATA [13:12] \gate.DEQUEUE_DATA [31:30] \gold.DEQUEUE_DATA [1:0] \gold.DEQUEUE_DATA [31:30] \gold.DEQUEUE_DATA [3:2] \gold.DEQUEUE_DATA [5:4] \gold.DEQUEUE_DATA [7:6] \gold.DEQUEUE_DATA [9:8] \gold.DEQUEUE_DATA [11:10] \gold.DEQUEUE_DATA [13:12] \gold.DEQUEUE_DATA [15:14] \gold.DEQUEUE_DATA [17:16] \gold.DEQUEUE_DATA [19:18] \gold.DEQUEUE_DATA [21:20] \gold.DEQUEUE_DATA [23:22] \gold.DEQUEUE_DATA [25:24] \gold.DEQUEUE_DATA [27:26] \gold.w_offset[0] \gold.w_offset[1] \gold.w_offset[2] \gold.w_offset[3] \gold.w_offset[4] \gold.w_offset[5] \gold.w_offset[6] \gold.w_offset[7] \gold.w_offset[8] \gold.w_offset[9] \gold.w_offset[10] \gold.w_offset[11] \gold.w_offset[12] \gold.w_offset[13] \gold.w_offset[14] \gold.w_offset[15] \gate.buffer [33:32] \gate.buffer [35:34] \gate.buffer [37:36] \gate.buffer [39:38] \gate.buffer [41:40] \gate.buffer [43:42] \gate.buffer [45:44] \gate.buffer [47:46] \gate.buffer [49:48] \gate.buffer [51:50] \gate.enq[15] \gate.enq[14] \gate.enq[13] \gate.enq[11] \gate.enq[10] \gate.enq[9] \gate.enq[8] \gate.enq[7] \gate.enq[6] \gate.enq[5] \gate.enq[4] \gate.enq[3] \gate.enq[2] \gate.enq[1] \gate.enq[12] \gate.enq[0] \gate.w_inc_val \gate.w_inc \gate.w_ptr \gate.r_ptr \gate.AVAIL_COUNT \gate.FREE_COUNT \gate.buffer [1:0] \gate.buffer [3:2] \gate.buffer [5:4] \gate.buffer [7:6] \gate.buffer [9:8] \gate.buffer [11:10] \gate.buffer [13:12] \gate.buffer [15:14] \gate.buffer [17:16] \gate.buffer [19:18] \gate.buffer [21:20] \gate.buffer [23:22] \gate.buffer [25:24] \gate.buffer [27:26] \gate.buffer [29:28] \gate.buffer [31:30] } = 408'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 4059 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 4059 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 4059 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+Solving problem with 177206 variables and 483944 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 4 unique messages, 4 total
+End of script. Logfile hash: 5f22e98e9b, time: 3.07s, user: 3.08s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 79% 1x sat (2 sec), 6% 9x opt_expr (0 sec), ...

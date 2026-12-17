@@ -1,0 +1,1703 @@
+
+-- Running command `read_verilog testes/sprite68_original.v; synth_gowin -family gw2a -top vdp_sprite_makeup_pixel -noiopads -run begin:map_ffs; stat' --
+
+1. Executing Verilog-2005 frontend: testes/sprite68_original.v
+Parsing Verilog input from `testes/sprite68_original.v' to AST representation.
+Generating RTLIL representation for module `\vdp_sprite_makeup_pixel'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH_GOWIN pass.
+
+2.1. Executing Verilog-2005 frontend: /share/gowin/cells_sim.v
+Parsing Verilog input from `/share/gowin/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\__APICULA_LUT5'.
+Generating RTLIL representation for module `\__APICULA_LUT6'.
+Generating RTLIL representation for module `\__APICULA_LUT7'.
+Generating RTLIL representation for module `\__APICULA_LUT8'.
+Generating RTLIL representation for module `\MUX2'.
+Generating RTLIL representation for module `\MUX2_LUT5'.
+Generating RTLIL representation for module `\MUX2_LUT6'.
+Generating RTLIL representation for module `\MUX2_LUT7'.
+Generating RTLIL representation for module `\MUX2_LUT8'.
+Generating RTLIL representation for module `\DFF'.
+Generating RTLIL representation for module `\DFFE'.
+Generating RTLIL representation for module `\DFFS'.
+Generating RTLIL representation for module `\DFFSE'.
+Generating RTLIL representation for module `\DFFR'.
+Generating RTLIL representation for module `\DFFRE'.
+Generating RTLIL representation for module `\DFFP'.
+Generating RTLIL representation for module `\DFFPE'.
+Generating RTLIL representation for module `\DFFC'.
+Generating RTLIL representation for module `\DFFCE'.
+Generating RTLIL representation for module `\DFFN'.
+Generating RTLIL representation for module `\DFFNE'.
+Generating RTLIL representation for module `\DFFNS'.
+Generating RTLIL representation for module `\DFFNSE'.
+Generating RTLIL representation for module `\DFFNR'.
+Generating RTLIL representation for module `\DFFNRE'.
+Generating RTLIL representation for module `\DFFNP'.
+Generating RTLIL representation for module `\DFFNPE'.
+Generating RTLIL representation for module `\DFFNC'.
+Generating RTLIL representation for module `\DFFNCE'.
+Generating RTLIL representation for module `\DL'.
+Generating RTLIL representation for module `\DLN'.
+Generating RTLIL representation for module `\DLE'.
+Generating RTLIL representation for module `\DLNE'.
+Generating RTLIL representation for module `\DLC'.
+Generating RTLIL representation for module `\DLCE'.
+Generating RTLIL representation for module `\DLNC'.
+Generating RTLIL representation for module `\DLNCE'.
+Generating RTLIL representation for module `\DLP'.
+Generating RTLIL representation for module `\DLPE'.
+Generating RTLIL representation for module `\DLNP'.
+Generating RTLIL representation for module `\DLNPE'.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\TBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\ELVDS_OBUF'.
+Generating RTLIL representation for module `\TLVDS_OBUF'.
+Generating RTLIL representation for module `\OSER4'.
+Generating RTLIL representation for module `\OSER4_MEM'.
+Generating RTLIL representation for module `\OSER8'.
+Generating RTLIL representation for module `\OSER10'.
+Generating RTLIL representation for module `\OVIDEO'.
+Generating RTLIL representation for module `\OSER16'.
+Generating RTLIL representation for module `\IDES4'.
+Generating RTLIL representation for module `\IDES4_MEM'.
+Generating RTLIL representation for module `\IDES8'.
+Generating RTLIL representation for module `\IDES10'.
+Generating RTLIL representation for module `\IVIDEO'.
+Generating RTLIL representation for module `\IDES16'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDRC'.
+Generating RTLIL representation for module `\DQS'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\ODDRC'.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\BANDGAP'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\RAM16S1'.
+Generating RTLIL representation for module `\RAM16S2'.
+Generating RTLIL representation for module `\RAM16S4'.
+Generating RTLIL representation for module `\RAM16SDP1'.
+Generating RTLIL representation for module `\RAM16SDP2'.
+Generating RTLIL representation for module `\RAM16SDP4'.
+Generating RTLIL representation for module `\SP'.
+Generating RTLIL representation for module `\SPX9'.
+Generating RTLIL representation for module `\SDP'.
+Generating RTLIL representation for module `\SDPX9'.
+Generating RTLIL representation for module `\DP'.
+Generating RTLIL representation for module `\DPX9'.
+Generating RTLIL representation for module `\rPLL'.
+Generating RTLIL representation for module `\PLLVR'.
+Generating RTLIL representation for module `\OSC'.
+Generating RTLIL representation for module `\OSCZ'.
+Generating RTLIL representation for module `\OSCF'.
+Generating RTLIL representation for module `\OSCH'.
+Generating RTLIL representation for module `\OSCW'.
+Generating RTLIL representation for module `\OSCO'.
+Generating RTLIL representation for module `\EMCU'.
+Successfully finished Verilog frontend.
+
+2.2. Executing Verilog-2005 frontend: /share/gowin/cells_xtra_gw2a.v
+Parsing Verilog input from `/share/gowin/cells_xtra_gw2a.v' to AST representation.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT7'.
+Generating RTLIL representation for module `\LUT8'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\IDDR_MEM'.
+Generating RTLIL representation for module `\ODDR_MEM'.
+Generating RTLIL representation for module `\IDES8_MEM'.
+Generating RTLIL representation for module `\OSER8_MEM'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\IEM'.
+Generating RTLIL representation for module `\ROM16'.
+Generating RTLIL representation for module `\ROM'.
+Generating RTLIL representation for module `\ROMX9'.
+Generating RTLIL representation for module `\pROM'.
+Generating RTLIL representation for module `\pROMX9'.
+Generating RTLIL representation for module `\SDPB'.
+Generating RTLIL representation for module `\SDPX9B'.
+Generating RTLIL representation for module `\DPB'.
+Generating RTLIL representation for module `\DPX9B'.
+Generating RTLIL representation for module `\PADD18'.
+Generating RTLIL representation for module `\PADD9'.
+Generating RTLIL representation for module `\MULT9X9'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT36X36'.
+Generating RTLIL representation for module `\MULTALU36X18'.
+Generating RTLIL representation for module `\MULTADDALU18X18'.
+Generating RTLIL representation for module `\MULTALU18X18'.
+Generating RTLIL representation for module `\ALU54D'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFS'.
+Generating RTLIL representation for module `\PLL'.
+Generating RTLIL representation for module `\TLVDS_IBUF'.
+Generating RTLIL representation for module `\TLVDS_TBUF'.
+Generating RTLIL representation for module `\TLVDS_IOBUF'.
+Generating RTLIL representation for module `\ELVDS_IBUF'.
+Generating RTLIL representation for module `\ELVDS_TBUF'.
+Generating RTLIL representation for module `\ELVDS_IOBUF'.
+Generating RTLIL representation for module `\CLKDIV'.
+Generating RTLIL representation for module `\DHCEN'.
+Generating RTLIL representation for module `\DLLDLY'.
+Generating RTLIL representation for module `\DCS'.
+Generating RTLIL representation for module `\DQCE'.
+Generating RTLIL representation for module `\CLKDIV2'.
+Generating RTLIL representation for module `\IBUF_R'.
+Generating RTLIL representation for module `\IOBUF_R'.
+Generating RTLIL representation for module `\ELVDS_IBUF_R'.
+Generating RTLIL representation for module `\ELVDS_IOBUF_R'.
+Generating RTLIL representation for module `\OTP'.
+Generating RTLIL representation for module `\SAMB'.
+Generating RTLIL representation for module `\ELVDS_IBUF_MIPI'.
+Generating RTLIL representation for module `\MIPI_IBUF'.
+Generating RTLIL representation for module `\I3C_IOBUF'.
+Successfully finished Verilog frontend.
+
+2.3. Executing HIERARCHY pass (managing design hierarchy).
+
+2.3.1. Analyzing design hierarchy..
+Top module:  \vdp_sprite_makeup_pixel
+
+2.3.2. Analyzing design hierarchy..
+Top module:  \vdp_sprite_makeup_pixel
+Removed 0 unused modules.
+
+2.4. Executing PROC pass (convert processes to netlists).
+
+2.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:852$proc$192 in module vdp_sprite_makeup_pixel.
+Removed 1 dead cases from process $testes/sprite68_original.v:807$proc$171 in module vdp_sprite_makeup_pixel.
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:807$proc$171 in module vdp_sprite_makeup_pixel.
+Removed 1 dead cases from process $testes/sprite68_original.v:738$proc$150 in module vdp_sprite_makeup_pixel.
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:738$proc$150 in module vdp_sprite_makeup_pixel.
+Removed 1 dead cases from process $testes/sprite68_original.v:718$proc$129 in module vdp_sprite_makeup_pixel.
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:718$proc$129 in module vdp_sprite_makeup_pixel.
+Removed 1 dead cases from process $testes/sprite68_original.v:698$proc$108 in module vdp_sprite_makeup_pixel.
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:698$proc$108 in module vdp_sprite_makeup_pixel.
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:1064$proc$105 in module vdp_sprite_makeup_pixel.
+Marked 2 switch rules as full_case in process $testes/sprite68_original.v:1046$proc$101 in module vdp_sprite_makeup_pixel.
+Marked 3 switch rules as full_case in process $testes/sprite68_original.v:1023$proc$93 in module vdp_sprite_makeup_pixel.
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:1014$proc$89 in module vdp_sprite_makeup_pixel.
+Marked 13 switch rules as full_case in process $testes/sprite68_original.v:894$proc$59 in module vdp_sprite_makeup_pixel.
+Marked 3 switch rules as full_case in process $testes/sprite68_original.v:854$proc$48 in module vdp_sprite_makeup_pixel.
+Marked 1 switch rules as full_case in process $testes/sprite68_original.v:776$proc$43 in module vdp_sprite_makeup_pixel.
+Marked 4 switch rules as full_case in process $testes/sprite68_original.v:467$proc$19 in module vdp_sprite_makeup_pixel.
+Removed 1 dead cases from process $testes/sprite68_original.v:422$proc$17 in module vdp_sprite_makeup_pixel.
+Marked 2 switch rules as full_case in process $testes/sprite68_original.v:422$proc$17 in module vdp_sprite_makeup_pixel.
+Removed 1 dead cases from process $testes/sprite68_original.v:380$proc$15 in module vdp_sprite_makeup_pixel.
+Marked 2 switch rules as full_case in process $testes/sprite68_original.v:380$proc$15 in module vdp_sprite_makeup_pixel.
+Removed 1 dead cases from process $testes/sprite68_original.v:338$proc$13 in module vdp_sprite_makeup_pixel.
+Marked 2 switch rules as full_case in process $testes/sprite68_original.v:338$proc$13 in module vdp_sprite_makeup_pixel.
+Removed 4 dead cases from process $testes/sprite68_original.v:229$proc$11 in module vdp_sprite_makeup_pixel.
+Marked 8 switch rules as full_case in process $testes/sprite68_original.v:229$proc$11 in module vdp_sprite_makeup_pixel.
+Removed a total of 11 dead cases.
+
+2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 9 redundant assignments.
+Promoted 92 assignments to connections.
+
+2.4.4. Executing PROC_INIT pass (extract init attributes).
+
+2.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~60 debug messages>
+
+2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:852$proc$192'.
+     1/1: $1\func_nibble_sel$func$testes/sprite68_original.v:852$10.$result[3:0]$197
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:807$proc$171'.
+     1/1: $1\func_word_selector$func$testes/sprite68_original.v:807$9.$result[63:0]$191
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:738$proc$150'.
+     1/1: $1\func_byte_selector$func$testes/sprite68_original.v:738$8.$result[7:0]$170
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:718$proc$129'.
+     1/1: $1\func_10bit_selector$func$testes/sprite68_original.v:718$7.$result[9:0]$149
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:698$proc$108'.
+     1/1: $1\func_12bit_selector$func$testes/sprite68_original.v:698$6.$result[11:0]$128
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+     1/6: $0\ff_pixel_color_d5[10:0]
+     2/6: $0\ff_pixel_color_d4[10:0]
+     3/6: $0\ff_pixel_color_d3[10:0]
+     4/6: $0\ff_pixel_color_d2[10:0]
+     5/6: $0\ff_pixel_color_d1[10:0]
+     6/6: $0\ff_pixel_color_d0[10:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1046$proc$101'.
+     1/3: $0\ff_pixel_color[7:0]
+     2/3: $0\ff_pixel_color_transparent[1:0]
+     3/3: $0\ff_pixel_color_en[0:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1023$proc$93'.
+     1/3: $0\ff_sprite_collision_y[9:0]
+     2/3: $0\ff_sprite_collision_x[8:0]
+     3/3: $0\ff_sprite_collision[0:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1014$proc$89'.
+     1/1: $0\ff_collision_seen_this_line[0:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+     1/5: $0\ff_pre_pixel_cc0_found[0:0]
+     2/5: $0\ff_pre_pixel_color_fix[0:0]
+     3/5: $0\ff_pre_pixel_color[7:0]
+     4/5: $0\ff_pre_pixel_color_transparent[1:0]
+     5/5: $0\ff_pre_pixel_color_en[0:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+     1/6: $0\ff_transparent[1:0]
+     2/6: $0\ff_palette_set[3:0]
+     3/6: $0\ff_color_ic[0:0]
+     4/6: $0\ff_color_cc[0:0]
+     5/6: $0\ff_color[3:0]
+     6/6: $0\ff_color_en[0:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:776$proc$43'.
+     1/3: $0\ff_active3[0:0]
+     2/3: $0\ff_active2[0:0]
+     3/3: $0\ff_active1[0:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:467$proc$19'.
+     1/3: $0\ff_current_plane[4:0]
+     2/3: $0\ff_visible_planes[4:0]
+     3/3: $0\ff_active[0:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+     1/16: $0\ff_mgx15[7:0]
+     2/16: $0\ff_mgx14[7:0]
+     3/16: $0\ff_mgx13[7:0]
+     4/16: $0\ff_mgx12[7:0]
+     5/16: $0\ff_mgx11[7:0]
+     6/16: $0\ff_mgx10[7:0]
+     7/16: $0\ff_mgx9[7:0]
+     8/16: $0\ff_mgx8[7:0]
+     9/16: $0\ff_mgx7[7:0]
+    10/16: $0\ff_mgx6[7:0]
+    11/16: $0\ff_mgx5[7:0]
+    12/16: $0\ff_mgx4[7:0]
+    13/16: $0\ff_mgx3[7:0]
+    14/16: $0\ff_mgx2[7:0]
+    15/16: $0\ff_mgx1[7:0]
+    16/16: $0\ff_mgx0[7:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+     1/16: $0\ff_x15[9:0]
+     2/16: $0\ff_x14[9:0]
+     3/16: $0\ff_x13[9:0]
+     4/16: $0\ff_x12[9:0]
+     5/16: $0\ff_x11[9:0]
+     6/16: $0\ff_x10[9:0]
+     7/16: $0\ff_x9[9:0]
+     8/16: $0\ff_x8[9:0]
+     9/16: $0\ff_x7[9:0]
+    10/16: $0\ff_x6[9:0]
+    11/16: $0\ff_x5[9:0]
+    12/16: $0\ff_x4[9:0]
+    13/16: $0\ff_x3[9:0]
+    14/16: $0\ff_x2[9:0]
+    15/16: $0\ff_x1[9:0]
+    16/16: $0\ff_x0[9:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+     1/16: $0\ff_color15[11:0]
+     2/16: $0\ff_color14[11:0]
+     3/16: $0\ff_color13[11:0]
+     4/16: $0\ff_color12[11:0]
+     5/16: $0\ff_color11[11:0]
+     6/16: $0\ff_color10[11:0]
+     7/16: $0\ff_color9[11:0]
+     8/16: $0\ff_color8[11:0]
+     9/16: $0\ff_color7[11:0]
+    10/16: $0\ff_color6[11:0]
+    11/16: $0\ff_color5[11:0]
+    12/16: $0\ff_color4[11:0]
+    13/16: $0\ff_color3[11:0]
+    14/16: $0\ff_color2[11:0]
+    15/16: $0\ff_color1[11:0]
+    16/16: $0\ff_color0[11:0]
+Creating decoders for process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+     1/64: $0\ff_pattern15[63:0] [31:16]
+     2/64: $0\ff_pattern15[63:0] [15:8]
+     3/64: $0\ff_pattern14[63:0] [15:8]
+     4/64: $0\ff_pattern13[63:0] [15:8]
+     5/64: $0\ff_pattern12[63:0] [15:8]
+     6/64: $0\ff_pattern11[63:0] [15:8]
+     7/64: $0\ff_pattern10[63:0] [15:8]
+     8/64: $0\ff_pattern9[63:0] [15:8]
+     9/64: $0\ff_pattern8[63:0] [15:8]
+    10/64: $0\ff_pattern7[63:0] [15:8]
+    11/64: $0\ff_pattern6[63:0] [15:8]
+    12/64: $0\ff_pattern5[63:0] [15:8]
+    13/64: $0\ff_pattern4[63:0] [15:8]
+    14/64: $0\ff_pattern3[63:0] [15:8]
+    15/64: $0\ff_pattern2[63:0] [15:8]
+    16/64: $0\ff_pattern1[63:0] [15:8]
+    17/64: $0\ff_pattern0[63:0] [15:8]
+    18/64: $0\ff_pattern15[63:0] [7:0]
+    19/64: $0\ff_pattern14[63:0] [7:0]
+    20/64: $0\ff_pattern13[63:0] [7:0]
+    21/64: $0\ff_pattern12[63:0] [7:0]
+    22/64: $0\ff_pattern11[63:0] [7:0]
+    23/64: $0\ff_pattern10[63:0] [7:0]
+    24/64: $0\ff_pattern9[63:0] [7:0]
+    25/64: $0\ff_pattern8[63:0] [7:0]
+    26/64: $0\ff_pattern7[63:0] [7:0]
+    27/64: $0\ff_pattern6[63:0] [7:0]
+    28/64: $0\ff_pattern5[63:0] [7:0]
+    29/64: $0\ff_pattern4[63:0] [7:0]
+    30/64: $0\ff_pattern3[63:0] [7:0]
+    31/64: $0\ff_pattern2[63:0] [7:0]
+    32/64: $0\ff_pattern1[63:0] [7:0]
+    33/64: $0\ff_pattern0[63:0] [7:0]
+    34/64: $0\ff_pattern13[63:0] [31:16]
+    35/64: $0\ff_pattern12[63:0] [31:16]
+    36/64: $0\ff_pattern11[63:0] [31:16]
+    37/64: $0\ff_pattern10[63:0] [31:16]
+    38/64: $0\ff_pattern9[63:0] [31:16]
+    39/64: $0\ff_pattern8[63:0] [31:16]
+    40/64: $0\ff_pattern7[63:0] [31:16]
+    41/64: $0\ff_pattern6[63:0] [31:16]
+    42/64: $0\ff_pattern5[63:0] [31:16]
+    43/64: $0\ff_pattern4[63:0] [31:16]
+    44/64: $0\ff_pattern3[63:0] [31:16]
+    45/64: $0\ff_pattern2[63:0] [31:16]
+    46/64: $0\ff_pattern1[63:0] [31:16]
+    47/64: $0\ff_pattern0[63:0] [31:16]
+    48/64: $0\ff_pattern14[63:0] [31:16]
+    49/64: $0\ff_pattern15[63:0] [63:32]
+    50/64: $0\ff_pattern13[63:0] [63:32]
+    51/64: $0\ff_pattern12[63:0] [63:32]
+    52/64: $0\ff_pattern11[63:0] [63:32]
+    53/64: $0\ff_pattern10[63:0] [63:32]
+    54/64: $0\ff_pattern9[63:0] [63:32]
+    55/64: $0\ff_pattern8[63:0] [63:32]
+    56/64: $0\ff_pattern7[63:0] [63:32]
+    57/64: $0\ff_pattern6[63:0] [63:32]
+    58/64: $0\ff_pattern5[63:0] [63:32]
+    59/64: $0\ff_pattern4[63:0] [63:32]
+    60/64: $0\ff_pattern3[63:0] [63:32]
+    61/64: $0\ff_pattern2[63:0] [63:32]
+    62/64: $0\ff_pattern1[63:0] [63:32]
+    63/64: $0\ff_pattern0[63:0] [63:32]
+    64/64: $0\ff_pattern14[63:0] [63:32]
+
+2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\vdp_sprite_makeup_pixel.\func_nibble_sel$func$testes/sprite68_original.v:852$5.$result' from process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:852$proc$192'.
+No latch inferred for signal `\vdp_sprite_makeup_pixel.\func_word_selector$func$testes/sprite68_original.v:807$4.$result' from process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:807$proc$171'.
+No latch inferred for signal `\vdp_sprite_makeup_pixel.\func_byte_selector$func$testes/sprite68_original.v:738$3.$result' from process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:738$proc$150'.
+No latch inferred for signal `\vdp_sprite_makeup_pixel.\func_10bit_selector$func$testes/sprite68_original.v:718$2.$result' from process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:718$proc$129'.
+No latch inferred for signal `\vdp_sprite_makeup_pixel.\func_12bit_selector$func$testes/sprite68_original.v:698$1.$result' from process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:698$proc$108'.
+
+2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_d0' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+  created $dff cell `$procdff$3307' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_d1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+  created $dff cell `$procdff$3308' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_d2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+  created $dff cell `$procdff$3309' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_d3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+  created $dff cell `$procdff$3310' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_d4' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+  created $dff cell `$procdff$3311' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_d5' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+  created $dff cell `$procdff$3312' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_en' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1046$proc$101'.
+  created $dff cell `$procdff$3313' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color_transparent' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1046$proc$101'.
+  created $dff cell `$procdff$3314' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pixel_color' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1046$proc$101'.
+  created $dff cell `$procdff$3315' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_sprite_collision' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1023$proc$93'.
+  created $dff cell `$procdff$3316' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_sprite_collision_x' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1023$proc$93'.
+  created $dff cell `$procdff$3317' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_sprite_collision_y' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1023$proc$93'.
+  created $dff cell `$procdff$3318' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_collision_seen_this_line' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1014$proc$89'.
+  created $dff cell `$procdff$3319' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pre_pixel_color_en' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+  created $dff cell `$procdff$3320' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pre_pixel_color_transparent' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+  created $dff cell `$procdff$3321' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pre_pixel_color' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+  created $dff cell `$procdff$3322' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pre_pixel_color_fix' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+  created $dff cell `$procdff$3323' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pre_pixel_cc0_found' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+  created $dff cell `$procdff$3324' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+  created $dff cell `$procdff$3325' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_palette_set' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+  created $dff cell `$procdff$3326' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_transparent' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+  created $dff cell `$procdff$3327' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color_cc' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+  created $dff cell `$procdff$3328' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color_ic' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+  created $dff cell `$procdff$3329' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color_en' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+  created $dff cell `$procdff$3330' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_sprite_en1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3331' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_sprite_en2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3332' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_sprite_en3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3333' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color_1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3334' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color_2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3335' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color_3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3336' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_bit_sel12_1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3337' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_bit_sel12_2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3338' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_bit_sel12_3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3339' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_current_plane1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3340' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_current_plane2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3341' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_current_plane3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+  created $dff cell `$procdff$3342' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_active1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:776$proc$43'.
+  created $dff cell `$procdff$3343' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_active2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:776$proc$43'.
+  created $dff cell `$procdff$3344' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_active3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:776$proc$43'.
+  created $dff cell `$procdff$3345' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_active' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:467$proc$19'.
+  created $dff cell `$procdff$3346' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_visible_planes' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:467$proc$19'.
+  created $dff cell `$procdff$3347' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_current_plane' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:467$proc$19'.
+  created $dff cell `$procdff$3348' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx0' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3349' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3350' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3351' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3352' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx4' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3353' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx5' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3354' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx6' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3355' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx7' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3356' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx8' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3357' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx9' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3358' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx10' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3359' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx11' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3360' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx12' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3361' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx13' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3362' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx14' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3363' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_mgx15' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+  created $dff cell `$procdff$3364' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x0' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3365' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3366' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3367' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3368' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x4' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3369' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x5' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3370' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x6' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3371' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x7' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3372' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x8' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3373' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x9' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3374' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x10' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3375' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x11' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3376' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x12' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3377' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x13' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3378' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x14' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3379' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_x15' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+  created $dff cell `$procdff$3380' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color0' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3381' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3382' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3383' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3384' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color4' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3385' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color5' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3386' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color6' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3387' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color7' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3388' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color8' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3389' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color9' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3390' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color10' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3391' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color11' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3392' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color12' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3393' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color13' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3394' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color14' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3395' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_color15' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+  created $dff cell `$procdff$3396' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern0' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3397' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern1' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3398' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern2' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3399' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern3' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3400' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern4' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3401' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern5' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3402' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern6' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3403' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern7' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3404' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern8' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3405' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern9' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3406' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern10' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3407' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern11' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3408' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern12' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3409' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern13' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3410' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern14' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3411' with positive edge clock.
+Creating register for signal `\vdp_sprite_makeup_pixel.\ff_pattern15' using process `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+  created $dff cell `$procdff$3412' with positive edge clock.
+
+2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:852$proc$192'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:852$proc$192'.
+Found and cleaned up 1 empty switch in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:807$proc$171'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:807$proc$171'.
+Found and cleaned up 1 empty switch in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:738$proc$150'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:738$proc$150'.
+Found and cleaned up 1 empty switch in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:718$proc$129'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:718$proc$129'.
+Found and cleaned up 1 empty switch in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:698$proc$108'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:698$proc$108'.
+Found and cleaned up 2 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1064$proc$105'.
+Found and cleaned up 3 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1046$proc$101'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1046$proc$101'.
+Found and cleaned up 4 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1023$proc$93'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1023$proc$93'.
+Found and cleaned up 2 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1014$proc$89'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1014$proc$89'.
+Found and cleaned up 16 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:894$proc$59'.
+Found and cleaned up 3 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:854$proc$48'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:789$proc$45'.
+Found and cleaned up 1 empty switch in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:776$proc$43'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:776$proc$43'.
+Found and cleaned up 5 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:467$proc$19'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:467$proc$19'.
+Found and cleaned up 3 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:422$proc$17'.
+Found and cleaned up 3 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:380$proc$15'.
+Found and cleaned up 3 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:338$proc$13'.
+Found and cleaned up 10 empty switches in `\vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+Removing empty process `vdp_sprite_makeup_pixel.$testes/sprite68_original.v:229$proc$11'.
+Cleaned up 60 empty switches.
+
+2.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+<suppressed ~171 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module vdp_sprite_makeup_pixel...
+Found and reported 0 problems.
+
+2.6. Executing FLATTEN pass (flatten design).
+
+2.7. Executing TRIBUF pass.
+
+2.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+2.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.10. Executing CHECK pass (checking for obvious problems).
+Checking module vdp_sprite_makeup_pixel...
+Found and reported 0 problems.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 14 unused cells and 748 unused wires.
+<suppressed ~15 debug messages>
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 1020 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 852 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 849 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 847 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+<suppressed ~519 debug messages>
+Removed a total of 173 cells.
+
+2.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$839: \ff_pre_pixel_color_en -> 1'1
+      Replacing known input bits on port B of cell $procmux$757: \ff_pre_pixel_color_fix -> 1'1
+      Replacing known input bits on port A of cell $procmux$748: \ff_pre_pixel_color_fix -> 1'0
+      Replacing known input bits on port A of cell $procmux$743: \ff_pre_pixel_color_fix -> 1'0
+      Replacing known input bits on port B of cell $procmux$741: \ff_pre_pixel_color_fix -> 1'0
+      Replacing known input bits on port A of cell $procmux$736: \ff_pre_pixel_color_fix -> 1'0
+      Replacing known input bits on port B of cell $procmux$716: \ff_pre_pixel_cc0_found -> 1'1
+      Replacing known input bits on port B of cell $procmux$714: \ff_pre_pixel_cc0_found -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~785 debug messages>
+
+2.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 1 changes.
+
+2.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 846 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 838 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 837 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+2.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 0 unused cells and 183 unused wires.
+<suppressed ~1 debug messages>
+
+2.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~795 debug messages>
+
+2.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 0 changes.
+
+2.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 837 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.13. Executing FSM pass (extract and optimize FSM).
+
+2.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 837 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~795 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 837 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$3412 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$2987_Y $procmux$1665_Y $procmux$1683_Y $procmux$2209_Y }, Q = \ff_pattern15, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3413 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern15 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3413 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern15 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3413 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1683_Y, Q = \ff_pattern15 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3413 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2209_Y, Q = \ff_pattern15 [7:0]).
+Adding SRST signal on $procdff$3411 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3302_Y $procmux$2974_Y $procmux$1703_Y $procmux$2227_Y }, Q = \ff_pattern14, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3442 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern14 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3442 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern14 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3442 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1703_Y, Q = \ff_pattern14 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3442 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2227_Y, Q = \ff_pattern14 [7:0]).
+Adding SRST signal on $procdff$3410 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3002_Y $procmux$2702_Y $procmux$1725_Y $procmux$2247_Y }, Q = \ff_pattern13, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3471 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern13 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3471 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern13 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3471 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1725_Y, Q = \ff_pattern13 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3471 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2247_Y, Q = \ff_pattern13 [7:0]).
+Adding SRST signal on $procdff$3409 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3018_Y $procmux$2716_Y $procmux$1749_Y $procmux$2269_Y }, Q = \ff_pattern12, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3500 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern12 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3500 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern12 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3500 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1749_Y, Q = \ff_pattern12 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3500 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2269_Y, Q = \ff_pattern12 [7:0]).
+Adding SRST signal on $procdff$3408 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3035_Y $procmux$2731_Y $procmux$1775_Y $procmux$2293_Y }, Q = \ff_pattern11, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3529 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern11 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3529 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern11 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3529 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1775_Y, Q = \ff_pattern11 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3529 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2293_Y, Q = \ff_pattern11 [7:0]).
+Adding SRST signal on $procdff$3407 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3053_Y $procmux$2747_Y $procmux$1803_Y $procmux$2319_Y }, Q = \ff_pattern10, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3558 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern10 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3558 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern10 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3558 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1803_Y, Q = \ff_pattern10 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3558 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2319_Y, Q = \ff_pattern10 [7:0]).
+Adding SRST signal on $procdff$3406 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3072_Y $procmux$2764_Y $procmux$1833_Y $procmux$2347_Y }, Q = \ff_pattern9, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3587 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern9 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3587 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern9 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3587 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1833_Y, Q = \ff_pattern9 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3587 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2347_Y, Q = \ff_pattern9 [7:0]).
+Adding SRST signal on $procdff$3405 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3092_Y $procmux$2782_Y $procmux$1865_Y $procmux$2377_Y }, Q = \ff_pattern8, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3616 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern8 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3616 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern8 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3616 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1865_Y, Q = \ff_pattern8 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3616 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2377_Y, Q = \ff_pattern8 [7:0]).
+Adding SRST signal on $procdff$3404 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3113_Y $procmux$2801_Y $procmux$1899_Y $procmux$2409_Y }, Q = \ff_pattern7, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3645 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern7 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3645 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern7 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3645 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1899_Y, Q = \ff_pattern7 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3645 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2409_Y, Q = \ff_pattern7 [7:0]).
+Adding SRST signal on $procdff$3403 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3135_Y $procmux$2821_Y $procmux$1935_Y $procmux$2443_Y }, Q = \ff_pattern6, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3674 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern6 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3674 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern6 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3674 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1935_Y, Q = \ff_pattern6 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3674 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2443_Y, Q = \ff_pattern6 [7:0]).
+Adding SRST signal on $procdff$3402 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3158_Y $procmux$2842_Y $procmux$1973_Y $procmux$2479_Y }, Q = \ff_pattern5, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3703 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern5 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3703 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern5 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3703 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$1973_Y, Q = \ff_pattern5 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3703 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2479_Y, Q = \ff_pattern5 [7:0]).
+Adding SRST signal on $procdff$3401 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3182_Y $procmux$2864_Y $procmux$2013_Y $procmux$2517_Y }, Q = \ff_pattern4, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3732 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern4 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3732 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern4 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3732 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2013_Y, Q = \ff_pattern4 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3732 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2517_Y, Q = \ff_pattern4 [7:0]).
+Adding SRST signal on $procdff$3400 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3207_Y $procmux$2887_Y $procmux$2055_Y $procmux$2557_Y }, Q = \ff_pattern3, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3761 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern3 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3761 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern3 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3761 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2055_Y, Q = \ff_pattern3 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3761 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2557_Y, Q = \ff_pattern3 [7:0]).
+Adding SRST signal on $procdff$3399 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3233_Y $procmux$2911_Y $procmux$2099_Y $procmux$2599_Y }, Q = \ff_pattern2, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3790 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern2 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$3790 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern2 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$3790 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2099_Y, Q = \ff_pattern2 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$3790 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2599_Y, Q = \ff_pattern2 [7:0]).
+Adding SRST signal on $procdff$3307 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$646_Y, Q = \ff_pixel_color_d0, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3819 ($sdff) from module vdp_sprite_makeup_pixel (D = { \ff_pixel_color_en \ff_pixel_color_transparent \ff_pixel_color }, Q = \ff_pixel_color_d0).
+Adding SRST signal on $procdff$3308 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$641_Y, Q = \ff_pixel_color_d1, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3821 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pixel_color_d0, Q = \ff_pixel_color_d1).
+Adding SRST signal on $procdff$3309 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$636_Y, Q = \ff_pixel_color_d2, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3823 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pixel_color_d1, Q = \ff_pixel_color_d2).
+Adding SRST signal on $procdff$3310 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$631_Y, Q = \ff_pixel_color_d3, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3825 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pixel_color_d2, Q = \ff_pixel_color_d3).
+Adding SRST signal on $procdff$3311 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$626_Y, Q = \ff_pixel_color_d4, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3827 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pixel_color_d3, Q = \ff_pixel_color_d4).
+Adding SRST signal on $procdff$3312 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$621_Y, Q = \ff_pixel_color_d5, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3829 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pixel_color_d4, Q = \ff_pixel_color_d5).
+Adding SRST signal on $procdff$3313 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$667_Y, Q = \ff_pixel_color_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3831 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pre_pixel_color_en, Q = \ff_pixel_color_en).
+Adding SRST signal on $procdff$3314 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$659_Y, Q = \ff_pixel_color_transparent, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$3837 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pre_pixel_color_transparent, Q = \ff_pixel_color_transparent).
+Adding SRST signal on $procdff$3315 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$651_Y, Q = \ff_pixel_color, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3843 ($sdff) from module vdp_sprite_makeup_pixel (D = \ff_pre_pixel_color, Q = \ff_pixel_color).
+Adding SRST signal on $procdff$3316 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$700_Y, Q = \ff_sprite_collision, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3849 ($sdff) from module vdp_sprite_makeup_pixel (D = 1'1, Q = \ff_sprite_collision).
+Adding SRST signal on $procdff$3317 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$692_Y, Q = \ff_sprite_collision_x, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3859 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$689_Y, Q = \ff_sprite_collision_x).
+Adding SRST signal on $procdff$3318 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$681_Y, Q = \ff_sprite_collision_y, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3867 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$678_Y, Q = \ff_sprite_collision_y).
+Adding SRST signal on $procdff$3319 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$708_Y, Q = \ff_collision_seen_this_line, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3875 ($sdff) from module vdp_sprite_makeup_pixel (D = 1'1, Q = \ff_collision_seen_this_line).
+Adding SRST signal on $procdff$3320 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$872_Y, Q = \ff_pre_pixel_color_en, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3877 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$872_Y, Q = \ff_pre_pixel_color_en).
+Adding SRST signal on $procdff$3321 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$832_Y, Q = \ff_pre_pixel_color_transparent, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$3885 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$832_Y, Q = \ff_pre_pixel_color_transparent).
+Adding SRST signal on $procdff$3322 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$811_Y, Q = \ff_pre_pixel_color, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3889 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$811_Y, Q = \ff_pre_pixel_color).
+Adding SRST signal on $procdff$3323 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$768_Y, Q = \ff_pre_pixel_color_fix, rval = 1'0).
+Adding SRST signal on $procdff$3324 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$731_Y, Q = \ff_pre_pixel_cc0_found, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3902 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$731_Y, Q = \ff_pre_pixel_cc0_found).
+Adding SRST signal on $procdff$3325 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$911_Y, Q = \ff_color, rval = 4'0000).
+Adding SRST signal on $procdff$3326 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$890_Y, Q = \ff_palette_set, rval = 4'0000).
+Adding SRST signal on $procdff$3327 ($dff) from module vdp_sprite_makeup_pixel (D = \ff_color_3 [7:6], Q = \ff_transparent, rval = 2'00).
+Adding SRST signal on $procdff$3328 ($dff) from module vdp_sprite_makeup_pixel (D = \ff_color_3 [6], Q = \ff_color_cc, rval = 1'0).
+Adding SRST signal on $procdff$3329 ($dff) from module vdp_sprite_makeup_pixel (D = \ff_color_3 [5], Q = \ff_color_ic, rval = 1'0).
+Adding SRST signal on $procdff$3330 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$920_Y, Q = \ff_color_en, rval = 1'0).
+Adding SRST signal on $procdff$3343 ($dff) from module vdp_sprite_makeup_pixel (D = \w_active, Q = \ff_active1, rval = 1'0).
+Adding SRST signal on $procdff$3344 ($dff) from module vdp_sprite_makeup_pixel (D = \ff_active1, Q = \ff_active2, rval = 1'0).
+Adding SRST signal on $procdff$3345 ($dff) from module vdp_sprite_makeup_pixel (D = \ff_active2, Q = \ff_active3, rval = 1'0).
+Adding SRST signal on $procdff$3346 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$958_Y, Q = \ff_active, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3931 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$958_Y, Q = \ff_active).
+Adding SRST signal on $procdff$3347 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$949_Y, Q = \ff_visible_planes, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3935 ($sdff) from module vdp_sprite_makeup_pixel (D = \selected_count, Q = \ff_visible_planes).
+Adding SRST signal on $procdff$3348 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$940_Y, Q = \ff_current_plane, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3937 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$937_Y, Q = \ff_current_plane).
+Adding SRST signal on $procdff$3349 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1190_Y, Q = \ff_mgx0, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3949 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx0).
+Adding SRST signal on $procdff$3350 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1168_Y, Q = \ff_mgx1, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3953 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx1).
+Adding SRST signal on $procdff$3351 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1147_Y, Q = \ff_mgx2, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3957 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx2).
+Adding SRST signal on $procdff$3352 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1127_Y, Q = \ff_mgx3, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3961 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx3).
+Adding SRST signal on $procdff$3353 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1108_Y, Q = \ff_mgx4, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3965 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx4).
+Adding SRST signal on $procdff$3354 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1090_Y, Q = \ff_mgx5, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3969 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx5).
+Adding SRST signal on $procdff$3355 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1073_Y, Q = \ff_mgx6, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3973 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx6).
+Adding SRST signal on $procdff$3356 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1057_Y, Q = \ff_mgx7, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3977 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx7).
+Adding SRST signal on $procdff$3357 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1042_Y, Q = \ff_mgx8, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3981 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx8).
+Adding SRST signal on $procdff$3358 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1028_Y, Q = \ff_mgx9, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3985 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx9).
+Adding SRST signal on $procdff$3359 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1015_Y, Q = \ff_mgx10, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3989 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx10).
+Adding SRST signal on $procdff$3360 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1003_Y, Q = \ff_mgx11, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3993 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx11).
+Adding SRST signal on $procdff$3361 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$992_Y, Q = \ff_mgx12, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3997 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx12).
+Adding SRST signal on $procdff$3362 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$982_Y, Q = \ff_mgx13, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$4001 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx13).
+Adding SRST signal on $procdff$3363 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$973_Y, Q = \ff_mgx14, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$4005 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx14).
+Adding SRST signal on $procdff$3364 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$965_Y, Q = \ff_mgx15, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$4009 ($sdff) from module vdp_sprite_makeup_pixel (D = \info_mgx, Q = \ff_mgx15).
+Adding SRST signal on $procdff$3365 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1422_Y, Q = \ff_x0, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4013 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x0).
+Adding SRST signal on $procdff$3366 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1400_Y, Q = \ff_x1, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4017 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x1).
+Adding SRST signal on $procdff$3367 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1379_Y, Q = \ff_x2, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4021 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x2).
+Adding SRST signal on $procdff$3368 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1359_Y, Q = \ff_x3, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4025 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x3).
+Adding SRST signal on $procdff$3369 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1340_Y, Q = \ff_x4, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4029 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x4).
+Adding SRST signal on $procdff$3370 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1322_Y, Q = \ff_x5, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4033 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x5).
+Adding SRST signal on $procdff$3371 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1305_Y, Q = \ff_x6, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4037 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x6).
+Adding SRST signal on $procdff$3372 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1289_Y, Q = \ff_x7, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4041 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x7).
+Adding SRST signal on $procdff$3373 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1274_Y, Q = \ff_x8, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4045 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x8).
+Adding SRST signal on $procdff$3374 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1260_Y, Q = \ff_x9, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4049 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x9).
+Adding SRST signal on $procdff$3375 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1247_Y, Q = \ff_x10, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4053 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x10).
+Adding SRST signal on $procdff$3376 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1235_Y, Q = \ff_x11, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4057 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x11).
+Adding SRST signal on $procdff$3377 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1224_Y, Q = \ff_x12, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4061 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x12).
+Adding SRST signal on $procdff$3378 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1214_Y, Q = \ff_x13, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4065 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x13).
+Adding SRST signal on $procdff$3379 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1205_Y, Q = \ff_x14, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4069 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x14).
+Adding SRST signal on $procdff$3380 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1197_Y, Q = \ff_x15, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4073 ($sdff) from module vdp_sprite_makeup_pixel (D = \plane_x, Q = \ff_x15).
+Adding SRST signal on $procdff$3381 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1654_Y, Q = \ff_color0, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4077 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color0).
+Adding SRST signal on $procdff$3382 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1632_Y, Q = \ff_color1, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4081 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color1).
+Adding SRST signal on $procdff$3383 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1611_Y, Q = \ff_color2, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4085 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color2).
+Adding SRST signal on $procdff$3384 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1591_Y, Q = \ff_color3, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4089 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color3).
+Adding SRST signal on $procdff$3385 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1572_Y, Q = \ff_color4, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4093 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color4).
+Adding SRST signal on $procdff$3386 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1554_Y, Q = \ff_color5, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4097 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color5).
+Adding SRST signal on $procdff$3387 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1537_Y, Q = \ff_color6, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4101 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color6).
+Adding SRST signal on $procdff$3388 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1521_Y, Q = \ff_color7, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4105 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color7).
+Adding SRST signal on $procdff$3389 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1506_Y, Q = \ff_color8, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4109 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color8).
+Adding SRST signal on $procdff$3390 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1492_Y, Q = \ff_color9, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4113 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color9).
+Adding SRST signal on $procdff$3391 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1479_Y, Q = \ff_color10, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4117 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color10).
+Adding SRST signal on $procdff$3392 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1467_Y, Q = \ff_color11, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4121 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color11).
+Adding SRST signal on $procdff$3393 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1456_Y, Q = \ff_color12, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4125 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color12).
+Adding SRST signal on $procdff$3394 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1446_Y, Q = \ff_color13, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4129 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color13).
+Adding SRST signal on $procdff$3395 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1437_Y, Q = \ff_color14, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4133 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color14).
+Adding SRST signal on $procdff$3396 ($dff) from module vdp_sprite_makeup_pixel (D = $procmux$1429_Y, Q = \ff_color15, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4137 ($sdff) from module vdp_sprite_makeup_pixel (D = { \palette_set \color }, Q = \ff_color15).
+Adding SRST signal on $procdff$3397 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3288_Y $procmux$2962_Y $procmux$2193_Y $procmux$2689_Y }, Q = \ff_pattern0, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4141 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern0 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$4141 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern0 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$4141 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2193_Y, Q = \ff_pattern0 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$4141 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2689_Y, Q = \ff_pattern0 [7:0]).
+Adding SRST signal on $procdff$3398 ($dff) from module vdp_sprite_makeup_pixel (D = { $procmux$3260_Y $procmux$2936_Y $procmux$2145_Y $procmux$2643_Y }, Q = \ff_pattern1, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$4170 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern, Q = \ff_pattern1 [63:32]).
+Adding EN signal on $auto$ff.cc:337:slice$4170 ($sdff) from module vdp_sprite_makeup_pixel (D = \pattern [31:16], Q = \ff_pattern1 [31:16]).
+Adding EN signal on $auto$ff.cc:337:slice$4170 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2145_Y, Q = \ff_pattern1 [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$4170 ($sdff) from module vdp_sprite_makeup_pixel (D = $procmux$2643_Y, Q = \ff_pattern1 [7:0]).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 375 unused cells and 327 unused wires.
+<suppressed ~376 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+<suppressed ~69 debug messages>
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~322 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 758 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 638 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 633 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+<suppressed ~375 debug messages>
+Removed a total of 125 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 0 unused cells and 157 unused wires.
+<suppressed ~1 debug messages>
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~354 debug messages>
+
+2.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 0 changes.
+
+2.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 633 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3432 ($ne).
+Removed top 2 bits (of 14) from port B of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:478$eq$22 ($eq).
+Removed top 3 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:485$add$24 ($add).
+Removed top 5 bits (of 7) from mux cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:765$ternary$34 ($mux).
+Removed top 5 bits (of 7) from mux cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:764$ternary$35 ($mux).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3461 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3490 ($ne).
+Removed top 3 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1010$ne$77 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3519 ($ne).
+Removed top 5 bits (of 9) from port B of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1038$add$99 ($add).
+Removed top 2 bits (of 10) from port A of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1039$add$100 ($add).
+Removed top 6 bits (of 10) from port B of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1039$add$100 ($add).
+Removed top 1 bits (of 10) from port Y of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1039$add$100 ($add).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1057$eq$104 ($eq).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3548 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3577 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3604 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3606 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3635 ($ne).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$545_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$546_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$547_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$548_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$549_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$550_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$551_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$562_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$563_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$564_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$565_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$566_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$567_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$568_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3664 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3693 ($ne).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$613_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$614_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$615_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$616_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$617_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$618_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$619_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3722 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3751 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3780 ($ne).
+Removed top 4 bits (of 8) from mux cell vdp_sprite_makeup_pixel.$procmux$801 ($mux).
+Removed top 4 bits (of 8) from mux cell vdp_sprite_makeup_pixel.$procmux$803 ($mux).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3809 ($ne).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3880 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3882 ($ne).
+Removed top 2 bits (of 5) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3892 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$3905 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$4160 ($ne).
+Removed top 1 bits (of 2) from port B of cell vdp_sprite_makeup_pixel.$auto$simple.cc:214:make_patterns_logic$4189 ($ne).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$3107_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$3129_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$3152_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$3176_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$3201_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$3227_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell vdp_sprite_makeup_pixel.$procmux$3254_CMP0 ($eq).
+Removed top 1 bits (of 5) from FF cell vdp_sprite_makeup_pixel.$procdff$3342 ($dff).
+Removed top 1 bits (of 5) from FF cell vdp_sprite_makeup_pixel.$procdff$3341 ($dff).
+Removed top 1 bits (of 5) from FF cell vdp_sprite_makeup_pixel.$procdff$3340 ($dff).
+Removed top 4 bits (of 8) from wire vdp_sprite_makeup_pixel.$procmux$801_Y.
+Removed top 4 bits (of 8) from wire vdp_sprite_makeup_pixel.$procmux$803_Y.
+Removed top 1 bits (of 10) from wire vdp_sprite_makeup_pixel.$testes/sprite68_original.v:1039$add$100_Y.
+Removed top 1 bits (of 5) from wire vdp_sprite_makeup_pixel.ff_current_plane3.
+Removed top 1 bits (of 5) from wire vdp_sprite_makeup_pixel.ff_current_plane2.
+Removed top 1 bits (of 5) from wire vdp_sprite_makeup_pixel.ff_current_plane1.
+
+2.16. Executing PEEPOPT pass (run peephole optimizers).
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.18. Executing SHARE pass (SAT-based resource sharing).
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.21. Executing TECHMAP pass (map to technology primitives).
+
+2.21.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.21.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.23. Executing TECHMAP pass (map to technology primitives).
+
+2.23.1. Executing Verilog-2005 frontend: /share/gowin/dsp_map.v
+Parsing Verilog input from `/share/gowin/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL9X9'.
+Generating RTLIL representation for module `$__MUL18X18'.
+Generating RTLIL representation for module `$__MUL36X36'.
+Successfully finished Verilog frontend.
+
+2.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+2.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module vdp_sprite_makeup_pixel:
+  creating $macc model for $testes/sprite68_original.v:1039$add$100 ($add).
+  creating $macc model for $testes/sprite68_original.v:1038$add$99 ($add).
+  creating $macc model for $testes/sprite68_original.v:761$sub$27 ($sub).
+  creating $macc model for $testes/sprite68_original.v:485$add$24 ($add).
+  creating $alu model for $macc $testes/sprite68_original.v:485$add$24.
+  creating $alu model for $macc $testes/sprite68_original.v:761$sub$27.
+  creating $alu model for $macc $testes/sprite68_original.v:1038$add$99.
+  creating $alu model for $macc $testes/sprite68_original.v:1039$add$100.
+  creating $alu model for $testes/sprite68_original.v:769$lt$38 ($lt): new $alu
+  creating $alu cell for $testes/sprite68_original.v:769$lt$38: $auto$alumacc.cc:578:replace_alu$4206
+  creating $alu cell for $testes/sprite68_original.v:1039$add$100: $auto$alumacc.cc:578:replace_alu$4211
+  creating $alu cell for $testes/sprite68_original.v:1038$add$99: $auto$alumacc.cc:578:replace_alu$4214
+  creating $alu cell for $testes/sprite68_original.v:761$sub$27: $auto$alumacc.cc:578:replace_alu$4217
+  creating $alu cell for $testes/sprite68_original.v:485$add$24: $auto$alumacc.cc:578:replace_alu$4220
+  created 5 $alu and 0 $macc cells.
+
+2.25. Executing OPT pass (performing simple optimizations).
+
+2.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 634 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~354 debug messages>
+
+2.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 0 changes.
+
+2.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 634 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~354 debug messages>
+
+2.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 0 changes.
+
+2.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 634 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.26. Executing MEMORY pass.
+
+2.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+2.29. Executing TECHMAP pass (map to technology primitives).
+
+2.29.1. Executing Verilog-2005 frontend: /share/gowin/lutrams_map.v
+Parsing Verilog input from `/share/gowin/lutrams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_LUTRAM_'.
+Successfully finished Verilog frontend.
+
+2.29.2. Executing Verilog-2005 frontend: /share/gowin/brams_map.v
+Parsing Verilog input from `/share/gowin/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_SP_'.
+Generating RTLIL representation for module `$__GOWIN_DP_'.
+Generating RTLIL representation for module `$__GOWIN_SDP_'.
+Successfully finished Verilog frontend.
+
+2.29.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+
+2.30. Executing OPT pass (performing simple optimizations).
+
+2.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+<suppressed ~157 debug messages>
+
+2.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 486 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 456 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+<suppressed ~90 debug messages>
+Removed a total of 30 cells.
+
+2.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$3878 ($sdffe) from module vdp_sprite_makeup_pixel (D = $procmux$872_Y, Q = \ff_pre_pixel_color_en).
+Adding EN signal on $auto$ff.cc:337:slice$3890 ($sdffe) from module vdp_sprite_makeup_pixel (D = $procmux$811_Y [7:4], Q = \ff_pre_pixel_color [7:4]).
+
+2.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 2 unused cells and 182 unused wires.
+<suppressed ~3 debug messages>
+
+2.30.5. Rerunning OPT passes. (Removed registers in this run.)
+
+2.30.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+<suppressed ~2 debug messages>
+
+2.30.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 458 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 457 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.30.8. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$3886 ($sdffe) from module vdp_sprite_makeup_pixel (D = $procmux$818_Y, Q = \ff_pre_pixel_color_transparent).
+
+2.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 1 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
+
+2.30.10. Rerunning OPT passes. (Removed registers in this run.)
+
+2.30.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.30.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 457 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.30.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.30.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.30.15. Finished fast OPT passes.
+
+2.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.32. Executing OPT pass (performing simple optimizations).
+
+2.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 457 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~83 debug messages>
+
+2.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$4235: { $auto$simple.cc:213:make_patterns_logic$3895 $auto$simple.cc:213:make_patterns_logic$3891 $auto$simple.cc:213:make_patterns_logic$3881 $auto$simple.cc:213:make_patterns_logic$3879 $auto$simple.cc:213:make_patterns_logic$4232 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$4230: { $auto$simple.cc:213:make_patterns_logic$3895 $auto$simple.cc:213:make_patterns_logic$3881 $auto$simple.cc:213:make_patterns_logic$3879 }
+    Consolidated identical input bits for $mux cell $procmux$778:
+      Old ports: A={ 4'0000 \ff_color }, B={ 4'x $auto$opt_expr.cc:232:group_cell_inputs$4223 }, Y=$procmux$778_Y
+      New ports: A={ 1'0 \ff_color }, B={ 1'x $auto$opt_expr.cc:232:group_cell_inputs$4223 }, Y=$procmux$778_Y [4:0]
+      New connections: $procmux$778_Y [7:5] = { $procmux$778_Y [4] $procmux$778_Y [4] $procmux$778_Y [4] }
+    Consolidated identical input bits for $mux cell $procmux$678:
+      Old ports: A={ 1'0 $auto$wreduce.cc:514:run$4201 [8:3] \pixel_pos_y [2:0] }, B=10'0000000000, Y=$procmux$678_Y
+      New ports: A={ $auto$wreduce.cc:514:run$4201 [8:3] \pixel_pos_y [2:0] }, B=9'000000000, Y=$procmux$678_Y [8:0]
+      New connections: $procmux$678_Y [9] = 1'0
+    Consolidated identical input bits for $mux cell $testes/sprite68_original.v:765$ternary$34:
+      Old ports: A={ \w_offset_x [4] 1'0 }, B=2'00, Y=$testes/sprite68_original.v:765$ternary$34_Y [1:0]
+      New ports: A=\w_offset_x [4], B=1'0, Y=$testes/sprite68_original.v:765$ternary$34_Y [1]
+      New connections: $testes/sprite68_original.v:765$ternary$34_Y [0] = 1'0
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+    Consolidated identical input bits for $mux cell $procmux$787:
+      Old ports: A={ 4'0000 \ff_color }, B=$procmux$778_Y, Y=$procmux$787_Y
+      New ports: A={ 1'0 \ff_color }, B=$procmux$778_Y [4:0], Y=$procmux$787_Y [4:0]
+      New connections: $procmux$787_Y [7:5] = { $procmux$787_Y [4] $procmux$787_Y [4] $procmux$787_Y [4] }
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 6 changes.
+
+2.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 457 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$3868 ($sdffe) from module vdp_sprite_makeup_pixel.
+
+2.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+2.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \vdp_sprite_makeup_pixel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~83 debug messages>
+
+2.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \vdp_sprite_makeup_pixel.
+Performed a total of 0 changes.
+
+2.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 456 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Removed a total of 0 cells.
+
+2.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+
+2.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+
+2.32.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.33. Executing TECHMAP pass (map to technology primitives).
+
+2.33.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.33.2. Executing Verilog-2005 frontend: /share/gowin/arith_map.v
+Parsing Verilog input from `/share/gowin/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_gw1n_alu'.
+Successfully finished Verilog frontend.
+
+2.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$5e23d2e0f07f5403e3d2c5b606bab0c16e4174c1\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$11f257a9ab79be4bf863300c162e99962e84550a\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$constmap:cf849ba40de42590d742ff11de8238677968143c$paramod$4f43697692257297190bb9ebca787b536154b7db\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~867 debug messages>
+
+2.34. Executing OPT pass (performing simple optimizations).
+
+2.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module vdp_sprite_makeup_pixel.
+<suppressed ~442 debug messages>
+
+2.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\vdp_sprite_makeup_pixel'.
+Computing hashes of 5992 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 5756 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 5667 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 5659 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+Computing hashes of 5656 cells of `\vdp_sprite_makeup_pixel'.
+Finding duplicate cells in `\vdp_sprite_makeup_pixel'.
+<suppressed ~1008 debug messages>
+Removed a total of 336 cells.
+
+2.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \vdp_sprite_makeup_pixel..
+Removed 278 unused cells and 651 unused wires.
+<suppressed ~279 debug messages>
+
+2.34.5. Finished fast OPT passes.
+
+3. Printing statistics.
+
+=== vdp_sprite_makeup_pixel ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2596 wires
+     7560 wire bits
+      229 public wires
+     3680 public wire bits
+       33 ports
+      162 port bits
+     5342 cells
+     1634   $_AND_
+       63   $_DFF_P_
+      270   $_MUX_
+      116   $_NOT_
+     1608   $_OR_
+     1606   $_SDFFE_PN0P_
+       18   $_SDFFE_PP0P_
+       15   $_SDFF_PN0_
+        2   $_SDFF_PP0_
+       10   $_XOR_
+       36 submodules
+       36   ALU
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     5342 vdp_sprite_makeup_pixel
+
+        +----------Count including submodules.
+        | 
+     2596 wires
+     7560 wire bits
+      229 public wires
+     3680 public wire bits
+       33 ports
+      162 port bits
+        - memories
+        - memory bits
+        - processes
+     5342 cells
+     1634   $_AND_
+       63   $_DFF_P_
+      270   $_MUX_
+      116   $_NOT_
+     1608   $_OR_
+     1606   $_SDFFE_PN0P_
+       18   $_SDFFE_PP0P_
+       15   $_SDFF_PN0_
+        2   $_SDFF_PP0_
+       10   $_XOR_
+       36 submodules
+       36   ALU
+
+End of script. Logfile hash: 9e2bc31785, time: 0.77s, user: 0.77s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 19% 19x opt_clean (0 sec), 19% 15x read_verilog (0 sec), ...

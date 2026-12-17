@@ -1,0 +1,16 @@
+RUN ctrl=01 draw=4 skipped=0 culled=0 cmdbytes=44
+RUN ctrl=03 draw=2 skipped=0 culled=0 cmdbytes=1430
+RUN ctrl=07 draw=2 skipped=0 culled=0 cmdbytes=1950
+RUN ctrl=03 draw=2 skipped=0 culled=0 cmdbytes=1606
+RUN ctrl=07 draw=2 skipped=0 culled=0 cmdbytes=2190
+RUN ctrl=03 draw=2 skipped=1 culled=0 cmdbytes=1254
+RUN ctrl=07 draw=2 skipped=1 culled=0 cmdbytes=1646
+RUN ctrl=03 draw=7 skipped=0 culled=0 cmdbytes=4653
+HEAP COVERAGE down=7 move=7 writes=42
+RUN ctrl=01 draw=5 skipped=0 culled=1 cmdbytes=55
+COVERAGE search=4 bisect=128 lighting=126
+RUN ctrl=07 draw=1 skipped=0 culled=0 cmdbytes=1235
+DIV COVERAGE steps=36504
+GEO SUMMARY cycles=176286 vertices=2728 edges=5838 faces=1730 textures=2196 command_bytes=16063 errors=0
+PASS GEO_INGRESS
+tests/geo_ingress_tb.sv:219: $finish called at 1762860000 (1ps)

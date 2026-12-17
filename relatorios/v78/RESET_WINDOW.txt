@@ -1,0 +1,42 @@
+<Setup Delay Model>:Slow 0.95V 85C C8/I7
+<Hold Delay Model>:Fast 1.05V 0C C8/I7
+<Numbers of Setup Violated Endpoints>:44
+<Numbers of Hold Violated Endpoints>:0
+1     clk85m          85.500(MHz)    89.140(MHz)    7       TOP
+2     clk42g          42.750(MHz)    40.454(MHz)    13      TOP
+
+=== v76 gated release: reset -> OSER10 RESET / CLKDIV RESETN ===
+Released by u_dvi_quiet while DHCEN holds FCLK/PCLK stopped. STA does not
+know the clock is stopped, so recovery/removal below are expected to appear;
+by construction no FCLK edge exists around the release (lab DVI_QUIET_RESET).
+recovery   -1.812  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET  clk85m:[R] -> dvi_serial_clk:[R]
+recovery   -1.812  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_b/RESET  clk85m:[R] -> dvi_serial_clk:[R]
+recovery   -1.812  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_g/RESET  clk85m:[R] -> dvi_serial_clk:[R]
+recovery   -1.812  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_r/RESET  clk85m:[R] -> dvi_serial_clk:[R]
+recovery   -1.800  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_r/RESET  clk85m:[R] -> dvi_serial_clk:[F]
+recovery   -1.800  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_g/RESET  clk85m:[R] -> dvi_serial_clk:[F]
+recovery   -1.800  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_b/RESET  clk85m:[R] -> dvi_serial_clk:[F]
+recovery   -1.800  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET  clk85m:[R] -> dvi_serial_clk:[F]
+removal    +1.150  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+removal    +1.150  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_b/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+removal    +1.150  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_g/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+removal    +1.150  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_r/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+recovery   +9.520  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_r/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+recovery   +9.520  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_g/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+recovery   +9.520  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_b/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+recovery   +9.520  u_dvi_quiet/dvi_rst_n_s0/Q -> u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET  clk85m:[R] -> dvi_rgb_clk:[R]
+LAUNCH: u_dvi_quiet/dvi_rst_n_s0/Q
+
+=== v76 real requirement: CE -> DHCEN (setup/hold) ===
+hold       +0.307  u_dvi_quiet/stop_sync_0_s0/Q -> u_dvi_quiet/stop_sync_1_s0/D  dvi_reset_clk:[R] -> dvi_reset_clk:[R]
+setup      +1.138  u_dvi_quiet/stop_sync_1_s0/Q -> u_dvi_quiet/stop_ce_s0/D  dvi_reset_clk:[R] -> dvi_reset_clk:[F]
+setup      +1.312  u_dvi_quiet/stop_ce_s0/Q -> u_dhcen_tmds/CE  dvi_reset_clk:[F] -> dvi_serial_clk:[F]
+hold       +1.896  u_dvi_quiet/stop_ce_s0/Q -> u_dhcen_tmds/CE  dvi_reset_clk:[F] -> dvi_serial_clk:[F]
+hold       +3.076  u_dvi_quiet/stop_sync_1_s0/Q -> u_dvi_quiet/stop_ce_s0/D  dvi_reset_clk:[R] -> dvi_reset_clk:[F]
+setup      +4.258  u_dvi_quiet/stop_sync_0_s0/Q -> u_dvi_quiet/stop_sync_1_s0/D  dvi_reset_clk:[R] -> dvi_reset_clk:[R]
+
+=== clock propagation through DHCEN ===
+paths into u_dvi latched by dvi_serial_clk/dvi_rgb_clk: 249
+negative setup/hold into u_dvi: 0
+
+Report only, not signoff. Raw budget.tr retained.

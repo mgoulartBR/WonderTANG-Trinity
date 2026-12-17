@@ -1,0 +1,2 @@
+PASS FIFO_BANK_RTL cycles=100000 pointer_shift_pairs=512
+tests/fifo_banks_tb.sv:58: $finish called at 1000080000 (1ps)

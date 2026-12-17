@@ -1,0 +1,6 @@
+TIMING_FAIL clk85m=70.030 clk42g=41.159 worst_other=-1.292 gated_neg=8 | clk85m 70.030<85.500 MHz; clk42g 41.159<42.750 MHz; 5 endpoints negativos fora do reset gated (pior -1.292)
+  -1.292 u_geo3d/a_data_6_s0/Q -> u_geo3d/data_half_6_s0/D clk85m:[R]->clk85m:[F]
+  -0.904 u_geo3d/u_engine/st_5_s1/Q -> u_geo3d/u_engine/cu_5_s0/D clk42g:[R]->clk42g:[R]
+  -0.821 u_geo3d/u_engine/st_5_s1/Q -> u_geo3d/u_engine/cx_3_s0/D clk42g:[R]->clk42g:[R]
+  -0.126 u_geo3d/u_engine/ur_14_s0/Q -> u_geo3d/u_engine/ma_7_s0/D clk42g:[R]->clk42g:[R]
+  -0.061 u_geo3d/u_engine/st_5_s1/Q -> u_geo3d/u_engine/cu_6_s0/D clk42g:[R]->clk42g:[R]

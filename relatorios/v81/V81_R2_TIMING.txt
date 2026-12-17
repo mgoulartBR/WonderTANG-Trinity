@@ -1,0 +1,2 @@
+TIMING_FAIL clk85m=88.947 clk42g=60.130 worst_other=-1.801 gated_neg=8 | 1 endpoints negativos fora do reset gated (pior -1.801)
+  -1.801 u_video_bridge/read_width_7_s0/Q -> u_dvi/rgb2dvi_inst/TMDS8b10b_inst_r/sel_xnor_s0/D clk85m:[R]->dvi_rgb_clk:[R]

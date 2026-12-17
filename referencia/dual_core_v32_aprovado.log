@@ -1,0 +1,14 @@
+TRACE_DUAL_SWITCH n=1 owner90=1 total68=5807 total90=0 refresh_gap=5472
+TRACE_DUAL90 requests=16921 done=16921 reads=16416 writes=64 refresh=441 slots=16352 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=2 owner90=0 total68=5807 total90=16921 refresh_gap=5687
+TRACE_DUAL_SWITCH n=3 owner90=1 total68=28061 total90=16921 refresh_gap=5687
+TRACE_DUAL90 requests=16989 done=16989 reads=16481 writes=64 refresh=444 slots=16353 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=4 owner90=0 total68=28061 total90=33910 refresh_gap=5687
+TRACE_DUAL_SWITCH n=5 owner90=1 total68=50315 total90=33910 refresh_gap=5687
+TRACE_DUAL90 requests=16989 done=16989 reads=16481 writes=64 refresh=444 slots=16353 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=6 owner90=0 total68=50315 total90=50899 refresh_gap=5687
+TRACE_DUAL_SWITCH n=7 owner90=1 total68=72569 total90=50899 refresh_gap=5687
+TRACE_DUAL90 requests=16811 done=16811 reads=16370 writes=0 refresh=441 slots=16306 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=8 owner90=0 total68=72569 total90=67710 refresh_gap=5687
+PASS DUAL_CORE_MEMORY switches=8 legacy=81143 v9990=67710 reads68=79869 writes68=64 refresh68=1210 cpu68=960 cpu90=576 accepted=148853 done=148853 max_refresh_gap=5687
+- integration_lab/dual_core_memory_tb.sv:411: Verilog $finish

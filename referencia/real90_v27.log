@@ -1,0 +1,40 @@
+TRACE_REAL90_FAST period=8 latency=5 r6=00 m14=0 dspm=0 dots=50003 slots=100007 video_slots=29782 refresh_slots=441 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=30223 done=30223 reads=29782 writes=0 bursts=29782 refresh=441 max_refresh_gap=5456
+TRACE_CPU90_FAST period=8 latency=5 r6=00 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=         68 total_wait=       2282
+TRACE_REAL90_FAST period=8 latency=8 r6=00 m14=0 dspm=0 dots=50003 slots=100007 video_slots=29782 refresh_slots=441 busy=17196 busy_video=12880 busy_refresh=147 busy_vc=4169 req=17196 done=17196 reads=16902 writes=0 bursts=16902 refresh=294 max_refresh_gap=5456
+TRACE_CPU90_FAST period=8 latency=8 r6=00 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=       1615 total_wait=       2877
+TRACE_REAL90_FAST period=12 latency=8 r6=00 m14=0 dspm=0 dots=50003 slots=66671 video_slots=29747 refresh_slots=441 busy=294 busy_video=115 busy_refresh=147 busy_vc=32 req=29926 done=29926 reads=29632 writes=0 bursts=29632 refresh=294 max_refresh_gap=5448
+TRACE_CPU90_FAST period=12 latency=8 r6=00 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=         92 total_wait=       3373
+TRACE_REAL90_FAST period=16 latency=8 r6=00 m14=0 dspm=0 dots=50003 slots=50003 video_slots=29733 refresh_slots=294 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=30027 done=30027 reads=29733 writes=0 bursts=29733 refresh=294 max_refresh_gap=5456
+TRACE_CPU90_FAST period=16 latency=8 r6=00 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=        156 total_wait=       5973
+TRACE_REAL90_FAST period=8 latency=5 r6=40 m14=0 dspm=1 dots=50003 slots=100007 video_slots=29782 refresh_slots=441 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=30223 done=30223 reads=29782 writes=0 bursts=20736 refresh=441 max_refresh_gap=5456
+TRACE_CPU90_FAST period=8 latency=5 r6=40 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=         68 total_wait=       2282
+TRACE_REAL90_FAST period=8 latency=8 r6=40 m14=0 dspm=1 dots=50003 slots=100007 video_slots=29782 refresh_slots=441 busy=17196 busy_video=12880 busy_refresh=147 busy_vc=4169 req=17196 done=17196 reads=16902 writes=0 bursts=13376 refresh=294 max_refresh_gap=5456
+TRACE_CPU90_FAST period=8 latency=8 r6=40 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=       1615 total_wait=       2877
+TRACE_REAL90_FAST period=12 latency=8 r6=40 m14=0 dspm=1 dots=50003 slots=66671 video_slots=29747 refresh_slots=441 busy=294 busy_video=115 busy_refresh=147 busy_vc=32 req=29926 done=29926 reads=29632 writes=0 bursts=19024 refresh=294 max_refresh_gap=5448
+TRACE_CPU90_FAST period=12 latency=8 r6=40 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=         92 total_wait=       3373
+TRACE_REAL90_FAST period=16 latency=8 r6=40 m14=0 dspm=1 dots=50003 slots=50003 video_slots=29733 refresh_slots=294 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=30027 done=30027 reads=29733 writes=0 bursts=18788 refresh=294 max_refresh_gap=5456
+TRACE_CPU90_FAST period=16 latency=8 r6=40 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=        156 total_wait=       5973
+TRACE_REAL90_FAST period=8 latency=5 r6=83 m14=0 dspm=2 dots=50003 slots=100007 video_slots=16264 refresh_slots=441 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=16705 done=16705 reads=16264 writes=0 bursts=0 refresh=441 max_refresh_gap=5456
+TRACE_CPU90_FAST period=8 latency=5 r6=83 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=         28 total_wait=       1634
+TRACE_REAL90_FAST period=8 latency=8 r6=83 m14=0 dspm=2 dots=50003 slots=100007 video_slots=16264 refresh_slots=441 busy=16443 busy_video=114 busy_refresh=148 busy_vc=16181 req=16443 done=16443 reads=16150 writes=0 bursts=0 refresh=293 max_refresh_gap=5464
+TRACE_CPU90_FAST period=8 latency=8 r6=83 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=       1519 total_wait=       2781
+TRACE_REAL90_FAST period=12 latency=8 r6=83 m14=0 dspm=2 dots=50003 slots=66671 video_slots=16240 refresh_slots=441 busy=294 busy_video=115 busy_refresh=147 busy_vc=32 req=16419 done=16419 reads=16125 writes=0 bursts=0 refresh=294 max_refresh_gap=5448
+TRACE_CPU90_FAST period=12 latency=8 r6=83 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=         38 total_wait=       1297
+TRACE_REAL90_FAST period=16 latency=8 r6=83 m14=0 dspm=2 dots=50003 slots=50003 video_slots=16228 refresh_slots=294 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=16522 done=16522 reads=16228 writes=0 bursts=0 refresh=294 max_refresh_gap=5456
+TRACE_CPU90_FAST period=16 latency=8 r6=83 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=         47 total_wait=       1813
+TRACE_REAL90_FAST period=8 latency=5 r6=93 m14=0 dspm=2 dots=100004 slots=100007 video_slots=31833 refresh_slots=294 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=32127 done=32127 reads=31833 writes=0 bursts=0 refresh=294 max_refresh_gap=5464
+TRACE_CPU90_FAST period=8 latency=5 r6=93 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=       1564 total_wait=       2818
+TRACE_REAL90_FAST period=8 latency=8 r6=93 m14=0 dspm=2 dots=100004 slots=100007 video_slots=31833 refresh_slots=294 busy=16064 busy_video=15916 busy_refresh=147 busy_vc=1 req=16064 done=16064 reads=15917 writes=0 bursts=0 refresh=147 max_refresh_gap=5480
+TRACE_CPU90_FAST period=8 latency=8 r6=93 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=       1567 total_wait=       2829
+TRACE_REAL90_FAST period=12 latency=8 r6=93 m14=0 dspm=2 dots=100003 slots=66671 video_slots=31788 refresh_slots=147 busy=147 busy_video=115 busy_refresh=0 busy_vc=32 req=31820 done=31820 reads=31673 writes=0 bursts=0 refresh=147 max_refresh_gap=5472
+TRACE_CPU90_FAST period=12 latency=8 r6=93 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=       2683 total_wait=       3949
+TRACE_REAL90_FAST period=16 latency=8 r6=93 m14=0 dspm=2 dots=100003 slots=50003 video_slots=31764 refresh_slots=294 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=32058 done=32058 reads=31764 writes=0 bursts=0 refresh=294 max_refresh_gap=5456
+TRACE_CPU90_FAST period=16 latency=8 r6=93 m14=0 written=         32 read=         32 errors=          0 timeout=0 max_wait=       4508 total_wait=      14533
+TRACE_REAL90_FAST period=12 latency=5 r6=93 m14=1 dspm=2 dots=66669 slots=66671 video_slots=26433 refresh_slots=294 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=26727 done=26727 reads=26433 writes=0 bursts=0 refresh=294 max_refresh_gap=5460
+TRACE_CPU90_FAST period=12 latency=5 r6=93 m14=1 written=         32 read=         32 errors=          0 timeout=0 max_wait=         40 total_wait=       2062
+TRACE_REAL90_FAST period=12 latency=8 r6=93 m14=1 dspm=2 dots=66669 slots=66671 video_slots=26433 refresh_slots=294 busy=147 busy_video=0 busy_refresh=147 busy_vc=0 req=26580 done=26580 reads=26433 writes=0 bursts=0 refresh=147 max_refresh_gap=5472
+TRACE_CPU90_FAST period=12 latency=8 r6=93 m14=1 written=         32 read=         32 errors=          0 timeout=0 max_wait=         43 total_wait=       2065
+TRACE_REAL90_FAST period=18 latency=8 r6=93 m14=1 dspm=2 dots=66667 slots=44447 video_slots=25901 refresh_slots=294 busy=0 busy_video=0 busy_refresh=0 busy_vc=0 req=26195 done=26195 reads=25901 writes=0 bursts=0 refresh=294 max_refresh_gap=5454
+TRACE_CPU90_FAST period=18 latency=8 r6=93 m14=1 written=         32 read=         32 errors=          0 timeout=0 max_wait=         50 total_wait=       3139
+PASS REAL90_FAST_TRACE profiles=19 cpu_profiles_failed=0 diagnostic_only=1
+- integration_lab/real90_fast_tb.sv:167: Verilog $finish

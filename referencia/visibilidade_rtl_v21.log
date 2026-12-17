@@ -1,0 +1,2 @@
+PASS SPRITE_VISIBILITY exhaustive=266240 cycles=262144 selected=371 overmap_cycles=93342
+tests/sprite_visibility_tb.sv:146: $finish called at 2887690000 (1ps)

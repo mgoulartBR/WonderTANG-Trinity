@@ -1,0 +1,10 @@
+RUN ctrl=01 draw=4 skipped=0 culled=0 cmdbytes=44
+RUN ctrl=03 draw=2 skipped=0 culled=0 cmdbytes=1430
+RUN ctrl=07 draw=2 skipped=0 culled=0 cmdbytes=1950
+RUN ctrl=03 draw=2 skipped=0 culled=0 cmdbytes=1606
+RUN ctrl=07 draw=2 skipped=0 culled=0 cmdbytes=2190
+RUN ctrl=01 draw=5 skipped=0 culled=1 cmdbytes=55
+COVERAGE search=4 bisect=128 lighting=72
+GEO SUMMARY cycles=135164 vertices=2719 edges=5838 faces=1720 textures=2196 command_bytes=7275 errors=0
+PASS GEO_INGRESS
+tests/geo_ingress_tb.sv:166: $finish called at 1351640000 (1ps)

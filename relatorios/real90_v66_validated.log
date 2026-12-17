@@ -1,0 +1,125 @@
+TRACE_BLIT_PROFILE mode=00 depth=4 stride=128
+TRACE_BLIT_CHECK mode=00 depth=4 stage=0 checked=384 errors=0
+TRACE_BLIT_CMD mode=00 depth=4 opcode=40 clocks=1185
+TRACE_BLIT_CHECK mode=00 depth=4 stage=1 checked=384 errors=0
+TRACE_BLIT_CMD mode=00 depth=4 opcode=20 clocks=715
+TRACE_BLIT_CHECK mode=00 depth=4 stage=2 checked=384 errors=0
+TRACE_BLIT_CMD mode=00 depth=4 opcode=20 clocks=1925
+TRACE_BLIT_CHECK mode=00 depth=4 stage=3 checked=384 errors=0
+TRACE_BLIT_CMD mode=00 depth=4 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=00 depth=4 opcode=d0 clocks=292
+TRACE_BLIT_CMD mode=00 depth=4 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=00 depth=4 opcode=d0 clocks=372
+TRACE_BLIT_CMD mode=00 depth=4 opcode=30 clocks=805
+TRACE_BLIT_CMD mode=00 depth=4 opcode=30 clocks=865
+TRACE_BLIT_CMD mode=00 depth=4 opcode=30 clocks=865
+TRACE_BLIT_CMD mode=00 depth=4 opcode=30 clocks=860
+TRACE_P2_READBACK mode=00 depth=4 cumulative_bytes=44 cumulative_errors=0
+TRACE_BLIT_CHECK mode=00 depth=4 stage=7 checked=384 errors=0
+TRACE_BLIT_MEMORY mode=00 video_slots=35392 refresh_slots=504 busy_video=0 busy_refresh=0 busy_vc=0 req=38265 done=38265 writes=405 physical_writes=405
+TRACE_BLIT_PROFILE mode=40 depth=4 stride=256
+TRACE_BLIT_CHECK mode=40 depth=4 stage=0 checked=384 errors=0
+TRACE_BLIT_CMD mode=40 depth=4 opcode=40 clocks=1185
+TRACE_BLIT_CHECK mode=40 depth=4 stage=1 checked=384 errors=0
+TRACE_BLIT_CMD mode=40 depth=4 opcode=20 clocks=715
+TRACE_BLIT_CHECK mode=40 depth=4 stage=2 checked=384 errors=0
+TRACE_BLIT_CMD mode=40 depth=4 opcode=20 clocks=1925
+TRACE_BLIT_CHECK mode=40 depth=4 stage=3 checked=384 errors=0
+TRACE_BLIT_CMD mode=40 depth=4 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=40 depth=4 opcode=d0 clocks=292
+TRACE_BLIT_CMD mode=40 depth=4 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=40 depth=4 opcode=d0 clocks=372
+TRACE_BLIT_CMD mode=40 depth=4 opcode=30 clocks=805
+TRACE_BLIT_CMD mode=40 depth=4 opcode=30 clocks=865
+TRACE_BLIT_CMD mode=40 depth=4 opcode=30 clocks=865
+TRACE_BLIT_CMD mode=40 depth=4 opcode=30 clocks=860
+TRACE_P2_READBACK mode=40 depth=4 cumulative_bytes=88 cumulative_errors=0
+TRACE_BLIT_CHECK mode=40 depth=4 stage=7 checked=384 errors=0
+TRACE_BLIT_MEMORY mode=40 video_slots=35392 refresh_slots=504 busy_video=0 busy_refresh=0 busy_vc=0 req=38265 done=38265 writes=405 physical_writes=405
+TRACE_BLIT_PROFILE mode=80 depth=2 stride=64
+TRACE_BLIT_CHECK mode=80 depth=2 stage=0 checked=384 errors=0
+TRACE_BLIT_CMD mode=80 depth=2 opcode=40 clocks=765
+TRACE_BLIT_CHECK mode=80 depth=2 stage=1 checked=384 errors=0
+TRACE_BLIT_CMD mode=80 depth=2 opcode=20 clocks=465
+TRACE_BLIT_CHECK mode=80 depth=2 stage=2 checked=384 errors=0
+TRACE_BLIT_CMD mode=80 depth=2 opcode=20 clocks=690
+TRACE_BLIT_CHECK mode=80 depth=2 stage=3 checked=384 errors=0
+TRACE_BLIT_CMD mode=80 depth=2 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=80 depth=2 opcode=d0 clocks=292
+TRACE_BLIT_CMD mode=80 depth=2 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=80 depth=2 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=80 depth=2 opcode=30 clocks=750
+TRACE_BLIT_CMD mode=80 depth=2 opcode=30 clocks=740
+TRACE_BLIT_CMD mode=80 depth=2 opcode=30 clocks=745
+TRACE_BLIT_CMD mode=80 depth=2 opcode=30 clocks=745
+TRACE_P2_READBACK mode=80 depth=2 cumulative_bytes=132 cumulative_errors=0
+TRACE_BLIT_CHECK mode=80 depth=2 stage=7 checked=384 errors=0
+TRACE_BLIT_MEMORY mode=80 video_slots=2905 refresh_slots=474 busy_video=0 busy_refresh=0 busy_vc=0 req=5736 done=5736 writes=399 physical_writes=399
+TRACE_BLIT_PROFILE mode=81 depth=4 stride=128
+TRACE_BLIT_CHECK mode=81 depth=4 stage=0 checked=384 errors=0
+TRACE_BLIT_CMD mode=81 depth=4 opcode=40 clocks=785
+TRACE_BLIT_CHECK mode=81 depth=4 stage=1 checked=384 errors=0
+TRACE_BLIT_CMD mode=81 depth=4 opcode=20 clocks=775
+TRACE_BLIT_CHECK mode=81 depth=4 stage=2 checked=384 errors=0
+TRACE_BLIT_CMD mode=81 depth=4 opcode=20 clocks=965
+TRACE_BLIT_CHECK mode=81 depth=4 stage=3 checked=384 errors=0
+TRACE_BLIT_CMD mode=81 depth=4 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=81 depth=4 opcode=d0 clocks=292
+TRACE_BLIT_CMD mode=81 depth=4 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=81 depth=4 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=81 depth=4 opcode=30 clocks=750
+TRACE_BLIT_CMD mode=81 depth=4 opcode=30 clocks=740
+TRACE_BLIT_CMD mode=81 depth=4 opcode=30 clocks=730
+TRACE_BLIT_CMD mode=81 depth=4 opcode=30 clocks=760
+TRACE_P2_READBACK mode=81 depth=4 cumulative_bytes=176 cumulative_errors=0
+TRACE_BLIT_CHECK mode=81 depth=4 stage=7 checked=384 errors=0
+TRACE_BLIT_MEMORY mode=81 video_slots=5050 refresh_slots=474 busy_video=0 busy_refresh=0 busy_vc=0 req=7893 done=7893 writes=405 physical_writes=405
+TRACE_BLIT_PROFILE mode=82 depth=8 stride=256
+TRACE_BLIT_CHECK mode=82 depth=8 stage=0 checked=384 errors=0
+TRACE_BLIT_CMD mode=82 depth=8 opcode=40 clocks=1290
+TRACE_BLIT_CHECK mode=82 depth=8 stage=1 checked=384 errors=0
+TRACE_BLIT_CMD mode=82 depth=8 opcode=20 clocks=920
+TRACE_BLIT_CHECK mode=82 depth=8 stage=2 checked=384 errors=0
+TRACE_BLIT_CMD mode=82 depth=8 opcode=20 clocks=1280
+TRACE_BLIT_CHECK mode=82 depth=8 stage=3 checked=384 errors=0
+TRACE_BLIT_CMD mode=82 depth=8 opcode=e0 clocks=295
+TRACE_BLIT_CHECK mode=82 depth=8 stage=4 checked=384 errors=0
+TRACE_BLIT_CMD mode=82 depth=8 opcode=d0 clocks=300
+TRACE_BLIT_CMD mode=82 depth=8 opcode=10 clocks=1017
+TRACE_BLIT_CHECK mode=82 depth=8 stage=5 checked=384 errors=0
+TRACE_BLIT_CMD mode=82 depth=8 opcode=30 clocks=977
+TRACE_BLIT_CMD mode=82 depth=8 opcode=20 clocks=1310
+TRACE_BLIT_CHECK mode=82 depth=8 stage=6 checked=384 errors=0
+TRACE_BLIT_CMD mode=82 depth=8 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=82 depth=8 opcode=d0 clocks=292
+TRACE_BLIT_CMD mode=82 depth=8 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=82 depth=8 opcode=d0 clocks=287
+TRACE_BLIT_CMD mode=82 depth=8 opcode=30 clocks=735
+TRACE_BLIT_CMD mode=82 depth=8 opcode=30 clocks=745
+TRACE_BLIT_CMD mode=82 depth=8 opcode=30 clocks=740
+TRACE_BLIT_CMD mode=82 depth=8 opcode=30 clocks=735
+TRACE_P2_READBACK mode=82 depth=8 cumulative_bytes=220 cumulative_errors=0
+TRACE_BLIT_CHECK mode=82 depth=8 stage=7 checked=384 errors=0
+TRACE_BLIT_MEMORY mode=82 video_slots=9782 refresh_slots=492 busy_video=0 busy_refresh=0 busy_vc=0 req=13851 done=13851 writes=434 physical_writes=434
+TRACE_BLIT_PROFILE mode=83 depth=16 stride=512
+TRACE_BLIT_CHECK mode=83 depth=16 stage=0 checked=384 errors=0
+TRACE_BLIT_CMD mode=83 depth=16 opcode=40 clocks=2045
+TRACE_BLIT_CHECK mode=83 depth=16 stage=1 checked=384 errors=0
+TRACE_BLIT_CMD mode=83 depth=16 opcode=20 clocks=1185
+TRACE_BLIT_CHECK mode=83 depth=16 stage=2 checked=384 errors=0
+TRACE_BLIT_CMD mode=83 depth=16 opcode=20 clocks=1760
+TRACE_BLIT_CHECK mode=83 depth=16 stage=3 checked=384 errors=0
+TRACE_BLIT_CMD mode=83 depth=16 opcode=d0 clocks=309
+TRACE_BLIT_CMD mode=83 depth=16 opcode=d0 clocks=314
+TRACE_BLIT_CMD mode=83 depth=16 opcode=d0 clocks=314
+TRACE_BLIT_CMD mode=83 depth=16 opcode=d0 clocks=309
+TRACE_BLIT_CMD mode=83 depth=16 opcode=30 clocks=1055
+TRACE_BLIT_CMD mode=83 depth=16 opcode=30 clocks=1060
+TRACE_BLIT_CMD mode=83 depth=16 opcode=30 clocks=1060
+TRACE_BLIT_CMD mode=83 depth=16 opcode=30 clocks=1040
+TRACE_P2_READBACK mode=83 depth=16 cumulative_bytes=308 cumulative_errors=0
+TRACE_BLIT_CHECK mode=83 depth=16 stage=7 checked=384 errors=0
+TRACE_BLIT_MEMORY mode=83 video_slots=18037 refresh_slots=477 busy_video=0 busy_refresh=0 busy_vc=0 req=20945 done=20944 writes=438 physical_writes=438
+PASS STOP_PREDECODE strobes=12
+PASS REAL90_READBACK profiles=6 commands=71 bytes_checked=12672 p2_checked=308 pixel_errors=0 functional_model_only=1
+- integration_lab/real90_readback_tb.sv:466: Verilog $finish

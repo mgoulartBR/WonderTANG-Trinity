@@ -1,0 +1,5 @@
+read_verilog -formal rtl/auto_select.v testes/auto_select_formal.v
+prep -top auto_select_formal -flatten
+async2sync
+chformal -lower
+sat -seq 6 -prove-asserts -verify -set-init-zero

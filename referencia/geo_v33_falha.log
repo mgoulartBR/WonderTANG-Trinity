@@ -1,0 +1,7 @@
+TRACE_DUAL_SWITCH n=1 owner90=1 total68=5807 total90=0 refresh_gap=5472
+TRACE_DUAL90 requests=16921 done=16921 reads=16416 writes=64 refresh=441 slots=16352 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=2 owner90=0 total68=5807 total90=16921 refresh_gap=5687
+TRACE_GEO flags=01 drawn=4 skipped=0 culled=0 line=4 lrmm=0 clocks=24004
+[26697285000] %Fatal: geo_shared_memory_tb.sv:281: Assertion failed in TOP.geo_shared_memory_tb: legacy slot missed
+%Error: integration_lab/geo_shared_memory_tb.sv:281: Verilog $stop
+Aborting...

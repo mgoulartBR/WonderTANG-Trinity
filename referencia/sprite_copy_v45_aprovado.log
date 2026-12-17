@@ -1,0 +1,2 @@
+PASS RTL copy: 111036 cycles, 15700 dots, 84073 loads, 46388 concurrent loads
+tests/copy_tb.sv:53: $finish called at 1110396000 (1ps)

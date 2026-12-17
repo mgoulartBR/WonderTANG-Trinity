@@ -1,0 +1,579 @@
+<Setup Delay Model>:Slow 0.95V 85C C8/I7
+<Hold Delay Model>:Fast 1.05V 0C C8/I7
+<Numbers of Setup Violated Endpoints>:4
+<Numbers of Hold Violated Endpoints>:0
+1     clk85m          85.500(MHz)    88.077(MHz)     8       TOP
+2     clk42g          42.750(MHz)    44.000(MHz)     12      TOP
+
+=== OSER10 RESET path tables ===
+<Report Command>:report_timing -recovery -max_paths 50
+1             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                  dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+2             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                    dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+3             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                    dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+4             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                    dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+5             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                    dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+6             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                    dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+7             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                    dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+8             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                  dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+9             2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                    dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+10            2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                    dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+11            2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                    dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -max_paths 50
+12            2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                  dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+1             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                   dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+2             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                     dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+3             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                     dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+4             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                     dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+5             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                     dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+6             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                     dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+7             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                     dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+8             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                   dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+9             2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+10            2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+11            2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -max_paths 200
+12            2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                   dvi_reset_clk:[R]   dvi_rgb_clk:[R]      4.678      0.000        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+1             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET   dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+2             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+3             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+4             -1.743       ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[F]   2.339      2.151        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+5             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+6             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+7             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+8             0.588        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET   dvi_reset_clk:[R]   dvi_serial_clk:[R]   4.678      2.157        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+1             2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   4.678      0.000        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+2             2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   4.678      0.000        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+3             2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   4.678      0.000        1.745
+<Report Command>:report_timing -recovery -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+4             2.745        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                   dvi_reset_clk:[R]   dvi_rgb_clk:[R]   4.678      0.000        1.745
+<Report Command>:report_timing -removal -max_paths 50
+1             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                   dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -max_paths 50
+2             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -max_paths 50
+3             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -max_paths 50
+4             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -max_paths 200
+1             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                   dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -max_paths 200
+2             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -max_paths 200
+3             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -max_paths 200
+4             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+1             2.455        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[R]   0.000      1.427        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+2             2.455        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[R]   0.000      1.427        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+3             2.455        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[R]   0.000      1.427        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+4             2.455        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET   dvi_reset_clk:[R]   dvi_serial_clk:[R]   0.000      1.427        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+5             4.791        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[F]   -2.339     1.422        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+6             4.791        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[F]   -2.339     1.422        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+7             4.791        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET     dvi_reset_clk:[R]   dvi_serial_clk:[F]   -2.339     1.422        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_serial_clk}] -max_paths 200
+8             4.791        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET   dvi_reset_clk:[R]   dvi_serial_clk:[F]   -2.339     1.422        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+1             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET                   dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+2             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_b/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+3             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_g/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+<Report Command>:report_timing -removal -from_clock [get_clocks {dvi_reset_clk}] -to_clock [get_clocks {dvi_rgb_clk}] -max_paths 200
+4             1.028        ff_dvi_reset_pipe_2_s0/Q   u_dvi/rgb2dvi_inst/u_OSER10_r/RESET                     dvi_reset_clk:[R]   dvi_rgb_clk:[R]   0.000      0.000        1.216
+
+=== OSER10 detailed recovery/removal path summaries ===
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : -1.743
+Data Arrival Time : 4.017
+Data Required Time: 2.274
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 0.588
+Data Arrival Time : 4.017
+Data Required Time: 4.605
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.745
+Data Arrival Time : 22.730
+Data Required Time: 25.475
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 2.455
+Data Arrival Time : 2.727
+Data Required Time: 0.272
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 2.455
+Data Arrival Time : 2.727
+Data Required Time: 0.272
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 2.455
+Data Arrival Time : 2.727
+Data Required Time: 0.272
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 2.455
+Data Arrival Time : 2.727
+Data Required Time: 0.272
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[R]
+Path Summary:
+Slack             : 4.791
+Data Arrival Time : 2.727
+Data Required Time: -2.064
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : 4.791
+Data Arrival Time : 2.727
+Data Required Time: -2.064
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : 4.791
+Data Arrival Time : 2.727
+Data Required Time: -2.064
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : 4.791
+Data Arrival Time : 2.727
+Data Required Time: -2.064
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_serial_clk:[F]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_clk
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_b
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_g
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+Path Summary:
+Slack             : 1.028
+Data Arrival Time : 26.119
+Data Required Time: 25.091
+From              : ff_dvi_reset_pipe_2_s0
+To                : u_dvi/rgb2dvi_inst/u_OSER10_r
+Launch Clk        : dvi_reset_clk:[R]
+Latch Clk         : dvi_rgb_clk:[R]
+
+Raw budget.tr retained. No pass/fail inference from missing arcs.
+
+=== physical window diagnostic (not signoff) ===
+u_dvi/rgb2dvi_inst/u_OSER10_b/RESET: post-falling removal margin=+0.113 ns; next-rising recovery margin=+0.588 ns
+u_dvi/rgb2dvi_inst/u_OSER10_clk/RESET: post-falling removal margin=+0.113 ns; next-rising recovery margin=+0.588 ns
+u_dvi/rgb2dvi_inst/u_OSER10_g/RESET: post-falling removal margin=+0.113 ns; next-rising recovery margin=+0.588 ns
+u_dvi/rgb2dvi_inst/u_OSER10_r/RESET: post-falling removal margin=+0.113 ns; next-rising recovery margin=+0.588 ns
+Report only. Physical jitter/PLL phase tolerance, all latch domains and other timing checks still require review.

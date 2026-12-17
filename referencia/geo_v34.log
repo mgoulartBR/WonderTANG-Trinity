@@ -1,0 +1,51 @@
+TRACE_DUAL_SWITCH n=1 owner90=1 total68=5807 total90=0 refresh_gap=5472
+TRACE_DUAL90 requests=16921 done=16921 reads=16416 writes=64 refresh=441 slots=16352 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=2 owner90=0 total68=5807 total90=16921 refresh_gap=5686
+TRACE_GEO flags=01 drawn=4 skipped=0 culled=0 line=4 lrmm=0 clocks=24004
+TRACE_GEO_PIXEL run=1 x=48 y=40 got=e3 expected=e3
+TRACE_GEO_PIXEL run=1 x=40 y=48 got=e3 expected=e3
+TRACE_GEO_PIXEL run=1 x=48 y=56 got=e3 expected=e3
+TRACE_GEO_PIXEL run=1 x=56 y=48 got=e3 expected=e3
+TRACE_GEO_PIXEL run=1 x=48 y=48 got=00 expected=00
+TRACE_GEO_PIXEL run=1 x=38 y=48 got=00 expected=00
+TRACE_GEO flags=03 drawn=1 skipped=0 culled=0 line=17 lrmm=0 clocks=97444
+TRACE_GEO_PIXEL run=2 x=41 y=41 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=48 y=41 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=55 y=41 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=41 y=48 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=48 y=48 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=55 y=48 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=41 y=55 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=48 y=55 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=55 y=55 got=30 expected=30
+TRACE_GEO_PIXEL run=2 x=38 y=48 got=00 expected=00
+TRACE_GEO_PIXEL run=2 x=58 y=48 got=00 expected=00
+TRACE_GEO flags=03 drawn=1 skipped=0 culled=0 line=17 lrmm=0 clocks=97484
+TRACE_GEO_PIXEL run=3 x=48 y=48 got=36 expected=36
+TRACE_GEO flags=07 drawn=1 skipped=0 culled=0 line=0 lrmm=17 clocks=16074
+TRACE_GEO_PIXEL run=4 x=41 y=41 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=48 y=41 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=55 y=41 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=41 y=48 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=48 y=48 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=55 y=48 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=41 y=55 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=48 y=55 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=55 y=55 got=6d expected=6d
+TRACE_GEO_PIXEL run=4 x=38 y=48 got=00 expected=00
+TRACE_GEO_PIXEL run=4 x=58 y=48 got=00 expected=00
+TRACE_GEO_PIXEL run=4 x=88 y=108 got=6d expected=6d
+TRACE_GEO_COMPLETE runs=4 samples=30 line=38 lrmm=17
+TRACE_DUAL_SWITCH n=3 owner90=1 total68=33214 total90=16921 refresh_gap=5686
+TRACE_DUAL90 requests=16989 done=16989 reads=16481 writes=64 refresh=444 slots=16353 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=4 owner90=0 total68=33214 total90=33910 refresh_gap=5686
+TRACE_DUAL_SWITCH n=5 owner90=1 total68=55468 total90=33910 refresh_gap=5686
+TRACE_DUAL90 requests=16989 done=16989 reads=16481 writes=64 refresh=444 slots=16353 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=6 owner90=0 total68=55468 total90=50899 refresh_gap=5686
+TRACE_DUAL_SWITCH n=7 owner90=1 total68=77722 total90=50899 refresh_gap=5686
+TRACE_DUAL90 requests=16811 done=16811 reads=16370 writes=0 refresh=441 slots=16306 busy_video=0 busy_refresh=0
+TRACE_DUAL_SWITCH n=8 owner90=0 total68=77722 total90=67710 refresh_gap=5686
+TRACE_GEO_PIXEL run=4 x=48 y=48 got=f1 expected=6d
+[101194170000] %Fatal: geo_shared_memory_tb.sv:414: Assertion failed in TOP.geo_shared_memory_tb.check_pixel: GEO pixel mismatch x=48 y=48 got=f1 want=6d run=4
+%Error: integration_lab/geo_shared_memory_tb.sv:414: Verilog $stop
+Aborting...

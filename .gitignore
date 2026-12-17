@@ -1,0 +1,13 @@
+resultados/
+resultados_anterior_*/
+.v8*/
+*.tar.gz
+*_simv
+obj_*
+*.fs
+*.bit
+*.bin
+*.fs.gz
+__pycache__/
+*.pyc
+.DS_Store

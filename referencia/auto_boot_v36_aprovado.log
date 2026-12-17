@@ -1,0 +1,12 @@
+TRACE_BOOT port=64 write=1 first=1 owner90=1 latency=41
+TRACE_BOOT port=63 write=1 first=0 owner90=1 latency=7
+TRACE_BOOT port=65 write=0 first=0 owner90=1 latency=7
+TRACE_BOOT port=8d write=1 first=1 owner90=0 latency=34
+TRACE_BOOT port=8f write=0 first=0 owner90=0 latency=0
+TRACE_BOOT port=89 write=1 first=0 owner90=0 latency=0
+TRACE_BOOT port=8c write=0 first=1 owner90=0 latency=28
+TRACE_BOOT port=88 write=1 first=0 owner90=0 latency=0
+TRACE_BOOT port=65 write=0 first=1 owner90=1 latency=41
+TRACE_BOOT port=60 write=1 first=0 owner90=1 latency=7
+PASS AUTO_BOOT transfers=10 owner_changes=3 legacy=5 v9990=5 conflicts=2
+integration_lab/auto_boot_tb.sv:126: $finish called at 3860000 (1ps)

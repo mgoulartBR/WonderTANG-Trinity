@@ -1,0 +1,861 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv rtl/v9968/*.v rtl/geo3d/*.v rtl/ram/*.v projetos/V9968_GEO3D/budget_probe.sv; hierarchy -check -top budget_probe; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/v9968/vdp.v
+Parsing SystemVerilog input from `rtl/v9968/vdp.v' to AST representation.
+Generating RTLIL representation for module `\vdp'.
+rtl/v9968/vdp.v:362: Warning: Identifier `\w_vram_interleave' is implicitly declared.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/v9968/vdp_color_palette.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_color_palette.v' to AST representation.
+Generating RTLIL representation for module `\vdp_color_palette'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/v9968/vdp_color_palette_ram.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_color_palette_ram.v' to AST representation.
+Generating RTLIL representation for module `\vdp_color_palette_ram'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/v9968/vdp_command.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_command.v' to AST representation.
+Generating RTLIL representation for module `\vdp_command'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/v9968/vdp_command_cache.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_command_cache.v' to AST representation.
+Generating RTLIL representation for module `\vdp_command_cache'.
+Warning: Replacing memory \ff_age with list of registers. See rtl/v9968/vdp_command_cache.v:217
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/v9968/vdp_cpu_interface.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_cpu_interface.v' to AST representation.
+Generating RTLIL representation for module `\vdp_cpu_interface'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/v9968/vdp_sprite_divide_table.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_sprite_divide_table.v' to AST representation.
+Generating RTLIL representation for module `\vdp_sprite_divide_table'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/v9968/vdp_sprite_info_collect.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_sprite_info_collect.v' to AST representation.
+Generating RTLIL representation for module `\vdp_sprite_info_collect'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/v9968/vdp_sprite_makeup_pixel.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_sprite_makeup_pixel.v' to AST representation.
+Generating RTLIL representation for module `\vdp_sprite_makeup_pixel'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/v9968/vdp_sprite_select_visible_planes.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_sprite_select_visible_planes.v' to AST representation.
+Generating RTLIL representation for module `\vdp_sprite_select_visible_planes'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/v9968/vdp_timing_control.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_timing_control.v' to AST representation.
+Generating RTLIL representation for module `\vdp_timing_control'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/v9968/vdp_timing_control_screen_mode.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_timing_control_screen_mode.v' to AST representation.
+Generating RTLIL representation for module `\vdp_timing_control_screen_mode'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: rtl/v9968/vdp_timing_control_sprite.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_timing_control_sprite.v' to AST representation.
+Generating RTLIL representation for module `\vdp_timing_control_sprite'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: rtl/v9968/vdp_timing_control_ssg.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_timing_control_ssg.v' to AST representation.
+Generating RTLIL representation for module `\vdp_timing_control_ssg'.
+rtl/v9968/vdp_timing_control_ssg.v:450: Warning: Identifier `\dot_phase' is implicitly declared.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: rtl/v9968/vdp_upscan.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_upscan.v' to AST representation.
+Generating RTLIL representation for module `\vdp_upscan'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: rtl/v9968/vdp_upscan_line_buffer.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_upscan_line_buffer.v' to AST representation.
+Generating RTLIL representation for module `\vdp_upscan_line_buffer'.
+Successfully finished Verilog frontend.
+
+17. Executing Verilog-2005 frontend: rtl/v9968/vdp_video_double_buffer.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_video_double_buffer.v' to AST representation.
+Generating RTLIL representation for module `\vdp_video_double_buffer'.
+Successfully finished Verilog frontend.
+
+18. Executing Verilog-2005 frontend: rtl/v9968/vdp_video_out.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_video_out.v' to AST representation.
+Generating RTLIL representation for module `\vdp_video_out'.
+rtl/v9968/vdp_video_out.v:380: Warning: Identifier `\w_display_en' is implicitly declared.
+Successfully finished Verilog frontend.
+
+19. Executing Verilog-2005 frontend: rtl/v9968/vdp_video_out_bilinear.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_video_out_bilinear.v' to AST representation.
+Generating RTLIL representation for module `\vdp_video_out_bilinear'.
+Successfully finished Verilog frontend.
+
+20. Executing Verilog-2005 frontend: rtl/v9968/vdp_video_ram_line_buffer.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_video_ram_line_buffer.v' to AST representation.
+Generating RTLIL representation for module `\vdp_video_ram_line_buffer'.
+Successfully finished Verilog frontend.
+
+21. Executing Verilog-2005 frontend: rtl/v9968/vdp_vram_interface.v
+Parsing SystemVerilog input from `rtl/v9968/vdp_vram_interface.v' to AST representation.
+Generating RTLIL representation for module `\vdp_vram_interface'.
+Successfully finished Verilog frontend.
+
+22. Executing Verilog-2005 frontend: rtl/geo3d/geo3d_bus.v
+Parsing SystemVerilog input from `rtl/geo3d/geo3d_bus.v' to AST representation.
+Generating RTLIL representation for module `\geo3d_bus'.
+Successfully finished Verilog frontend.
+
+23. Executing Verilog-2005 frontend: rtl/geo3d/geo3d_core.v
+Parsing SystemVerilog input from `rtl/geo3d/geo3d_core.v' to AST representation.
+Generating RTLIL representation for module `\geo3d_core'.
+Warning: Replacing memory \v with list of registers. See rtl/geo3d/geo3d_core.v:146
+Warning: Replacing memory \t with list of registers. See rtl/geo3d/geo3d_core.v:146
+Successfully finished Verilog frontend.
+
+24. Executing Verilog-2005 frontend: rtl/geo3d/geo3d_engine.v
+Parsing SystemVerilog input from `rtl/geo3d/geo3d_engine.v' to AST representation.
+Generating RTLIL representation for module `\geo3d_engine'.
+Warning: Replacing memory \vz with list of registers. See rtl/geo3d/geo3d_engine.v:1024
+Warning: Replacing memory \vfl with list of registers. See rtl/geo3d/geo3d_engine.v:1024
+Warning: Replacing memory \vy with list of registers. See rtl/geo3d/geo3d_engine.v:1024
+Warning: Replacing memory \vx with list of registers. See rtl/geo3d/geo3d_engine.v:1024
+Warning: Replacing memory \hb with list of registers. See rtl/geo3d/geo3d_engine.v:957
+Warning: Replacing memory \lreg with list of registers. See rtl/geo3d/geo3d_engine.v:363
+Successfully finished Verilog frontend.
+
+25. Executing Verilog-2005 frontend: rtl/ram/ip_ram.v
+Parsing SystemVerilog input from `rtl/ram/ip_ram.v' to AST representation.
+Generating RTLIL representation for module `\ip_ram'.
+Successfully finished Verilog frontend.
+
+26. Executing Verilog-2005 frontend: projetos/V9968_GEO3D/budget_probe.sv
+Parsing SystemVerilog input from `projetos/V9968_GEO3D/budget_probe.sv' to AST representation.
+Generating RTLIL representation for module `\budget_probe'.
+Successfully finished Verilog frontend.
+
+27. Executing HIERARCHY pass (managing design hierarchy).
+
+27.1. Analyzing design hierarchy..
+Top module:  \budget_probe
+Used module:     \vdp
+Used module:         \vdp_video_out
+Used module:             \vdp_video_out_bilinear
+Used module:             \vdp_video_double_buffer
+Used module:                 \vdp_video_ram_line_buffer
+Used module:         \vdp_upscan
+Used module:             \vdp_upscan_line_buffer
+Used module:         \vdp_color_palette
+Used module:             \vdp_color_palette_ram
+Used module:         \vdp_vram_interface
+Used module:         \vdp_command_cache
+Used module:         \vdp_command
+Used module:         \vdp_timing_control
+Used module:             \vdp_timing_control_sprite
+Used module:                 \vdp_sprite_divide_table
+Used module:                 \vdp_sprite_makeup_pixel
+Used module:                 \vdp_sprite_info_collect
+Used module:                 \vdp_sprite_select_visible_planes
+Used module:             \vdp_timing_control_screen_mode
+Used module:             \vdp_timing_control_ssg
+Used module:         \vdp_cpu_interface
+Used module:     \geo3d_bus
+Used module:         \geo3d_engine
+Used module:             \geo3d_core
+
+27.2. Analyzing design hierarchy..
+Top module:  \budget_probe
+Used module:     \vdp
+Used module:         \vdp_video_out
+Used module:             \vdp_video_out_bilinear
+Used module:             \vdp_video_double_buffer
+Used module:                 \vdp_video_ram_line_buffer
+Used module:         \vdp_upscan
+Used module:             \vdp_upscan_line_buffer
+Used module:         \vdp_color_palette
+Used module:             \vdp_color_palette_ram
+Used module:         \vdp_vram_interface
+Used module:         \vdp_command_cache
+Used module:         \vdp_command
+Used module:         \vdp_timing_control
+Used module:             \vdp_timing_control_sprite
+Used module:                 \vdp_sprite_divide_table
+Used module:                 \vdp_sprite_makeup_pixel
+Used module:                 \vdp_sprite_info_collect
+Used module:                 \vdp_sprite_select_visible_planes
+Used module:             \vdp_timing_control_screen_mode
+Used module:             \vdp_timing_control_ssg
+Used module:         \vdp_cpu_interface
+Used module:     \geo3d_bus
+Used module:         \geo3d_engine
+Used module:             \geo3d_core
+Removing unused module `\ip_ram'.
+Removed 1 unused modules.
+
+28. Printing statistics.
+
+=== budget_probe ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      161 wires
+      412 wire bits
+       53 public wires
+      254 public wire bits
+        9 ports
+       23 port bits
+        1 processes
+      107 cells
+        1   $and
+        1   $not
+      105   $xor
+        2 submodules
+        1   geo3d_bus
+        1   vdp
+
+=== geo3d_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1476 wires
+    20667 wire bits
+      407 public wires
+     6233 public wire bits
+       14 ports
+       54 port bits
+        8 memories
+   317638 memory bits
+       17 processes
+      371 cells
+       76   $add
+        4   $and
+       49   $eq
+       17   $ge
+       18   $gt
+        5   $le
+       13   $logic_and
+       14   $logic_not
+        7   $logic_or
+       35   $lt
+       11   $memrd
+        7   $mul
+       54   $mux
+       11   $ne
+        7   $neg
+        1   $or
+        3   $pos
+        4   $shiftx
+        1   $shr
+        4   $sshr
+       29   $sub
+        1   $xor
+        1 submodules
+        1   geo3d_core
+
+=== geo3d_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      259 wires
+     3912 wire bits
+       69 public wires
+     1079 public wire bits
+       11 ports
+       82 port bits
+        1 memories
+      144 memory bits
+        2 processes
+       55 cells
+       11   $add
+        2   $eq
+        4   $ge
+        6   $gt
+        1   $le
+        1   $logic_not
+        1   $logic_or
+        9   $lt
+        3   $memrd
+        4   $mul
+        3   $mux
+        1   $ne
+        1   $neg
+        1   $not
+        1   $or
+        3   $sshr
+        3   $sub
+
+=== geo3d_bus ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       87 wires
+      205 wire bits
+       41 public wires
+      114 public wire bits
+       17 ports
+       45 port bits
+        4 processes
+       24 cells
+        3   $and
+        4   $eq
+        1   $logic_and
+        3   $logic_not
+        1   $logic_or
+        1   $mux
+        3   $ne
+        7   $not
+        1   $or
+        1 submodules
+        1   geo3d_engine
+
+=== vdp_vram_interface ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      125 wires
+      975 wire bits
+       65 public wires
+      648 public wire bits
+       36 ports
+      335 port bits
+        7 processes
+       38 cells
+        5   $eq
+        5   $logic_and
+        9   $logic_not
+        5   $logic_or
+        9   $mux
+        3   $not
+        2   $or
+
+=== vdp_video_ram_line_buffer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       20 wires
+      355 wire bits
+        8 public wires
+      109 public wire bits
+        6 ports
+       61 port bits
+        1 memories
+    24576 memory bits
+        2 processes
+        1 cells
+        1   $memrd
+
+=== vdp_video_out_bilinear ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       21 wires
+      167 wire bits
+       12 public wires
+       99 public wire bits
+        6 ports
+       34 port bits
+        2 processes
+        6 cells
+        1   $add
+        2   $eq
+        1   $logic_not
+        1   $mul
+        1   $sub
+
+=== vdp_video_out ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      136 wires
+      803 wire bits
+       63 public wires
+      415 public wire bits
+       20 ports
+       96 port bits
+        9 processes
+       50 cells
+        5   $add
+        1   $and
+       20   $eq
+       10   $logic_not
+        4   $mul
+        7   $mux
+        1   $not
+        1   $or
+        1   $sub
+        4 submodules
+        1   vdp_video_double_buffer
+        3   vdp_video_out_bilinear
+
+=== vdp_video_double_buffer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       38 wires
+      307 wire bits
+       22 public wires
+      190 public wire bits
+       11 ports
+       71 port bits
+        2 processes
+        7 cells
+        7   $mux
+        2 submodules
+        2   vdp_video_ram_line_buffer
+
+=== vdp_upscan_line_buffer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       22 wires
+      357 wire bits
+        9 public wires
+      110 public wire bits
+        6 ports
+       61 port bits
+        1 memories
+    24576 memory bits
+        2 processes
+        1 cells
+        1   $memrd
+
+=== vdp_upscan ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       51 wires
+      326 wire bits
+       27 public wires
+      243 public wire bits
+       15 ports
+      102 port bits
+       24 cells
+        1   $add
+       10   $eq
+        6   $logic_and
+        5   $mux
+        1   $not
+        1   $sub
+        2 submodules
+        2   vdp_upscan_line_buffer
+
+=== vdp_timing_control_ssg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      192 wires
+      718 wire bits
+       73 public wires
+      355 public wire bits
+       35 ports
+      147 port bits
+       17 processes
+       95 cells
+        8   $add
+        2   $and
+       29   $eq
+       19   $logic_and
+       17   $logic_not
+        2   $logic_or
+        7   $mux
+        1   $ne
+        4   $not
+        1   $or
+        5   $sub
+
+=== vdp_timing_control_sprite ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      103 wires
+      475 wire bits
+       73 public wires
+      405 public wire bits
+       40 ports
+      175 port bits
+        3 processes
+       27 cells
+       13   $eq
+        1   $logic_and
+        3   $logic_not
+        4   $logic_or
+        5   $or
+        1   $sub
+        4 submodules
+        1   vdp_sprite_divide_table
+        1   vdp_sprite_info_collect
+        1   vdp_sprite_makeup_pixel
+        1   vdp_sprite_select_visible_planes
+
+=== vdp_timing_control_screen_mode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      283 wires
+     1478 wire bits
+       94 public wires
+      771 public wire bits
+       31 ports
+      177 port bits
+       12 processes
+      147 cells
+        5   $add
+       14   $and
+       26   $eq
+        1   $ge
+        7   $logic_and
+       12   $logic_not
+       45   $logic_or
+       34   $mux
+        1   $shiftx
+        2   $sub
+
+=== vdp_timing_control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       84 wires
+      425 wire bits
+       84 public wires
+      425 public wire bits
+       69 ports
+      353 port bits
+        3 submodules
+        1   vdp_timing_control_screen_mode
+        1   vdp_timing_control_sprite
+        1   vdp_timing_control_ssg
+
+=== vdp_sprite_select_visible_planes ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      267 wires
+     1027 wire bits
+       68 public wires
+      464 public wire bits
+       32 ports
+      162 port bits
+        6 processes
+      183 cells
+       10   $add
+        2   $and
+       51   $eq
+        1   $le
+       26   $logic_and
+       35   $logic_not
+       19   $logic_or
+       27   $mux
+        4   $ne
+        1   $not
+        6   $or
+        1   $sub
+
+=== vdp_sprite_makeup_pixel ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      511 wires
+     7548 wire bits
+      236 public wires
+     3799 public wire bits
+       33 ports
+      162 port bits
+       18 processes
+       84 cells
+        3   $add
+        5   $and
+       10   $eq
+       16   $logic_and
+       23   $logic_not
+        5   $logic_or
+        1   $lt
+       10   $mux
+        7   $ne
+        1   $not
+        1   $or
+        1   $shiftx
+        1   $sub
+
+=== vdp_sprite_info_collect ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      201 wires
+     3134 wire bits
+       62 public wires
+      496 public wire bits
+       34 ports
+      239 port bits
+        1 memories
+      608 memory bits
+        5 processes
+       68 cells
+        5   $add
+        2   $and
+       21   $eq
+       16   $logic_and
+        7   $logic_not
+        1   $memrd
+       14   $mux
+        1   $ne
+        1   $not
+
+=== vdp_sprite_divide_table ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       99 wires
+      529 wire bits
+       26 public wires
+      162 public wire bits
+        6 ports
+       27 port bits
+        4 processes
+       57 cells
+       24   $eq
+        3   $logic_and
+        3   $logic_or
+        1   $mul
+       21   $mux
+        4   $ne
+        1   $not
+
+=== vdp_cpu_interface ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      413 wires
+     1043 wire bits
+      188 public wires
+      593 public wire bits
+       98 ports
+      306 port bits
+       23 processes
+      131 cells
+        4   $add
+        8   $and
+       25   $eq
+       43   $logic_and
+       33   $logic_not
+        4   $logic_or
+        2   $mux
+        9   $not
+        3   $or
+
+=== vdp_command_cache ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      734 wires
+     7491 wire bits
+       77 public wires
+      452 public wire bits
+       27 ports
+      171 port bits
+        3 memories
+      416 memory bits
+        2 processes
+      253 cells
+       18   $add
+        7   $and
+       27   $eq
+       34   $logic_and
+       23   $logic_not
+        5   $logic_or
+        8   $lt
+       31   $memrd
+        8   $mul
+       29   $mux
+        3   $ne
+       14   $neg
+        7   $not
+        7   $or
+        2   $reduce_or
+       14   $shift
+       11   $shiftx
+        4   $shl
+        1   $sub
+
+=== vdp_command ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      656 wires
+     2651 wire bits
+      138 public wires
+      863 public wire bits
+       30 ports
+      104 port bits
+       36 processes
+      436 cells
+       15   $add
+        6   $and
+      134   $eq
+        2   $gt
+       54   $logic_and
+       54   $logic_not
+      109   $logic_or
+        2   $lt
+       31   $mux
+        3   $ne
+        4   $not
+        5   $or
+        2   $shiftx
+       13   $sub
+        2   $xor
+
+=== vdp_color_palette_ram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       47 wires
+      256 wire bits
+       14 public wires
+       64 public wire bits
+       11 ports
+       49 port bits
+        3 memories
+     3840 memory bits
+        2 processes
+        3 cells
+        3   $memrd
+
+=== vdp_color_palette ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      332 wires
+     1418 wire bits
+      109 public wires
+      551 public wire bits
+       24 ports
+       96 port bits
+       15 processes
+      138 cells
+       21   $add
+        2   $and
+       46   $eq
+       15   $logic_and
+       17   $logic_not
+       13   $logic_or
+       19   $mux
+        2   $ne
+        2   $or
+        1   $sub
+        1 submodules
+        1   vdp_color_palette_ram
+
+=== vdp ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      166 wires
+      858 wire bits
+      162 public wires
+      825 public wire bits
+       40 ports
+      170 port bits
+        4 cells
+        3   $mux
+        1   $or
+        8 submodules
+        1   vdp_color_palette
+        1   vdp_command
+        1   vdp_command_cache
+        1   vdp_cpu_interface
+        1   vdp_timing_control
+        1   vdp_upscan
+        1   vdp_video_out
+        1   vdp_vram_interface
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     2324 budget_probe
+       24 geo3d_bus
+      371   geo3d_engine
+       55     geo3d_core
+        4 vdp
+      138   vdp_color_palette
+        3     vdp_color_palette_ram
+      436   vdp_command
+      253   vdp_command_cache
+      131   vdp_cpu_interface
+      147     vdp_timing_control_screen_mode
+       27     vdp_timing_control_sprite
+       57       vdp_sprite_divide_table
+       68       vdp_sprite_info_collect
+       84       vdp_sprite_makeup_pixel
+      183       vdp_sprite_select_visible_planes
+       95     vdp_timing_control_ssg
+       24   vdp_upscan
+        1     vdp_upscan_line_buffer
+       50   vdp_video_out
+        7     vdp_video_double_buffer
+        1       vdp_video_ram_line_buffer
+        6     vdp_video_out_bilinear
+       38   vdp_vram_interface
+
+        +----------Count including submodules.
+        | 
+     6568 wires
+    58583 wire bits
+     2221 public wires
+    20136 public wire bits
+      685 ports
+     3492 port bits
+       20 memories
+   420950 memory bits
+      199 processes
+     2324 cells
+      185   $add
+       57   $and
+      502   $eq
+       22   $ge
+       26   $gt
+        7   $le
+      259   $logic_and
+      264   $logic_not
+      223   $logic_or
+       55   $lt
+       53   $memrd
+       27   $mul
+      283   $mux
+       40   $ne
+       22   $neg
+       42   $not
+       37   $or
+        3   $pos
+        2   $reduce_or
+       14   $shift
+       19   $shiftx
+        4   $shl
+        1   $shr
+        7   $sshr
+       62   $sub
+      108   $xor
+        2 submodules
+        1   geo3d_bus
+        1   vdp
+
+Warnings: 12 unique messages, 12 total
+End of script. Logfile hash: e35bc72f75, time: 0.49s, user: 0.49s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 98% 27x read_verilog (0 sec), 0% 1x hierarchy (0 sec), ...

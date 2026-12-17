@@ -1,0 +1,8 @@
+read_verilog testes/sprite90_lane0_gold.v testes/sprite90_lane0_opt.v
+proc
+opt
+miter -equiv -flatten sprite90_lane0_gold sprite90_lane0_opt lane_miter
+hierarchy -top lane_miter
+opt
+sat -seq 2 -set-at 1 in_RESET_n 0 -prove-skip 1 -prove trigger 0 -verify
+sat -seq 1 -tempinduct-inductonly -prove trigger 0 -verify -maxsteps 2

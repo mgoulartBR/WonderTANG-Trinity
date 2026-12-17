@@ -1,0 +1,6 @@
+TRACE_VIDEO width=        284 dot_cycles=         16 pixels_total=       4800
+TRACE_VIDEO width=        384 dot_cycles=         12 pixels_total=       9600
+TRACE_VIDEO width=        568 dot_cycles=          8 pixels_total=      14400
+TRACE_VIDEO width=        768 dot_cycles=          6 pixels_total=      19200
+PASS VIDEO_BRIDGE profiles=          4 native_lines=         28 pixels=      19200 writes=       6012
+integration_lab/video_bridge_tb.sv:86: $finish called at 1532366000 (1ps)

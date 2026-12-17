@@ -1,0 +1,14 @@
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[2].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[3].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[4].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[5].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[6].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[7].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[8].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[9].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[10].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[11].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[12].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[13].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[14].
+tests/sprite_upstream_sim.sv:560: warning: returning 'bx for out of bounds array access cur_area[15].
