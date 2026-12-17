@@ -36,16 +36,44 @@ Developed and tested on the WonderTANG cartridge manufactured in Brazil by **Vic
 
 ## Build, Verify, and Flash
 
-1. Run regression tests and PnR sweep (stops at the first `TIMING_OK` candidate and saves the bitstream to `bancada/WonderTANG_Trinity_v84.fs`):
+A prebuilt V84 bitstream (`TIMING_OK`, `V84_R2`) is included at `bancada/WonderTANG_Trinity_v84.fs`.
+
+### Building from source (Linux)
+
+Run the regression tests and PnR sweep (stops at the first `TIMING_OK` candidate and writes `bancada/WonderTANG_Trinity_v84.fs`):
 ```bash
 bash medir.sh
 ```
 Useful flags: `bash medir.sh --lab-only` (simulations only) or `bash medir.sh --single` (`V84_R1` only).
 
-2. Flash to the Tang Nano 20K **external flash**:
+### Flashing the Tang Nano 20K (External Flash)
+
+> Remove the cartridge from the MSX (or keep the MSX powered off) and power the Tang Nano 20K via USB-C only while flashing.
+
+**Linux (`openFPGALoader`)**
 ```bash
 openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v84.fs
 ```
+
+**Windows — Option 1: `openFPGALoader` (CLI)**
+1. Download `oss-cad-suite-windows-x64` from [YosysHQ/oss-cad-suite-build](https://github.com/YosysHQ/oss-cad-suite-build/releases) and extract it (e.g. `C:\oss-cad-suite`).
+2. Connect the Tang Nano 20K via USB-C. If `openFPGALoader` cannot detect the JTAG adapter, run [Zadig](https://zadig.akeo.ie/), enable *Options → List All Devices*, select **`JTAG Debugger (Interface 0)`** (do not change Interface 1), and install the **WinUSB** driver.
+3. In Command Prompt, load the environment and flash the external flash:
+```bat
+C:\oss-cad-suite\environment.bat
+openFPGALoader.exe -b tangnano20k -f --external-flash bancada\WonderTANG_Trinity_v84.fs
+```
+
+**Windows — Option 2: Gowin Programmer (GUI)**
+1. Install **Gowin Programmer** (bundled with Gowin EDA for Windows, includes the Gowin/FTDI JTAG driver).
+2. Connect the Tang Nano 20K, open **Gowin Programmer**, and click **Scan Device** (`GW2AR-18C`).
+3. Double-click **Operation** on the device row and set:
+   - **Access Mode:** `External Flash Mode`
+   - **Operation:** `exFlash Erase, Program thru GAO-Bridge` (Generic Flash, start address `0x000000`)
+   - **File name:** `bancada\WonderTANG_Trinity_v84.fs`
+4. Click **Save**, then **Program/Configure**.
+
+*(Note: `openFPGALoader` uses the WinUSB driver via Zadig, while Gowin Programmer uses the standard Gowin/FTDI driver — pick one to avoid switching drivers.)*
 
 ## On-Board Controls
 
