@@ -2,6 +2,12 @@
 
 MSX FPGA cartridge built on **Tang Nano 20K** (`GW2AR-LV18QN88C8/I7`) that combines **V9968 + Geo3D** and **V9990 (Tiny9990)** over a single HDMI output, with shared physical SDRAM and automatic VDP selection.
 
+> **Disclaimer / Experimental Status:** This project is still under active testing. Use it at your own risk — the author takes no responsibility for any damage, malfunction, or issues caused to your WonderTANG cartridge, Tang Nano 20K, or MSX computer.
+
+## Hardware Target
+
+Developed and tested on the WonderTANG cartridge manufactured in Brazil by **Victor Trucco**, based on **WonderTANG 1.01c**.
+
 ## Current Status — V84 (`DviStayAlive`)
 
 - **Timing (`V84_R2`, `TIMING_OK`)**: `clk85m = 85.623 MHz` (target ≥ 85.50 MHz), `clk42g = 63.799 MHz` (target ≥ 42.75 MHz), Setup/Hold TNS = `0.000 ns` across all clock domains.
