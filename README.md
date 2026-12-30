@@ -8,14 +8,15 @@ MSX FPGA cartridge built on **Tang Nano 20K** (`GW2AR-LV18QN88C8/I7`) that combi
 
 Developed and tested on the WonderTANG cartridge manufactured in Brazil by **Victor Trucco**, based on **WonderTANG 1.01c**.
 
-## Current Status — V84 (`DviStayAlive`)
+## Current Status — V85 (`DviVideoCDC` + `Screen12Sprites`)
 
-- **Timing (`V84_R2`, `TIMING_OK`)**: `clk85m = 85.623 MHz` (target ≥ 85.50 MHz), `clk42g = 63.799 MHz` (target ≥ 42.75 MHz), Setup/Hold TNS = `0.000 ns` across all clock domains.
-- **Utilization**: CLS `10,101 / 10,368` (98%), BSRAM `43 / 46` (94%), DSP `9 / 24` (38%).
+- **Timing (`V85_R2`, `TIMING_OK`)**: `clk85m = 85.951 MHz` (target ≥ 85.50 MHz), `clk42g = 56.328 MHz` (target ≥ 42.75 MHz), Setup/Hold TNS = `0.000 ns` across all clock domains.
+- **Utilization**: CLS `10,145 / 10,368` (98%), BSRAM `43 / 46` (94%), DSP `9 / 24` (38%).
 - **Recent fixes**:
   - **V82 (`VideoReg`)**: registered final video bundle (`hs`, `vs`, `de`, `r`, `g`, `b`) on `clk85m` in front of the DVI TX TMDS encoders.
   - **V83 (`MemSlot16`)**: fixed V9990 `RAM_REQ` (`mem_slot`) period from 12 to 16 `clk85m` cycles (5.34375 MHz) via `tick16`/`tick6`, fixing V9990 game rendering on real hardware.
   - **V84 (`DviStayAlive`)**: decoupled `slot_reset_n` from `u_dvi_quiet`, keeping the HDMI/TMDS link alive across MSX RESET button presses and bounce.
+  - **V85 (`DviVideoCDC` + `Screen12Sprites`)**: added a 4-slot lock-step CDC bridge (`trinity_dvi_video_cdc`) between `clk85m` and `dvi_rgb_clk` eliminating 1-of-5 `CLKDIV` phase/TMDS glitches (green/blue horizontal lines and HDMI sync drops), and fixed V9968 SCREEN 12 (YJK) sprite delay and mixing in `vdp_color_palette.v`.
 
 ## Architecture
 
@@ -36,15 +37,15 @@ Developed and tested on the WonderTANG cartridge manufactured in Brazil by **Vic
 
 ## Build, Verify, and Flash
 
-A prebuilt V84 bitstream (`TIMING_OK`, `V84_R2`) is included at `bancada/WonderTANG_Trinity_v84.fs`.
+A prebuilt V85 bitstream (`TIMING_OK`, `V85_R2`) is included at `bancada/WonderTANG_Trinity_v85.fs`.
 
 ### Building from source (Linux)
 
-Run the regression tests and PnR sweep (stops at the first `TIMING_OK` candidate and writes `bancada/WonderTANG_Trinity_v84.fs`):
+Run the regression tests and PnR sweep (stops at the first `TIMING_OK` candidate and writes `bancada/WonderTANG_Trinity_v85.fs`):
 ```bash
 bash medir.sh
 ```
-Useful flags: `bash medir.sh --lab-only` (simulations only) or `bash medir.sh --single` (`V84_R1` only).
+Useful flags: `bash medir.sh --lab-only` (simulations only) or `bash medir.sh --single` (`V85_R1` only).
 
 ### Flashing the Tang Nano 20K (External Flash)
 
@@ -52,7 +53,7 @@ Useful flags: `bash medir.sh --lab-only` (simulations only) or `bash medir.sh --
 
 **Linux (`openFPGALoader`)**
 ```bash
-openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v84.fs
+openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v85.fs
 ```
 
 **Windows — Option 1: `openFPGALoader` (CLI)**
@@ -61,7 +62,7 @@ openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v84
 3. In Command Prompt, load the environment and flash the external flash:
 ```bat
 C:\oss-cad-suite\environment.bat
-openFPGALoader.exe -b tangnano20k -f --external-flash bancada\WonderTANG_Trinity_v84.fs
+openFPGALoader.exe -b tangnano20k -f --external-flash bancada\WonderTANG_Trinity_v85.fs
 ```
 
 **Windows — Option 2: Gowin Programmer (GUI)**
@@ -70,7 +71,7 @@ openFPGALoader.exe -b tangnano20k -f --external-flash bancada\WonderTANG_Trinity
 3. Double-click **Operation** on the device row and set:
    - **Access Mode:** `External Flash Mode`
    - **Operation:** `exFlash Erase, Program thru GAO-Bridge` (Generic Flash, start address `0x000000`)
-   - **File name:** `bancada\WonderTANG_Trinity_v84.fs`
+   - **File name:** `bancada\WonderTANG_Trinity_v85.fs`
 4. Click **Save**, then **Program/Configure**.
 
 *(Note: `openFPGALoader` uses the WinUSB driver via Zadig, while Gowin Programmer uses the standard Gowin/FTDI driver — pick one to avoid switching drivers.)*

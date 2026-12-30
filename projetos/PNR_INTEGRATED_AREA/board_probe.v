@@ -506,18 +506,28 @@ module tangnano20k_vdp_cartridge (
 	);
 
 	// --------------------------------------------------------------------
-	//	HDMI
+	//	HDMI (v84+cdc: 4-slot lock-step CDC bridge clk85m -> dvi_rgb_clk)
 	// --------------------------------------------------------------------
+	wire [26:0] w_dvi_pack;
+	trinity_dvi_video_cdc u_dvi_video_cdc (
+		.wr_clk				( clk85m					),
+		.wr_rst_n			( reset_n2					),
+		.wr_data			( { w_video_hs, w_video_vs, w_video_de, w_video_r, w_video_g, w_video_b } ),
+		.rd_clk				( dvi_rgb_clk				),
+		.rd_rst_n			( dvi_reset_n				),
+		.rd_data			( w_dvi_pack				)
+	);
+
 	DVI_TX_Top u_dvi (
 		.I_rst_n			( dvi_reset_n				),		//input I_rst_n
 		.I_serial_clk		( dvi_fclk				),		//input I_serial_clk (v76: gated HCLK)
 		.I_rgb_clk			( dvi_rgb_clk			),		//input I_rgb_clk
-		.I_rgb_vs			( w_video_vs			),		//input I_rgb_vs
-		.I_rgb_hs			( w_video_hs			),		//input I_rgb_hs
-		.I_rgb_de			( w_video_de			),		//input I_rgb_de
-		.I_rgb_r			( w_video_r				),		//input [7:0] I_rgb_r
-		.I_rgb_g			( w_video_g				),		//input [7:0] I_rgb_g
-		.I_rgb_b			( w_video_b				),		//input [7:0] I_rgb_b
+		.I_rgb_vs			( w_dvi_pack[25]		),		//input I_rgb_vs
+		.I_rgb_hs			( w_dvi_pack[26]		),		//input I_rgb_hs
+		.I_rgb_de			( w_dvi_pack[24]		),		//input I_rgb_de
+		.I_rgb_r			( w_dvi_pack[23:16]		),		//input [7:0] I_rgb_r
+		.I_rgb_g			( w_dvi_pack[15:8]		),		//input [7:0] I_rgb_g
+		.I_rgb_b			( w_dvi_pack[7:0]		),		//input [7:0] I_rgb_b
 		.O_tmds_clk_p		( O_tmds_clk_p			),		//output O_tmds_clk_p
 		.O_tmds_clk_n		( O_tmds_clk_n			),		//output O_tmds_clk_n
 		.O_tmds_data_p		( O_tmds_data_p			),		//output [2:0] O_tmds_data_p

@@ -65,6 +65,7 @@
     <File path="../../integration_lab/trinity_v9990_scanbridge.v" type="file.verilog" enable="1" />
     <File path="../../integration_lab/trinity_v9990_video_ingress.v" type="file.verilog" enable="1" />
     <File path="../../integration_lab/trinity_dvi_quiet_reset.v" type="file.verilog" enable="1" />
+    <File path="../../integration_lab/trinity_dvi_video_cdc.v" type="file.verilog" enable="1" />
     <File path="board_probe.v" type="file.verilog" enable="1" />
     <File path="probe.cst" type="file.cst" enable="1" />
     <File path="probe.sdc" type="file.sdc" enable="1" />

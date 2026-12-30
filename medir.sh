@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Trinity V84 - DviStayAlive. Keeps the HDMI/DVI link alive across slot_reset_n pulses/bounce
-# (u_dvi_quiet depends only on clk85m_lock & dvi_clk_lock). Base: V83 (MemSlot16). Route sweep 1/2/0.
+# Trinity V85 - DviVideoCDC + Screen12Sprites. Base: V84 (DviStayAlive). Route sweep 1/2/0.
 set -uo pipefail
 cd "$(dirname "$0")"
 root="$PWD"; p=PNR_INTEGRATED_AREA
@@ -9,9 +8,9 @@ mode="${1:-}"
 case "$mode" in ""|--lab-only|--single) ;; *) echo "Usage: bash medir.sh [--lab-only|--single]"; exit 2;; esac
 if [[ -d resultados ]]; then mv resultados "resultados_anterior_$(date +%Y%m%d_%H%M%S)_$$"; fi
 mkdir resultados
-finish() { tar --exclude='*_simv' --exclude='obj_*' -czf RESULTADOS_TRINITY_V84.tar.gz resultados; echo "Log archive: RESULTADOS_TRINITY_V84.tar.gz"; }
+finish() { tar --exclude='*_simv' --exclude='obj_*' -czf RESULTADOS_TRINITY_V85.tar.gz resultados; echo "Log archive: RESULTADOS_TRINITY_V85.tar.gz"; }
 regression=0
-sha256sum -c referencia/inputs_v84.sha256 > resultados/inputs_identity.log 2>&1 || regression=1
+sha256sum -c referencia/inputs_v85.sha256 > resultados/inputs_identity.log 2>&1 || regression=1
 grep -vE ': (OK|SUCESSO)$' resultados/inputs_identity.log || true
 
 # 0. Phase/rate check for tick16/tick6 clock generator (V83 MemSlot16)
@@ -28,6 +27,11 @@ for m in 0 1; do
   && vvp -n resultados/${n}_simv > resultados/${n}_rtl.log 2>&1
  grep -E "^(PASS|FAIL)" resultados/${n}_rtl.log; grep -Eq "$e" resultados/${n}_rtl.log || regression=1
 done
+# 1b. DVI Video CDC bridge (all 5 CLKDIV phases x 2 parities x jitter)
+iverilog -g2012 -s dvi_video_cdc_tb -o resultados/dvi_video_cdc_simv \
+ integration_lab/trinity_dvi_video_cdc.v integration_lab/dvi_video_cdc_tb.sv > resultados/dvi_video_cdc_compile.log 2>&1 \
+ && vvp -n resultados/dvi_video_cdc_simv > resultados/dvi_video_cdc.log 2>&1
+grep -E "^(PASS|FAIL)" resultados/dvi_video_cdc.log; grep -q '^PASS DVI_VIDEO_CDC' resultados/dvi_video_cdc.log || regression=1
 # 2. Geo3D bus: integrity (2 phases) + multicycle check
 for ph in normal neg; do
  def=$([[ $ph == neg ]] && echo -DPHASE_NEG || true)
@@ -75,10 +79,10 @@ if [[ ! -x "$GW_SH" ]]; then echo "Set GW_SH to the absolute path of gw_sh" | te
 export LD_LIBRARY_PATH="$(dirname "$(dirname "$GW_SH")")/lib"
 
 # Candidates: name | sed applied to synth.tcl (place 1 in all)
-names=(V84_R1 V84_R2 V84_R0)
+names=(V85_R1 V85_R2 V85_R0)
 seds=("" "s/^set_option -route_option .*/set_option -route_option 2/" "s/^set_option -route_option .*/set_option -route_option 0/")
 [[ "$mode" == --single ]] && names=("${names[0]}")
-work=$(mktemp -d "$root/.v84.XXXXXX") || exit 1
+work=$(mktemp -d "$root/.v85.XXXXXX") || exit 1
 trap 'rm -rf -- "$work"' EXIT
 printf 'Candidate | status | unrouted nets | timing\n' > resultados/RESUMO.txt
 accepted=0
@@ -104,9 +108,9 @@ for i in "${!names[@]}"; do
   fs_file=$(find "$proj/impl" -type f -iname '*.fs' | head -1 || true)
   if [[ -n "$fs_file" ]]; then
    mkdir -p "$root/bancada"
-   cp "$fs_file" "$root/bancada/WonderTANG_Trinity_v84.fs"
-   echo "BITSTREAM_OK: bancada/WonderTANG_Trinity_v84.fs" | tee -a resultados/RESUMO.txt
-   echo "Flash to external flash: openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v84.fs"
+   cp "$fs_file" "$root/bancada/WonderTANG_Trinity_v85.fs"
+   echo "BITSTREAM_OK: bancada/WonderTANG_Trinity_v85.fs" | tee -a resultados/RESUMO.txt
+   echo "Flash to external flash: openFPGALoader -f -b tangnano20k --external-flash bancada/WonderTANG_Trinity_v85.fs"
   fi
   echo "ACCEPTED: $name" | tee -a resultados/RESUMO.txt
   rm -rf -- "$d"

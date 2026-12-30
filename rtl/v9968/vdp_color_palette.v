@@ -157,6 +157,12 @@ module vdp_color_palette (
 	reg			[4:0]	ff_yjk_g;
 	reg			[4:0]	ff_yjk_b;
 	reg					ff_yjk_rgb_en;
+	wire				w_yjk_pixel;
+	wire		[10:0]	w_sprite_in;
+	reg			[10:0]	ff_sprite_delay0;
+	reg			[10:0]	ff_sprite_delay1;
+	reg			[10:0]	ff_sprite_delay2;
+	reg			[10:0]	ff_sprite_delay3;
     wire        [8:0]   w_display_color;
 	reg			[7:0]	ff_display_color_sprite;
 	reg			[1:0]	ff_display_color_sprite_transparent;
@@ -284,9 +290,12 @@ module vdp_color_palette (
 
 	always @( posedge clk ) begin
 		if( screen_pos_x[3:0] == 4'd0 ) begin
-			ff_display_color_sprite					<= display_color_sprite;
-			ff_display_color_sprite_transparent		<= display_color_sprite_transparent;
-			ff_display_color_sprite_en				<= display_color_sprite_en & display_color_screen_mode_en;
+			//	YJK dots come out 4 dots later than the others: delay the sprites by the same amount
+			ff_sprite_delay0						<= w_sprite_in;
+			ff_sprite_delay1						<= ff_sprite_delay0;
+			ff_sprite_delay2						<= ff_sprite_delay1;
+			ff_sprite_delay3						<= ff_sprite_delay2;
+			{ ff_display_color_sprite_en, ff_display_color_sprite_transparent, ff_display_color_sprite } <= reg_yjk_mode ? ff_sprite_delay3 : w_sprite_in;
 		end
 		else begin
 			//	hold
@@ -342,6 +351,10 @@ module vdp_color_palette (
 		end
 	end
 
+	//	1: this dot is a YJK dot, 0: border/left mask, or a palette dot of SCREEN10/11
+	assign w_sprite_in	= { display_color_sprite_en & display_color_screen_mode_en, display_color_sprite_transparent, display_color_sprite };
+	assign w_yjk_pixel	= reg_yjk_mode && !ff_yjk_rgb_en;
+
 	// --------------------------------------------------------------------
 	//	Mode Select ( screen_pos_x = 0 )
 	// --------------------------------------------------------------------
@@ -373,7 +386,8 @@ module vdp_color_palette (
 				//	SCREEN8...12 (Simply delay)
 				if( reg_ext_palette_mode ) begin
 					//	映像期間の場合、256palette モードならそのまま渡しつつ、palette になる。
-					ff_display_color	<= w_display_color[8] ? w_display_color[7:0] : reg_backdrop_color;
+					//	SCREEN12 の周辺色は backdrop color
+					ff_display_color	<= (w_display_color[8] && !(reg_yjk_mode && !reg_yae_mode)) ? w_display_color[7:0] : reg_backdrop_color;
 					ff_display_color_oe	<= 1'b1;
 				end
 				else if( w_display_color[8] ) begin
@@ -514,9 +528,9 @@ module vdp_color_palette (
 
 	always @( posedge clk ) begin
 		if( screen_pos_x[3:0] == 4'd2 || (w_high_resolution && screen_pos_x[3:0] == 4'd10) ) begin
-			ff_display_r16	<= w_display_r16;
-			ff_display_g16	<= w_display_g16;
-			ff_display_b16	<= w_display_b16;
+			ff_display_r16	<= w_yjk_pixel ? ff_yjk_r : w_display_r16;
+			ff_display_g16	<= w_yjk_pixel ? ff_yjk_g : w_display_g16;
+			ff_display_b16	<= w_yjk_pixel ? ff_yjk_b : w_display_b16;
 		end
 		else if( screen_pos_x[3:0] == 4'd3 || (w_high_resolution && screen_pos_x[3:0] == 4'd11) ) begin
 			if( reg_sprite_mode3 ) begin
@@ -583,13 +597,13 @@ module vdp_color_palette (
 	// --------------------------------------------------------------------
 	//	RGB Color Conversion ( screen_pos_x = 4 )
 	// --------------------------------------------------------------------
-	assign w_display_r_pre = (!reg_ext_palette_mode && w_256colors_mode) ? { ff_display_color256[4:2], ff_display_color256[4:3] } : ff_display_r16;
-	assign w_display_g_pre = (!reg_ext_palette_mode && w_256colors_mode) ? { ff_display_color256[7:5], ff_display_color256[7:6] } : ff_display_g16;
-	assign w_display_b_pre = (!reg_ext_palette_mode && w_256colors_mode) ? { ff_display_color256[1:0], ff_display_color256[1] & ff_display_color256[0], ff_display_color256[1:0] } : ff_display_b16;
+	assign w_display_r_pre = (!reg_ext_palette_mode && w_256colors_mode && !reg_yjk_mode) ? { ff_display_color256[4:2], ff_display_color256[4:3] } : ff_display_r16;
+	assign w_display_g_pre = (!reg_ext_palette_mode && w_256colors_mode && !reg_yjk_mode) ? { ff_display_color256[7:5], ff_display_color256[7:6] } : ff_display_g16;
+	assign w_display_b_pre = (!reg_ext_palette_mode && w_256colors_mode && !reg_yjk_mode) ? { ff_display_color256[1:0], ff_display_color256[1] & ff_display_color256[0], ff_display_color256[1:0] } : ff_display_b16;
 
-	assign w_display_r = (reg_yjk_mode && (!reg_yae_mode || !ff_yjk_rgb_en)) ? ff_yjk_r : w_display_r_pre;
-	assign w_display_g = (reg_yjk_mode && (!reg_yae_mode || !ff_yjk_rgb_en)) ? ff_yjk_g : w_display_g_pre;
-	assign w_display_b = (reg_yjk_mode && (!reg_yae_mode || !ff_yjk_rgb_en)) ? ff_yjk_b : w_display_b_pre;
+	assign w_display_r = w_display_r_pre;
+	assign w_display_g = w_display_g_pre;
+	assign w_display_b = w_display_b_pre;
 
 	always @( posedge clk ) begin
 		ff_rgb_load	<= (screen_pos_x[3:0] == 4'd3) || (w_high_resolution && screen_pos_x[3:0] == 4'd11);
